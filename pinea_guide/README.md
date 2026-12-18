@@ -36,6 +36,20 @@
 
 > 外放回声明显时建议使用较低音量（默认 30）或改用耳机；O5 官方配置也建议在回声明显时调低 `audio.outputVolume`。
 
+## 主动巡检（场景变化 → 云端确认 → 自动提示）
+
+O5 Harness 的 Rust 内核不开放源码，因此这里没有复制其二进制，而是查看其行为并用板端官方签名代码直接调用 MAP 的模型 API：
+
+- 摄像头喂流进程除了给 O5 送原始帧外，还把 152×114 缩略图（约 7 FPS）和一张 512×384 JPEG 快照（约 2 FPS）原子写到 `/dev/shm`；主动巡检不再重复打开摄像头。
+- `proactive.py` 的 `SceneWatcher` 读取缩略帧，做「4 倍下采样亮度 + 扣除整帧均值后的平均绝对差」，静止时约 0.0～0.5，转动/走动/画面被挡时可达 20～50+。默认阈值 `18`、冷却 `10s`，可在环境变量 `PINEA_PROACTIVE_DIFF`、`PINEA_PROACTIVE_COOLDOWN` 中调整；`PINEA_PROACTIVE_DEBUG=1` 会在 `proactive.log` 记录分数。
+- 触发后取最新 JPEG，只读复用预装的 `map_demos` 签名工具和扫码绑定的设备凭证（**不存任何 Key**）直接调用 **MiniCPM-V-4.7-1B**（`POST /v1/chat/completions`），要求返回 JSON：`scene / alert / level / category / direction / short_tip / speech`。
+- 模型确认有风险、或 `scene` 与上次不同（例如 indoor → outdoor / street / stairs）时，调用 `update_guide_state(source="proactive")` 更新松果汪表情、方向箭头、字幕和出行日志；随后调用 **VoxCPM2**（`POST /v1/audio/speech`）合成短句，经 `aplay -D plughw:0,1` 播报。O5 正在说话时最多等 4 秒，避免抢话。
+- 小模型若识别出室外/台阶但漏填 `alert/speech`，会用固定模板补一句（如「已到室外，请留意脚下台阶和来往车辆」）；画面亮度低于 6（镜头被遮挡）则本地直接提示「镜头被遮挡，请检查胸前设备」。
+
+这条主动巡检链路与 O5 实时会话是**两条独立通道**：O5 继续负责实时听/说/看和 4 个工具；场景变化巡检是额外的低频补充请求（每次约 0.7～1.5s、约 760 tokens，受绑定账号额度约束）。它不会也不能向 O5 的 WebSocket 注入用户消息；如需完全由 O5 主动开口，需要使用官方 realtime SDK 自行维护会话，而当前 Harness 的 Rust 二进制未暴露该入口。
+
+> 待供电稳定后继续做长时间真机验证：当前开发板在纯电池（`Discharging`）下多次出现整板重启，导致主动提示的「场景变化 → 语音外放」闭环只完成了分段验证（本地差分触发、签名视觉 API、VoxCPM 合成 + aplay 播放均已单独跑通）。
+
 ## 部署与运行
 
 1. 确保松果CAM 已联网、在 MAP 平台扫码绑定，且套件已 OTA 至含 `o5-harness-rs` 的版本（`1.1.12+`）。

@@ -313,6 +313,12 @@ class StateStore:
             self._state.settings_open = bool(opened)
             return self._state.settings_open
 
+    def record_proactive_event(self, event_type: str, payload: Dict) -> Dict:
+        """记录主动巡检事件（场景变化分数、模型结论等），可在网页日志区回看。"""
+        with self._lock:
+            rec = self._append_log(event_type, payload)
+            return rec
+
     def adjust_volume(self, delta: int, source: str = "touch") -> int:
         with self._lock:
             current = self._state.output_volume

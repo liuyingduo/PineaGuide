@@ -34,6 +34,9 @@ PIP_W, PIP_H = 152, 114
 PIP_PATH = "/dev/shm/pinea_guide_pip.rgb"
 PIP_TMP = "/dev/shm/pinea_guide_pip.tmp"
 PIP_INTERVAL = 0.14  # ~7 FPS，极低 CPU/内存占用
+SCENE_JPEG_PATH = "/dev/shm/pinea_guide_scene.jpg"
+SCENE_JPEG_TMP = "/dev/shm/pinea_guide_scene.tmp"
+SCENE_JPEG_INTERVAL = 0.45  # 给主动巡检的云端视觉模型使用，约 2 FPS 足够
 
 cam = camera.Camera(W, H, image.Format.FMT_RGB888)
 cam.set_fps(FPS)
@@ -47,6 +50,7 @@ out = os.fdopen(PIPE, "wb", buffering=0)
 n = 0
 t0 = time.time()
 last_pip = 0.0
+last_scene_jpeg = 0.0
 
 try:
     while True:
@@ -71,6 +75,17 @@ try:
                 os.replace(PIP_TMP, PIP_PATH)
             except Exception:
                 pass
+
+        if now - last_scene_jpeg >= SCENE_JPEG_INTERVAL:
+            last_scene_jpeg = now
+            try:
+                jpeg = img.to_jpeg(72).to_bytes()
+                if len(jpeg) > 1000:
+                    with open(SCENE_JPEG_TMP, "wb") as f:
+                        f.write(jpeg)
+                    os.replace(SCENE_JPEG_TMP, SCENE_JPEG_PATH)
+            except Exception:
+                pass
 except (BrokenPipeError, KeyboardInterrupt):
     pass
 finally:
@@ -87,5 +102,11 @@ finally:
     try:
         if os.path.exists(PIP_PATH):
             os.remove(PIP_PATH)
+    except OSError:
+        pass
+    try:
+        for p in (SCENE_JPEG_PATH, SCENE_JPEG_TMP):
+            if os.path.exists(p):
+                os.remove(p)
     except OSError:
         pass

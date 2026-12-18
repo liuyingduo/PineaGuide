@@ -9,7 +9,7 @@ $RemoteDir = "/maixapp/apps/pinea_guide"
 Write-Host "[1/3] 打包并上传到 $Board`:$RemoteDir ..."
 ssh -o BatchMode=yes -o ConnectTimeout=10 $Board "mkdir -p $RemoteDir/assets"
 
-$pyFiles = @("app.yaml","main.py","config.py","state.py","tool_server.py","o5_bridge.py","guide_camera_feeder.py","ui_renderer.py","ui_worker.py","ui_client.py","README.md")
+$pyFiles = @("app.yaml","main.py","config.py","state.py","tool_server.py","o5_bridge.py","guide_camera_feeder.py","ui_renderer.py","ui_worker.py","ui_client.py","proactive.py","README.md")
 foreach ($f in $pyFiles) {
     $src = Join-Path $AppRoot $f
     if (Test-Path $src) {

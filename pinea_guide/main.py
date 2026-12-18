@@ -34,6 +34,7 @@ from config import (  # noqa: E402
     VOLUME_STEP,
 )
 from o5_bridge import HarnessBridge  # noqa: E402
+from proactive import SceneWatcher  # noqa: E402
 from state import StateStore  # noqa: E402
 from tool_server import start_tool_server  # noqa: E402
 from ui_client import RendererClient  # noqa: E402
@@ -143,6 +144,8 @@ def main() -> int:
     http_server, _ = start_tool_server(store)
     bridge = HarnessBridge(store)
     bridge.start()
+    watcher = SceneWatcher(store)
+    watcher.start()
 
     last_touch_down = False
     last_tap_ts = 0.0
@@ -220,6 +223,11 @@ def main() -> int:
             if dt < loop_interval:
                 time.sleep(loop_interval - dt)
     finally:
+        try:
+            watcher.stop()
+            watcher.join(timeout=2.0)
+        except Exception:
+            pass
         bridge.stop()
         try:
             http_server.shutdown()

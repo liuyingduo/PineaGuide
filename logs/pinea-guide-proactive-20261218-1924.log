@@ -1,0 +1,22 @@
+2026-12-18 19:24:43 watcher_start threshold=18.0 cooldown=8.0 warmup=2.5 dry_run=False
+2026-12-18 19:24:45 score_now=0.0 max2s=0.0 avg2s=0.0
+2026-12-18 19:24:48 score_now=0.5 max2s=0.5 avg2s=0.3
+2026-12-18 19:24:50 score_now=0.4 max2s=0.5 avg2s=0.3
+2026-12-18 19:24:52 score_now=0.4 max2s=1.0 avg2s=0.3
+2026-12-18 19:24:54 score_now=0.4 max2s=1.0 avg2s=0.3
+2026-12-18 19:24:56 score_now=0.4 max2s=1.0 avg2s=0.3
+2026-12-18 19:24:58 score_now=0.4 max2s=1.0 avg2s=0.3
+2026-12-18 19:25:00 score_now=0.0 max2s=0.5 avg2s=0.3
+2026-12-18 19:25:02 score_now=0.0 max2s=0.5 avg2s=0.3
+2026-12-18 19:25:04 score_now=0.0 max2s=0.5 avg2s=0.3
+2026-12-18 19:25:06 score_now=0.0 max2s=0.5 avg2s=0.3
+2026-12-18 19:25:08 score_now=0.0 max2s=0.5 avg2s=0.3
+2026-12-18 19:25:10 score_now=0.0 max2s=0.5 avg2s=0.3
+2026-12-18 19:25:13 score_now=0.0 max2s=1.0 avg2s=0.3
+2026-12-18 19:25:15 score_now=0.0 max2s=1.0 avg2s=0.3
+2026-12-18 19:25:17 scene_change score=54.4 jpeg=11670 prev_scene=unknown
+2026-12-18 19:25:17 map_signing_ready bound_api_key_len=53
+2026-12-18 19:26:19 map_signing_ready bound_api_key_len=53
+2026-12-18 19:26:20 vision_ok dt=0.83 raw={"scene":"unknown","alert":false,"level":"safe","category":"clear","direction":"straight","short_tip":"路况平稳","speech":""} parsed={'scene': 'unknown', 'alert': False, 'level': 'safe', 'category': 'clear', 'direction': 'straight', 'short_tip': '路况平稳', 'speech': ''} usage={'prompt_tokens': 731, 'total_tokens': 762, 'completion_tokens': 31, 'prompt_tokens_details': {'cached_tokens': 0, 'created_cache_tokens': 576, 'multimodal_tokens': {'image': 257}}, 'completion_tokens_details': {'reasoning_tokens': 0}}
+2026-12-18 19:26:40 map_signing_ready bound_api_key_len=53
+2026-12-18 19:26:41 vision_ok dt=0.73 raw={"scene":"outdoor","alert":false,"level":"safe","category":"obstacle","direction":"straight","short_tip":"路况平稳","speech":""} parsed={'scene': 'outdoor', 'alert': False, 'level': 'safe', 'category': 'obstacle', 'direction': 'straight', 'short_tip': '路况平稳', 'speech': ''} usage={'prompt_tokens': 731, 'total_tokens': 764, 'completion_tokens': 33, 'prompt_tokens_details': {'cached_tokens': 0, 'created_cache_tokens': 576, 'multimodal_tokens': {'image': 257}}, 'completion_tokens_details': {'reasoning_tokens': 0}}
