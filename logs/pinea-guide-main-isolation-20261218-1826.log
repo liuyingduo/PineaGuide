@@ -1,0 +1,16 @@
+-- [I] [Maix Comm Protocol] auto set pinmap A21 to UART4_TX for uart4
+-- [I] [Maix Comm Protocol] auto set pinmap A22 to UART4_RX for uart4
+-- [I] [Maix Comm Protocol] listening on uart port: uart4(/dev/ttyS4)
+-- [I] wait read key thread exit
+-- [I] read key thread exit
+-- [I] maix multi-media driver used count: 1
+[SAMPLE-VO][SAMPLE_VO_WIN_INFO-334] Win-info: {1, 1, 480x640}
+-- [I] u32BlkCnt = 4, u64BlkSize = 0x70800, pPoolID = 4
+
+-- [I] init fb0 done
+
+[SAMPLE-VO][SAMPLE_VO_WIN_INFO-334] Win-info: {1, 1, 480x640}
+[SAMPLE-VO][SAMPLE_COMM_VO_StartChn-369] layer0 u32Width:480, u32Height:640
+[SAMPLE-VO][SAMPLE_COMM_VO_StartVO-555] done, s32Ret = 0x0
+-- [I] find touch screen device: /dev/input/event1
+[ui-client] UI renderer exited (code=1); restarting

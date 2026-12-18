@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/maixapp/apps/pinea_guide/ui_worker.py", line 96, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/maixapp/apps/pinea_guide/ui_worker.py", line 73, in main
+    pil_img = renderer.render(snapshot)
+  File "/maixapp/apps/pinea_guide/ui_renderer.py", line 557, in render
+    d.line([(308, 334), (320, 321), (332, 334)], fill=OUTLINE, width=3)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/PIL/ImageDraw.py", line 244, in line
+    self.draw.draw_lines(xy, ink, width)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+TypeError: 'int' object is not callable

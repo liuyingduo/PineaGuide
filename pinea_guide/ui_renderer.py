@@ -11,7 +11,25 @@ from typing import Dict, List, Optional, Tuple
 
 from PIL import Image, ImageDraw, ImageFont
 
-from config import ASSETS_DIR, PIP_HEIGHT, PIP_SHM_PATH, PIP_WIDTH, SCREEN_H, SCREEN_W, load_settings
+from config import (
+    ASSETS_DIR,
+    BTN_EXIT,
+    BTN_MODE,
+    BTN_PIP,
+    BTN_PIP_BOX,
+    BTN_SOS,
+    BTN_SOS_DISMISS,
+    BTN_SETTINGS,
+    BTN_SETTINGS_BACK,
+    BTN_VOL_DOWN,
+    BTN_VOL_UP,
+    PIP_HEIGHT,
+    PIP_SHM_PATH,
+    PIP_WIDTH,
+    SCREEN_H,
+    SCREEN_W,
+    load_settings,
+)
 
 # 卡通主题配色（暖棕粗描边 + 软萌马卡龙高对比）
 OUTLINE = (74, 50, 34)       # #4A3222 巧克力暖棕描边
@@ -54,15 +72,6 @@ THEMES = {
         "shadow": (196, 186, 232),
     },
 }
-
-# 触摸按钮热区（x0, y0, x1, y1）
-BTN_EXIT = (562, 10, 628, 54)
-BTN_MODE = (16, 414, 208, 468)
-BTN_PIP = (220, 414, 412, 468)
-BTN_SOS = (424, 414, 624, 468)
-BTN_PIP_BOX = (16, 194, 182, 322)
-BTN_SOS_DISMISS = (16, 396, 624, 470)
-
 
 def _find_font_path() -> Optional[str]:
     candidates = [
@@ -205,6 +214,7 @@ class CartoonRenderer:
         self.font_26 = self._load_font(font_path, 26)
         self.font_30 = self._load_font(font_path, 30)
         self.font_34 = self._load_font(font_path, 34)
+        self.font_48 = self._load_font(font_path, 48)
 
         self.sprites: Dict[str, Image.Image] = {}
         for name in ("pup_happy", "pup_blink", "pup_listen", "pup_caution", "pup_danger", "pup_sos", "pup_sleepy"):
@@ -215,6 +225,7 @@ class CartoonRenderer:
         # 预渲染各主题静态背景（极速贴图，省 CPU）
         self.bg_cache: Dict[str, Image.Image] = {k: self._make_bg(k) for k in THEMES}
         self.sos_bg = self._make_sos_bg()
+        self.settings_bg = self._make_settings_bg()
 
         # 预生成画中画圆角遮罩
         self.pip_mask = Image.new("L", (PIP_WIDTH, PIP_HEIGHT), 0)
@@ -226,11 +237,19 @@ class CartoonRenderer:
         self._settings = load_settings()
         self._settings_ts = time.monotonic()
 
+        # 文本位图缓存：每个不同的 (文字, 字体, 颜色, 锚点, 描边) 只光栅化一次，
+        # 后续帧只做 alpha 贴图，避免长期高频调用 Pillow/FreeType 的原生文字渲染路径。
+        self._text_sprite_cache: Dict[tuple, tuple] = {}
+
     @staticmethod
     def _load_font(path: Optional[str], size: int) -> ImageFont.FreeTypeFont:
         if path:
             try:
-                return ImageFont.truetype(path, size)
+                # 稳定性加固：导盲界面只包含中文/英文短句，不需要复杂脚本的双向排版。
+                # 板端 Pillow 12 默认的 RAQM/HarfBuzz 排字路径绵长且曾出现在 GDB 崩溃栈中，
+                # 这里改走 FreeType 自带的 BASIC 排版；Pillow 绘制也已经隔离到
+                # ui_worker.py 单线程子进程，并配合文本精灵缓存，缩小原生调用面和频率。
+                return ImageFont.truetype(path, size, layout_engine=ImageFont.Layout.BASIC)
             except OSError:
                 pass
         return ImageFont.load_default()
@@ -262,6 +281,95 @@ class CartoonRenderer:
         d.ellipse((16, 86, 244, 314), fill=(255, 226, 222), outline=(255, 182, 176), width=4)
         return img
 
+    def _make_settings_bg(self) -> Image.Image:
+        """声音设置页的柔和天空蓝卡通底图。"""
+        img = Image.new("RGB", (SCREEN_W, SCREEN_H), (232, 245, 253))
+        d = ImageDraw.Draw(img)
+        for x, y, r in ((48, 112, 22), (226, 82, 14), (602, 112, 24), (476, 300, 12), (88, 390, 18), (590, 396, 20)):
+            d.ellipse((x - r, y - r, x + r, y + r), fill=(211, 235, 248))
+        d.ellipse((-100, 326, SCREEN_W + 100, 580), fill=(204, 233, 249))
+        d.ellipse((188, 420, 452, 548), fill=(219, 241, 252))
+        return img
+
+    def _draw_speaker_icon(
+        self,
+        d: ImageDraw.ImageDraw,
+        cx: int,
+        cy: int,
+        volume: int,
+        color=(54, 151, 214),
+    ) -> None:
+        """矢量小喇叭（不依赖 emoji 字体），随音量点亮声波弧线。"""
+        d.polygon(
+            [
+                (cx - 34, cy - 11),
+                (cx - 18, cy - 11),
+                (cx + 2, cy - 30),
+                (cx + 2, cy + 30),
+                (cx - 18, cy + 11),
+                (cx - 34, cy + 11),
+            ],
+            fill=color,
+            outline=OUTLINE,
+        )
+        d.line([(cx - 34, cy - 11), (cx - 18, cy - 11), (cx + 2, cy - 30)], fill=OUTLINE, width=3)
+        d.line([(cx - 34, cy + 11), (cx - 18, cy + 11), (cx + 2, cy + 30)], fill=OUTLINE, width=3)
+        if volume <= 0:
+            d.line([(cx + 12, cy - 12), (cx + 30, cy + 12)], fill=(206, 72, 65), width=5)
+            d.line([(cx + 30, cy - 12), (cx + 12, cy + 12)], fill=(206, 72, 65), width=5)
+            return
+        levels = 1 if volume <= 34 else (2 if volume <= 67 else 3)
+        for i in range(levels):
+            r = 18 + i * 13
+            d.arc((cx + 2 - r, cy - r, cx + 2 + r, cy + r), start=-48, end=48, fill=color, width=4)
+
+    def _render_settings(self, snap: Dict, t: float) -> Image.Image:
+        """仅调节声音的设置页：大按钮 ±10%，清晰大号百分比与滑块。"""
+        vol = max(0, min(100, int(snap.get("output_volume", 30))))
+        img = self.settings_bg.copy()
+        d = ImageDraw.Draw(img)
+
+        # 标题胶囊
+        _draw_cartoon_box(d, (190, 12, 450, 64), radius=22, fill=WHITE, shadow=(170, 211, 234), width=3, shadow_offset=3)
+        self._draw_text_bold(d, (SCREEN_W // 2, 38), "声音设置", self.font_30, fill=TEXT_DARK, anchor="mm")
+
+        # 左侧：倾听中的松果汪
+        bob = int(round(math.sin(t * 3.0) * 3))
+        sp = self.sprites.get("pup_listen") or self.sprites.get("pup_happy")
+        if sp is not None:
+            sp_s = sp.resize((190, 190), Image.Resampling.BILINEAR)
+            img.paste(sp_s, (24, 88 + bob), sp_s)
+
+        # 右侧：当前音量卡片
+        _draw_cartoon_box(d, (240, 84, 616, 290), radius=26, fill=WHITE, shadow=(160, 207, 233), width=3, shadow_offset=4)
+        self._draw_speaker_icon(d, 294, 152, vol)
+        self._draw_text_bold(d, (448, 114), "当前音量", self.font_20, fill=TEXT_MUTED, anchor="mm")
+        vol_color = (206, 72, 65) if vol == 0 else (32, 133, 194)
+        vol_text = "静音" if vol == 0 else f"{vol}%"
+        self._draw_text_bold(d, (448, 168), vol_text, self.font_48, fill=vol_color, anchor="mm")
+
+        # 音量条（直观显示当前档位）
+        sx0, sx1, sy = 280, 588, 242
+        d.rounded_rectangle((sx0, sy - 10, sx1, sy + 10), radius=10, fill=(220, 237, 248), outline=(150, 192, 220), width=2)
+        filled = max(0, min(sx1 - sx0, int((sx1 - sx0) * vol / 100.0)))
+        if filled >= 20:
+            d.rounded_rectangle((sx0, sy - 10, sx0 + filled, sy + 10), radius=10, fill=(64, 168, 226))
+        kx = sx0 + int((sx1 - sx0) * vol / 100.0)
+        d.ellipse((kx - 16, sy - 16, kx + 16, sy + 16), fill=WHITE, outline=(35, 126, 185), width=4)
+        self._draw_text_bold(d, (sx0, 270), "小", self.font_16, fill=TEXT_MUTED, anchor="mm")
+        self._draw_text_bold(d, (sx1, 270), "大", self.font_16, fill=TEXT_MUTED, anchor="mm")
+
+        # 两个超大盲操按钮：每次 ±10%
+        _draw_cartoon_box(d, BTN_VOL_DOWN, radius=24, fill=(255, 235, 194), shadow=(225, 196, 148), width=3, shadow_offset=4)
+        self._draw_text_bold(d, (166, 353), "－ 小声", self.font_34, fill=TEXT_DARK, anchor="mm")
+        _draw_cartoon_box(d, BTN_VOL_UP, radius=24, fill=(203, 244, 223), shadow=(148, 211, 177), width=3, shadow_offset=4)
+        self._draw_text_bold(d, (474, 353), "＋ 大声", self.font_34, fill=TEXT_DARK, anchor="mm")
+
+        # 底部返回按钮
+        _draw_cartoon_box(d, BTN_SETTINGS_BACK, radius=24, fill=(194, 245, 212), shadow=(146, 204, 166), width=3, shadow_offset=4)
+        self._draw_text_bold(d, (320, 439), "完成，返回导盲", self.font_26, fill=TEXT_DARK, anchor="mm")
+        return img
+
     def _draw_text_bold(
         self,
         d: ImageDraw.ImageDraw,
@@ -273,10 +381,40 @@ class CartoonRenderer:
         stroke: int = 0,
         stroke_fill=WHITE,
     ) -> None:
-        if stroke > 0:
-            d.text(xy, text, font=font, fill=fill, anchor=anchor, stroke_width=stroke, stroke_fill=stroke_fill)
-        else:
-            d.text(xy, text, font=font, fill=fill, anchor=anchor)
+        img = getattr(d, "_image", None)
+        if img is None:
+            # 兼容非标准 ImageDraw 对象
+            d.text(
+                xy, text, font=font, fill=fill, anchor=anchor,
+                stroke_width=stroke, stroke_fill=stroke_fill,
+            )
+            return
+
+        key = (text, id(font), fill, anchor, stroke, stroke_fill)
+        entry = self._text_sprite_cache.get(key)
+        if entry is None:
+            # 用与 d.text 相同的锚点/描边参数量出文字包围盒；此时一次性光栅化，
+            # 主循环后续只粘贴小 RGBA 精灵，不再触发 FreeType/HarfBuzz 排字。
+            probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+            bbox = probe.textbbox((0, 0), text, font=font, anchor=anchor, stroke_width=stroke)
+            x0, y0, x1, y1 = (int(v) for v in bbox)
+            w, h = max(1, x1 - x0), max(1, y1 - y0)
+            sprite = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            sd = ImageDraw.Draw(sprite)
+            if stroke > 0:
+                sd.text(
+                    (-x0, -y0), text, font=font, fill=fill, anchor=anchor,
+                    stroke_width=stroke, stroke_fill=stroke_fill,
+                )
+            else:
+                sd.text((-x0, -y0), text, font=font, fill=fill, anchor=anchor)
+            entry = (sprite, x0, y0)
+            if len(self._text_sprite_cache) >= 512:
+                self._text_sprite_cache.clear()
+            self._text_sprite_cache[key] = entry
+
+        sprite, dx, dy = entry
+        img.paste(sprite, (int(xy[0]) + dx, int(xy[1]) + dy), sprite)
 
     def _read_pip_frame(self) -> Optional[Image.Image]:
         try:
@@ -366,6 +504,8 @@ class CartoonRenderer:
         t = time.monotonic()
         if snap.get("sos_active"):
             return self._render_sos(snap, t)
+        if snap.get("settings_open"):
+            return self._render_settings(snap, t)
 
         sprite_name, theme_key = self._pick_sprite(snap, t)
         th = THEMES[theme_key]
@@ -402,17 +542,9 @@ class CartoonRenderer:
             header_txt = "前方畅通 · 安心走"
         self._draw_text_bold(d, (228, 32), header_txt, self.font_20, fill=TEXT_DARK, anchor="lm")
 
-        # 右中：动态声波小胶囊
-        _draw_cartoon_box(d, (496, 12, 554, 52), radius=16, fill=CREAM, shadow=th["shadow"], width=3, shadow_offset=3)
-        active_audio = snap["is_speaking"] or snap["is_listening"]
-        for i in range(4):
-            bx = 510 + i * 10
-            if active_audio:
-                bh = int(6 + 11 * abs(math.sin(t * 9.0 + i * 1.1)))
-            else:
-                bh = 5
-            bar_col = (242, 122, 102) if snap["is_speaking"] else (62, 178, 126)
-            d.rounded_rectangle((bx - 3, 32 - bh, bx + 3, 32 + bh), radius=2, fill=bar_col)
+        # 右中：声音设置入口（替代原声波胶囊）
+        _draw_cartoon_box(d, BTN_SETTINGS, radius=16, fill=(226, 241, 255), shadow=th["shadow"], width=3, shadow_offset=3)
+        self._draw_text_bold(d, (525, 32), "设置", self.font_18, fill=TEXT_DARK, anchor="mm")
 
         # 右：退出按钮
         _draw_cartoon_box(d, BTN_EXIT, radius=16, fill=(255, 236, 230), shadow=th["shadow"], width=3, shadow_offset=3)

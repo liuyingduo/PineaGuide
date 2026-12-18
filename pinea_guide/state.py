@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Deque, Dict, List, Optional
 
-from config import TRIP_LOG_PATH, load_settings
+from config import TRIP_LOG_PATH, VOLUME_MAX, VOLUME_MIN, load_settings, save_settings
 
 
 MODE_LABELS = {
@@ -61,6 +61,10 @@ class GuideState:
     # 画中画摄像头预览开关
     show_pip: bool = True
 
+    # 屏幕设置页与音量（0 = 静音，100 = 最大）
+    settings_open: bool = False
+    output_volume: int = 30
+
     # 时间戳与统计
     state_updated_at: float = field(default_factory=time.monotonic)
     hazard_count: int = 0
@@ -72,7 +76,10 @@ class StateStore:
     def __init__(self) -> None:
         self._lock = threading.Lock()
         settings = load_settings()
-        self._state = GuideState(show_pip=bool(settings.get("show_pip", True)))
+        self._state = GuideState(
+            show_pip=bool(settings.get("show_pip", True)),
+            output_volume=int(settings.get("output_volume", 30)),
+        )
         self._recent_events: Deque[Dict] = deque(maxlen=50)
         self._load_recent_logs()
 
@@ -144,6 +151,8 @@ class StateStore:
                 "sos_reason": s.sos_reason,
                 "sos_notified": s.sos_notified,
                 "show_pip": s.show_pip,
+                "settings_open": s.settings_open,
+                "output_volume": s.output_volume,
                 "hazard_count": s.hazard_count,
                 "tool_call_count": s.tool_call_count,
                 "session_id": s.session_id,
@@ -278,6 +287,7 @@ class StateStore:
             self._state.sos_active = True
             self._state.sos_reason = reason
             self._state.sos_notified = notified_msg
+            self._state.settings_open = False
             self._state.state_updated_at = time.monotonic()
             if source == "model":
                 self._state.tool_call_count += 1
@@ -297,3 +307,37 @@ class StateStore:
         with self._lock:
             self._state.show_pip = not self._state.show_pip
             return self._state.show_pip
+
+    def set_settings_open(self, opened: bool) -> bool:
+        with self._lock:
+            self._state.settings_open = bool(opened)
+            return self._state.settings_open
+
+    def adjust_volume(self, delta: int, source: str = "touch") -> int:
+        with self._lock:
+            current = self._state.output_volume
+        return self.set_volume(current + int(delta), source=source)
+
+    def set_volume(self, value, source: str = "touch") -> int:
+        """更新音量（0~100），立即反映到状态供设置页显示，并持久化到 user_settings.json。"""
+        with self._lock:
+            current = self._state.output_volume
+        try:
+            target = int(round(float(value)))
+        except (TypeError, ValueError):
+            return current
+        target = max(VOLUME_MIN, min(VOLUME_MAX, target))
+        changed = target != current
+        with self._lock:
+            self._state.output_volume = target
+            if changed:
+                self._append_log(
+                    "volume",
+                    {"source": source, "output_volume": target},
+                )
+        if changed:
+            try:
+                save_settings({"output_volume": target})
+            except OSError:
+                pass
+        return target

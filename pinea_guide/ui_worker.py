@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""松果汪导盲 — 单线程 Pillow 渲染子进程。
+
+主进程同时运行 O5 日志线程、HTTP 工具服务线程和 Maix 原生线程；在板端
+CPython 3.13 + Pillow 12/13 上长时间压测发现，后台 Python 线程与 Pillow 原生绘制
+并发会随机触发堆破坏（SIGSEGV / TypeError）。因此把 Pillow 隔离到这个只做渲染的
+单线程子进程：
+
+    主进程 --(原子写 JSON 状态文件)--> ui_worker.py --(原子写 RGB 帧)--> 主进程显示
+"""
+import faulthandler
+import gc
+import json
+import os
+import signal
+import sys
+import time
+from pathlib import Path
+
+APP_DIR = Path(__file__).resolve().parent
+if str(APP_DIR) not in sys.path:
+    sys.path.insert(0, str(APP_DIR))
+
+from config import RENDER_FRAME_PATH, RENDER_INTERVAL, RENDER_STATE_PATH  # noqa: E402
+
+
+def _atomic_write(path: Path, data: bytes) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    with open(tmp, "wb") as f:
+        f.write(data)
+        f.flush()
+    os.replace(tmp, path)
+
+
+def main() -> int:
+    faulthandler.enable()
+    running = True
+
+    # UI 动画让位于实时音频：降低本进程调度优先级，避免和 O5 音频线程争抢 2 核 CPU。
+    try:
+        os.nice(10)
+    except OSError:
+        pass
+
+    def _stop(*_args):
+        nonlocal running
+        running = False
+
+    for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        signal.signal(sig, _stop)
+
+    # 子进程没有其他 Python 线程；关闭自动循环 GC 作为额外保险，只在帧间手动回收。
+    gc.disable()
+    from ui_renderer import CartoonRenderer  # noqa: E402
+
+    renderer = CartoonRenderer()
+    snapshot = None
+    state_sig = None
+    next_gc_ts = time.monotonic() + 30.0
+
+    try:
+        while running:
+            # 父进程退出后及时退出，避免再次留下孤立的渲染进程、占用屏幕。
+            if os.getppid() == 1:
+                break
+            t0 = time.monotonic()
+            try:
+                st = RENDER_STATE_PATH.stat()
+                new_sig = (st.st_ino, st.st_mtime_ns, st.st_size)
+                if new_sig != state_sig:
+                    data = json.loads(RENDER_STATE_PATH.read_bytes().decode("utf-8"))
+                    if isinstance(data, dict):
+                        snapshot = data
+                        state_sig = new_sig
+            except (OSError, ValueError, UnicodeDecodeError):
+                pass
+
+            if snapshot is not None:
+                pil_img = renderer.render(snapshot)
+                _atomic_write(RENDER_FRAME_PATH, pil_img.tobytes())
+
+            now = time.monotonic()
+            if now >= next_gc_ts:
+                gc.collect()
+                next_gc_ts = now + 30.0
+            dt = time.monotonic() - t0
+            if dt < RENDER_INTERVAL:
+                time.sleep(RENDER_INTERVAL - dt)
+    finally:
+        try:
+            if RENDER_FRAME_PATH.exists():
+                RENDER_FRAME_PATH.unlink()
+            tmp = RENDER_FRAME_PATH.with_name(RENDER_FRAME_PATH.name + ".tmp")
+            if tmp.exists():
+                tmp.unlink()
+        except OSError:
+            pass
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

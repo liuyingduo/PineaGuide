@@ -34,13 +34,36 @@ TOOL_BASE_URL = f"http://127.0.0.1:{TOOL_SERVER_PORT}"
 SCREEN_W = 640
 SCREEN_H = 480
 
+# 触摸按钮热区（x0, y0, x1, y1）
+BTN_EXIT = (562, 10, 628, 54)
+BTN_MODE = (16, 414, 208, 468)
+BTN_PIP = (220, 414, 412, 468)
+BTN_SOS = (424, 414, 624, 468)
+BTN_PIP_BOX = (16, 194, 182, 322)
+BTN_SOS_DISMISS = (16, 396, 624, 470)
+BTN_SETTINGS = (496, 12, 554, 52)
+BTN_VOL_DOWN = (24, 306, 308, 400)
+BTN_VOL_UP = (332, 306, 616, 400)
+BTN_SETTINGS_BACK = (24, 414, 616, 468)
+
+# 音量设置范围与步进（0 = 静音）
+VOLUME_MIN = 0
+VOLUME_MAX = 100
+VOLUME_STEP = 10
+
+# 主进程 <-> 独立 UI 渲染子进程的 /dev/shm 原子文件交换路径
+RENDER_STATE_PATH = Path("/dev/shm/pinea_guide_state.json")
+RENDER_FRAME_PATH = Path("/dev/shm/pinea_guide_frame.rgb")
+RENDER_LOG_PATH = APP_DIR / "ui_worker.log"
+RENDER_INTERVAL = 0.10
+
 # 默认用户设置（会被 user_settings.json 覆盖）
 DEFAULT_SETTINGS = {
     "contact_name": "家人（演示）",
     "contact_phone": "138-0000-8888",
     "wearer_note": "视障人士独自出行，如需帮助请致电上方联系人",
     "voice": "builtin:zh-female-calm.wav",
-    "output_volume": 55,
+    "output_volume": 30,
     "show_pip": True,
     "sos_webhook_url": "",  # 可填飞书/钉钉/企业微信机器人 Webhook，留空则仅板端展示+记录
 }
@@ -58,6 +81,10 @@ def load_settings() -> dict:
     env_hook = os.environ.get("PINEA_SOS_WEBHOOK", "").strip()
     if env_hook:
         cfg["sos_webhook_url"] = env_hook
+    try:
+        cfg["output_volume"] = max(VOLUME_MIN, min(VOLUME_MAX, int(cfg.get("output_volume", 30))))
+    except (TypeError, ValueError):
+        cfg["output_volume"] = 30
     return cfg
 
 

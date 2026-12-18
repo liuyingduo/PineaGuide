@@ -7,6 +7,7 @@ pinea_guide/user_settings.json
 pinea_guide/trip_logs.jsonl
 pinea_guide/o5_guide_config.json
 pinea_guide/o5_guide.log
+pinea_guide/ui_worker.log
 pinea_guide/*.tmp
 
 # Local editor / OS files

@@ -1,0 +1,162 @@
+18:33:57 INFO o5.main: MaixCAM2 MiniCPM-O Harness v0.1.0（headless=true）
+18:33:57 INFO o5.main: 配置: /maixapp/apps/pinea_guide/o5_guide_config.json
+18:33:57 INFO o5.main: 网络模式: wifi
+18:33:57 INFO o5.main: 端点: wss://api.modelbest.cn/v1/realtime?model=minicpm-o5-realtime  协议: v5  模式: omni
+18:33:57 INFO o5.main: 日志: /maixapp/apps/pinea_guide/o5_guide.log
+18:33:57 INFO o5.main: 后台大脑: 未配置（delegate_task 不可用）
+18:33:57 INFO o5.main: 音色: builtin:zh-female-calm.wav（sha256 1efbb37fda5f…, 227580 字节 WAV）
+18:33:57 INFO o5.feeder: feeder_camera 子进程已启动：512x384 fps<=15（/maixapp/apps/pinea_guide/guide_camera_feeder.py）
+18:33:57 INFO o5.camera: 摄像头已启动（feeder 512x384 fps<=15，预览 640x480）
+18:33:58 INFO o5.app: 摄像头已收到首帧，恢复显示
+18:33:58 INFO o5.main: headless 模式启动，媒体模式: omni
+18:33:58 INFO o5.audio_io: 线程已提权（SCHED_RR prio 10）
+18:33:58 INFO o5.session: 连接 wss://api.modelbest.cn/v1/realtime?model=minicpm-o5-realtime&mode=video（mode=omni, protocol=5）
+18:33:58 INFO o5.session: state -> Connecting (连接中)
+18:34:00 INFO o5.session: WebSocket 已连接，等待排队/会话
+18:34:00 INFO o5.session: 排队完成，发送 session.init
+18:34:00 INFO o5.session: state -> Initializing (等待 session.created)
+18:34:04 INFO o5.session: session.created: id=04bc89c154fa94c68df84fe9b2dc95b2
+18:34:04 INFO o5.session: state -> Ready (会话就绪)
+18:34:04 INFO o5.audio_io: 麦克风已启动（16k 单声道）
+18:34:04 INFO o5.audio_io: 线程已提权（SCHED_RR prio 10）
+18:34:04 INFO o5.hwref_capture: swref capture: /maixapp/modelbest/releases/1.1.12/apps/map_omni_cam2/o5-hwref-capture --engine axfixed --route 3 --play-rate 48000 --stats 5
+18:34:04 INFO o5.audio.helper: hwref: playback plughw:0,1 buffer=2880 period=480 frames @48000 Hz
+18:34:04 INFO o5.audio.helper: hwref: confirmed full duplex, engine=axfixed ref=software latency=641 target=30ms tail=128ms suppress=-40/-15 mic_slot=0 device=plughw:0,1
+18:34:06 INFO o5.session: 首个 committed ACK（冷启动结束，在途限制 30 -> 2）
+18:34:07 INFO o5.proc_perf: [perf] CPU 37%（-） wifi -63dBm | 上行 79KB/s 下行 0KB/s send 25ms(序 1) 事件循环滞后 0ms | UI -ms(show -) 0.0fps 节拍 0ms | JPEG 10KB 编 20ms b64 0ms copy 0ms 帧间隔 160ms | 播放 -ms 块间隙 0次/最大 0ms 欠载 0
+18:34:08 INFO o5.session: [timing] units=3(+drop 0) 网 51.3ms(均 262.2) 采集->发送 37.0ms(均 42.7) ACK 303.7ms(均 316.6) 响应 -ms(均 -) 收音->出声 -ms(均 -) 建会话 6.23s
+18:34:09 INFO o5.audio.helper: hwref: stats mic=-59.6 out=-62.6 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=832us age_max=1579us xruns=0 underruns=0 slips=0
+18:34:14 INFO o5.audio.helper: hwref: stats mic=-57.5 out=-59.1 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=1418us age_max=2158us xruns=0 underruns=0 slips=0
+18:34:15 INFO o5.hwref_capture: 播放通道就绪: swref helper (24000 Hz -> 24000 Hz)
+18:34:15 INFO o5.audio_io: 播放通道就绪: 24000 Hz
+18:34:17 INFO o5.main: [口播回合] 好的，我这就帮你查一下。
+18:34:17 INFO o5.session: tool_call: web_search {"maxResults":5,"query":"视障人士 电脑 辅助软件 屏幕阅读"}
+18:34:17 INFO o5.proc_perf: [perf] CPU 43%（o5-camera 39%） wifi -63dBm | 上行 97KB/s 下行 36KB/s send 25ms(序 1) 事件循环滞后 0ms | UI -ms(show -) 0.0fps 节拍 0ms | JPEG 10KB 编 19ms b64 0ms copy 0ms 帧间隔 106ms | 播放 960ms 块间隙 0次/最大 0ms 欠载 0
+18:34:18 INFO o5.main: [打断] 让位收束，清口播积压
+18:34:18 INFO o5.audio_io: 打断：播放缓冲已清空（aplay 重建）
+18:34:18 INFO o5.session: [timing] units=13(+drop 0) 网 57.4ms(均 165.5) 采集->发送 28.7ms(均 41.8) ACK 346.1ms(均 350.6) 响应 136.7ms(均 258.6) 收音->出声 1.4ms(均 1.4) 建会话 6.23s
+18:34:19 INFO o5.audio.helper: hwref: stats mic=-16.5 out=-25.1 dBFS ref_active=28% reduction_when_ref_active=8.6 dB alsa_fill=50ms queue=0ms age_avg=1819us age_max=2504us xruns=0 underruns=0 slips=0
+18:34:21 INFO o5.main: 前台工具 web_search: 搜到 5 条（来源 anysearch_free，外部网页内容未核实，引用附 URL）：
+1. 视障人士使用辅助工具浏览香港政府一站通（https://www.gov.hk/sc/about/accessibility/assistivet
+18:34:24 INFO o5.audio.helper: hwref: stats mic=-38.0 out=-38.0 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=2146us age_max=2771us xruns=0 underruns=0 slips=0
+18:34:27 INFO o5.hwref_capture: 播放通道就绪: swref helper (24000 Hz -> 24000 Hz)
+18:34:27 INFO o5.audio_io: 播放通道就绪: 24000 Hz
+18:34:27 INFO o5.proc_perf: [perf] CPU 44%（o5-camera 41%） wifi -62dBm | 上行 96KB/s 下行 15KB/s send 23ms(序 2) 事件循环滞后 0ms | UI -ms(show -) 0.0fps 节拍 0ms | JPEG 10KB 编 19ms b64 0ms copy 0ms 帧间隔 116ms | 播放 813ms 块间隙 0次/最大 0ms 欠载 0
+18:34:27 INFO o5.main: [口播回合] 你在室内，正对着一扇白色房门。
+18:34:27 INFO o5.session: tool_call: update_guide_state {"category":"clear","direction":"straight","level":"safe","short_tip":"前方安全"}
+18:34:27 INFO o5.main: 前台工具 update_guide_state: {"ok": true, "displayed": "前方安全", "level": "safe"}
+18:34:28 INFO o5.session: [timing] units=23(+drop 0) 网 60.9ms(均 133.8) 采集->发送 85.5ms(均 114.4) ACK 432.0ms(均 665.7) 响应 332.4ms(均 283.2) 收音->出声 10014.5ms(均 5007.9) 建会话 6.23s
+18:34:29 INFO o5.audio.helper: hwref: stats mic=-15.6 out=-29.0 dBFS ref_active=32% reduction_when_ref_active=13.5 dB alsa_fill=40ms queue=30ms age_avg=2326us age_max=3241us xruns=0 underruns=0 slips=0
+18:34:31 INFO o5.main: [口播回合] 门开了，前面是房间，地面平整可以走。
+18:34:31 WARNING o5.audio_io: 播放队列溢出，已丢弃 1 块
+18:34:32 INFO o5.main: [打断] 让位收束，清口播积压
+18:34:32 INFO o5.audio_io: 打断：播放缓冲已清空（aplay 重建）
+18:34:34 INFO o5.hwref_capture: 播放通道就绪: swref helper (24000 Hz -> 24000 Hz)
+18:34:34 INFO o5.audio_io: 播放通道就绪: 24000 Hz
+18:34:34 INFO o5.audio.helper: hwref: stats mic=-19.2 out=-31.9 dBFS ref_active=25% reduction_when_ref_active=12.8 dB alsa_fill=40ms queue=0ms age_avg=1614us age_max=3007us xruns=0 underruns=0 slips=0
+18:34:36 INFO o5.main: [口播回合] 前面有沙发和饮水机，注意绕行。
+18:34:37 INFO o5.main: [打断] 让位收束，清口播积压
+18:34:37 INFO o5.audio_io: 打断：播放缓冲已清空（aplay 重建）
+18:34:37 INFO o5.proc_perf: [perf] CPU 43%（o5-camera 38%） wifi -47dBm | 上行 99KB/s 下行 125KB/s send 25ms(序 2) 事件循环滞后 0ms | UI -ms(show -) 0.0fps 节拍 0ms | JPEG 10KB 编 19ms b64 0ms copy 0ms 帧间隔 107ms | 播放 895ms 块间隙 2次/最大 95ms 欠载 0
+18:34:38 INFO o5.session: [timing] units=33(+drop 0) 网 29.1ms(均 118.9) 采集->发送 52.6ms(均 99.0) ACK 290.8ms(均 579.3) 响应 337.3ms(均 283.7) 收音->出声 3028.9ms(均 4348.2) 建会话 6.23s
+18:34:39 INFO o5.audio.helper: hwref: stats mic=-16.4 out=-30.5 dBFS ref_active=40% reduction_when_ref_active=14.1 dB alsa_fill=50ms queue=0ms age_avg=448us age_max=1004us xruns=0 underruns=0 slips=0
+18:34:41 ERROR o5.feeder: feeder 子进程异常退出：signal: 11 (SIGSEGV)，相机采集结束
+18:34:41 INFO o5.camera: o5-camera: 帧源已结束，采集线程退出
+18:34:44 INFO o5.hwref_capture: 播放通道就绪: swref helper (24000 Hz -> 24000 Hz)
+18:34:44 INFO o5.audio_io: 播放通道就绪: 24000 Hz
+18:34:44 INFO o5.audio.helper: hwref: stats mic=-33.2 out=-33.1 dBFS ref_active=0% reduction_when_ref_active=8.1 dB alsa_fill=40ms queue=20ms age_avg=437us age_max=1017us xruns=0 underruns=0 slips=0
+18:34:46 INFO o5.main: [口播回合] 你正摸着餐桌，上面有饮料和零食。
+18:34:47 INFO o5.main: [打断] 让位收束，清口播积压
+18:34:47 INFO o5.audio_io: 打断：播放缓冲已清空（aplay 重建）
+18:34:47 INFO o5.proc_perf: [perf] CPU 18%（-） wifi -51dBm | 上行 101KB/s 下行 51KB/s send 26ms(序 2) 事件循环滞后 0ms | UI -ms(show -) 0.0fps 节拍 0ms | JPEG 11KB 编 19ms b64 0ms copy 0ms 帧间隔 92ms | 播放 884ms 块间隙 2次/最大 54ms 欠载 0
+18:34:48 INFO o5.session: [timing] units=43(+drop 0) 网 76.3ms(均 104.3) 采集->发送 23.8ms(均 96.3) ACK 249.3ms(均 556.4) 响应 347.2ms(均 294.2) 收音->出声 7958.5ms(均 5250.8) 建会话 6.23s
+18:34:49 INFO o5.audio.helper: hwref: stats mic=-17.3 out=-28.2 dBFS ref_active=40% reduction_when_ref_active=11.3 dB alsa_fill=40ms queue=0ms age_avg=430us age_max=1046us xruns=0 underruns=0 slips=0
+18:34:50 INFO o5.hwref_capture: 播放通道就绪: swref helper (24000 Hz -> 24000 Hz)
+18:34:50 INFO o5.audio_io: 播放通道就绪: 24000 Hz
+18:34:53 INFO o5.main: [口播回合] 这是屏幕阅读器，能把文字朗读出来。
+18:34:54 INFO o5.audio_io: 打断：播放缓冲已清空（aplay 重建）
+18:34:54 INFO o5.main: [打断] 让位收束，清口播积压
+18:34:54 INFO o5.audio.helper: hwref: stats mic=-18.6 out=-30.1 dBFS ref_active=56% reduction_when_ref_active=11.5 dB alsa_fill=50ms queue=0ms age_avg=435us age_max=1043us xruns=0 underruns=0 slips=0
+18:34:57 INFO o5.proc_perf: [perf] CPU 2%（-） wifi -49dBm | 上行 101KB/s 下行 50KB/s send 29ms(序 1) 事件循环滞后 0ms | UI -ms(show -) 0.0fps 节拍 0ms | JPEG 11KB 编 19ms b64 0ms copy 0ms 帧间隔 0ms | 播放 896ms 块间隙 1次/最大 88ms 欠载 0
+18:34:58 INFO o5.session: [timing] units=53(+drop 0) 网 99.5ms(均 100.3) 采集->发送 34.3ms(均 36.6) ACK 273.1ms(均 290.8) 响应 209.1ms(均 282.1) 收音->出声 3936.6ms(均 4988.0) 建会话 6.23s
+18:34:59 INFO o5.hwref_capture: 播放通道就绪: swref helper (24000 Hz -> 24000 Hz)
+18:34:59 INFO o5.audio_io: 播放通道就绪: 24000 Hz
+18:34:59 INFO o5.audio.helper: hwref: stats mic=-37.1 out=-37.5 dBFS ref_active=1% reduction_when_ref_active=14.8 dB alsa_fill=40ms queue=30ms age_avg=469us age_max=991us xruns=0 underruns=0 slips=0
+18:35:01 INFO o5.main: [口播回合] 你摸着的是餐桌边缘，上面放着饮料。
+18:35:02 INFO o5.main: [打断] 让位收束，清口播积压
+18:35:02 INFO o5.audio_io: 打断：播放缓冲已清空（aplay 重建）
+18:35:04 INFO o5.audio.helper: hwref: stats mic=-16.0 out=-24.3 dBFS ref_active=38% reduction_when_ref_active=8.3 dB alsa_fill=50ms queue=0ms age_avg=449us age_max=1008us xruns=0 underruns=0 slips=0
+18:35:07 INFO o5.hwref_capture: 播放通道就绪: swref helper (24000 Hz -> 24000 Hz)
+18:35:07 INFO o5.audio_io: 播放通道就绪: 24000 Hz
+18:35:07 INFO o5.proc_perf: [perf] CPU 2%（-） wifi -47dBm | 上行 101KB/s 下行 58KB/s send 29ms(序 1) 事件循环滞后 0ms | UI -ms(show -) 0.0fps 节拍 0ms | JPEG 11KB 编 19ms b64 0ms copy 0ms 帧间隔 0ms | 播放 888ms 块间隙 1次/最大 187ms 欠载 0
+18:35:08 INFO o5.session: [timing] units=63(+drop 0) 网 64.2ms(均 92.3) 采集->发送 37.8ms(均 30.8) ACK 263.0ms(均 277.4) 响应 358.5ms(均 291.6) 收音->出声 5841.5ms(均 5261.2) 建会话 6.23s
+18:35:09 INFO o5.main: [口播回合] 你在室内客厅的餐桌旁。
+18:35:09 INFO o5.audio.helper: hwref: stats mic=-19.1 out=-34.0 dBFS ref_active=33% reduction_when_ref_active=17.8 dB alsa_fill=50ms queue=20ms age_avg=468us age_max=1018us xruns=0 underruns=0 slips=0
+18:35:10 INFO o5.main: [打断] 让位收束，清口播积压
+18:35:10 INFO o5.audio_io: 打断：播放缓冲已清空（aplay 重建）
+18:35:14 INFO o5.hwref_capture: 播放通道就绪: swref helper (24000 Hz -> 24000 Hz)
+18:35:14 INFO o5.audio_io: 播放通道就绪: 24000 Hz
+18:35:14 INFO o5.audio.helper: hwref: stats mic=-38.6 out=-39.4 dBFS ref_active=1% reduction_when_ref_active=19.8 dB alsa_fill=40ms queue=0ms age_avg=465us age_max=1045us xruns=0 underruns=0 slips=0
+18:35:16 INFO o5.main: [口播回合] 你还在餐桌旁，周围有沙发和椅子。
+18:35:17 INFO o5.main: [打断] 让位收束，清口播积压
+18:35:17 INFO o5.audio_io: 打断：播放缓冲已清空（aplay 重建）
+18:35:17 INFO o5.proc_perf: [perf] CPU 2%（-） wifi -49dBm | 上行 101KB/s 下行 62KB/s send 28ms(序 1) 事件循环滞后 0ms | UI -ms(show -) 0.0fps 节拍 0ms | JPEG 11KB 编 19ms b64 0ms copy 0ms 帧间隔 0ms | 播放 849ms 块间隙 2次/最大 167ms 欠载 0
+18:35:18 INFO o5.session: [timing] units=73(+drop 0) 网 45.0ms(均 85.0) 采集->发送 37.1ms(均 28.9) ACK 276.9ms(均 270.8) 响应 391.8ms(均 285.7) 收音->出声 5155.1ms(均 5247.9) 建会话 6.23s
+18:35:19 INFO o5.audio.helper: hwref: stats mic=-19.1 out=-29.5 dBFS ref_active=34% reduction_when_ref_active=10.6 dB alsa_fill=50ms queue=0ms age_avg=452us age_max=1037us xruns=0 underruns=0 slips=0
+18:35:21 INFO o5.hwref_capture: 播放通道就绪: swref helper (24000 Hz -> 24000 Hz)
+18:35:21 INFO o5.audio_io: 播放通道就绪: 24000 Hz
+18:35:23 INFO o5.main: [口播回合] 画面暂时没变化，你还在桌边。
+18:35:24 INFO o5.main: [打断] 让位收束，清口播积压
+18:35:24 INFO o5.audio_io: 打断：播放缓冲已清空（aplay 重建）
+18:35:24 INFO o5.audio.helper: hwref: stats mic=-20.2 out=-35.1 dBFS ref_active=31% reduction_when_ref_active=15.0 dB alsa_fill=40ms queue=0ms age_avg=473us age_max=1024us xruns=0 underruns=0 slips=0
+18:35:27 INFO o5.proc_perf: [perf] CPU 2%（-） wifi -45dBm | 上行 101KB/s 下行 35KB/s send 28ms(序 1) 事件循环滞后 0ms | UI -ms(show -) 0.0fps 节拍 0ms | JPEG 11KB 编 19ms b64 0ms copy 0ms 帧间隔 0ms | 播放 856ms 块间隙 0次/最大 0ms 欠载 0
+18:35:28 INFO o5.session: [timing] units=83(+drop 0) 网 29.8ms(均 78.7) 采集->发送 39.8ms(均 28.4) ACK 236.8ms(均 261.0) 响应 188.1ms(均 276.8) 收音->出声 4910.7ms(均 5210.4) 建会话 6.23s
+18:35:29 INFO o5.audio.helper: hwref: stats mic=-46.5 out=-46.6 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=457us age_max=995us xruns=0 underruns=0 slips=0
+18:35:30 INFO o5.hwref_capture: 播放通道就绪: swref helper (24000 Hz -> 24000 Hz)
+18:35:30 INFO o5.audio_io: 播放通道就绪: 24000 Hz
+18:35:32 INFO o5.main: [口播回合] 画面依然停在餐桌，你可以动一下。
+18:35:34 INFO o5.audio.helper: hwref: stats mic=-18.4 out=-25.6 dBFS ref_active=38% reduction_when_ref_active=7.5 dB alsa_fill=50ms queue=0ms age_avg=472us age_max=1084us xruns=0 underruns=0 slips=0
+18:35:37 INFO o5.proc_perf: [perf] CPU 2%（-） wifi -72dBm | 上行 70KB/s 下行 42KB/s send 28ms(序 1) 事件循环滞后 0ms | UI -ms(show -) 0.0fps 节拍 0ms | JPEG 11KB 编 19ms b64 0ms copy 0ms 帧间隔 0ms | 播放 884ms 块间隙 1次/最大 160ms 欠载 0
+18:35:38 INFO o5.session: [timing] units=89(+drop 0) 网 142.2ms(均 82.2) 采集->发送 22.4ms(均 28.1) ACK 282.6ms(均 263.4) 响应 476.2ms(均 293.4) 收音->出声 7266.0ms(均 5416.0) 建会话 6.23s
+18:35:39 INFO o5.audio.helper: hwref: stats mic=-32.8 out=-32.7 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=473us age_max=1025us xruns=0 underruns=0 slips=0
+18:35:44 INFO o5.audio.helper: hwref: stats mic=-30.7 out=-30.7 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=50ms queue=0ms age_avg=482us age_max=1016us xruns=0 underruns=0 slips=0
+18:35:47 INFO o5.proc_perf: [perf] CPU 1%（-） wifi -66dBm | 上行 20KB/s 下行 0KB/s send 26ms(序 1) 事件循环滞后 0ms | UI -ms(show -) 0.0fps 节拍 0ms | JPEG 11KB 编 19ms b64 0ms copy 0ms 帧间隔 0ms | 播放 884ms 块间隙 0次/最大 0ms 欠载 0
+18:35:48 INFO o5.session: [timing] units=93(+drop 0) 网 257.8ms(均 91.5) 采集->发送 10687.1ms(均 1247.6) ACK 1798.1ms(均 1205.4) 响应 476.2ms(均 293.4) 收音->出声 7266.0ms(均 5416.0) 建会话 6.23s
+18:35:49 INFO o5.audio.helper: hwref: stats mic=-50.1 out=-50.3 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=481us age_max=1111us xruns=0 underruns=0 slips=0
+18:35:54 INFO o5.audio.helper: hwref: stats mic=-27.0 out=-37.9 dBFS ref_active=6% reduction_when_ref_active=11.2 dB alsa_fill=40ms queue=30ms age_avg=484us age_max=1030us xruns=0 underruns=0 slips=0
+18:35:57 INFO o5.proc_perf: [perf] CPU 2%（-） wifi -74dBm | 上行 60KB/s 下行 14KB/s send 22ms(序 2) 事件循环滞后 0ms | UI -ms(show -) 0.0fps 节拍 0ms | JPEG 11KB 编 19ms b64 0ms copy 0ms 帧间隔 0ms | 播放 901ms 块间隙 0次/最大 0ms 欠载 0
+18:35:57 INFO o5.main: [口播回合] 抱歉，画面确实没更新，你还在桌边。
+18:35:58 INFO o5.session: [timing] units=98(+drop 0) 网 118.4ms(均 92.8) 采集->发送 15131.3ms(均 3302.4) ACK 6221.9ms(均 1695.3) 响应 476.2ms(均 293.4) 收音->出声 25280.3ms(均 8414.5) 建会话 6.23s
+18:35:59 INFO o5.audio.helper: hwref: stats mic=-19.0 out=-42.2 dBFS ref_active=16% reduction_when_ref_active=23.8 dB alsa_fill=40ms queue=0ms age_avg=497us age_max=1026us xruns=0 underruns=0 slips=0
+18:36:04 INFO o5.audio.helper: hwref: stats mic=-49.3 out=-49.5 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=479us age_max=1054us xruns=0 underruns=0 slips=0
+18:36:06 INFO o5.main: [打断] 让位收束，清口播积压
+18:36:06 INFO o5.audio_io: 打断：播放缓冲已清空（aplay 重建）
+18:36:07 INFO o5.proc_perf: [perf] CPU 1%（-） wifi -74dBm | 上行 20KB/s 下行 35KB/s send 20ms(序 2) 事件循环滞后 0ms | UI -ms(show -) 0.0fps 节拍 0ms | JPEG 11KB 编 19ms b64 0ms copy 0ms 帧间隔 0ms | 播放 857ms 块间隙 0次/最大 0ms 欠载 0
+18:36:08 INFO o5.session: [timing] units=99(+drop 0) 网 466.5ms(均 173.2) 采集->发送 22911.6ms(均 4065.1) ACK 12589.1ms(均 2106.6) 响应 8780.8ms(均 946.3) 收音->出声 1.8ms(均 7767.4) 建会话 6.23s
+18:36:09 INFO o5.audio.helper: hwref: stats mic=-48.5 out=-48.8 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=475us age_max=1012us xruns=0 underruns=0 slips=0
+18:36:14 INFO o5.audio.helper: hwref: stats mic=-48.3 out=-48.5 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=481us age_max=1042us xruns=0 underruns=0 slips=0
+18:36:17 INFO o5.proc_perf: [perf] CPU 1%（-） wifi -72dBm | 上行 81KB/s 下行 1KB/s send 18ms(序 2) 事件循环滞后 0ms | UI -ms(show -) 0.0fps 节拍 0ms | JPEG 11KB 编 19ms b64 0ms copy 0ms 帧间隔 0ms | 播放 857ms 块间隙 0次/最大 0ms 欠载 0
+18:36:18 INFO o5.session: [timing] units=108(+drop 0) 网 174.3ms(均 179.7) 采集->发送 24848.3ms(均 11274.2) ACK 2811.6ms(均 3003.0) 响应 8780.8ms(均 946.3) 收音->出声 1.8ms(均 7767.4) 建会话 6.23s
+18:36:19 INFO o5.audio.helper: hwref: stats mic=-48.5 out=-48.7 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=50ms queue=0ms age_avg=487us age_max=1022us xruns=0 underruns=0 slips=0
+18:36:24 INFO o5.audio.helper: hwref: stats mic=-48.4 out=-48.7 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=491us age_max=1023us xruns=0 underruns=0 slips=0
+18:36:26 WARNING o5.session: outbox 溢出，丢弃最旧 unit（保持实时）
+18:36:27 INFO o5.proc_perf: [perf] CPU 1%（-） wifi -78dBm | 上行 40KB/s 下行 1KB/s send 16ms(序 2) 事件循环滞后 0ms | UI -ms(show -) 0.0fps 节拍 0ms | JPEG 11KB 编 19ms b64 0ms copy 0ms 帧间隔 0ms | 播放 857ms 块间隙 0次/最大 0ms 欠载 0
+18:36:27 WARNING o5.session: outbox 溢出，丢弃最旧 unit（保持实时）
+18:36:28 INFO o5.session: [timing] units=112(+drop 2) 网 297.7ms(均 200.9) 采集->发送 29476.3ms(均 14977.7) ACK 6112.5ms(均 3575.5) 响应 8780.8ms(均 946.3) 收音->出声 1.8ms(均 7767.4) 建会话 6.23s
+18:36:29 INFO o5.audio.helper: hwref: stats mic=-49.9 out=-50.2 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=50ms queue=0ms age_avg=487us age_max=1018us xruns=0 underruns=0 slips=0
+18:36:29 WARNING o5.session: outbox 溢出，丢弃最旧 unit（保持实时）
+18:36:30 WARNING o5.session: outbox 溢出，丢弃最旧 unit（保持实时）
+18:36:31 WARNING o5.session: outbox 溢出，丢弃最旧 unit（保持实时）
+18:36:34 INFO o5.audio.helper: hwref: stats mic=-51.7 out=-52.0 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=495us age_max=1093us xruns=0 underruns=0 slips=0
+18:36:37 INFO o5.proc_perf: [perf] CPU 2%（-） wifi -68dBm | 上行 131KB/s 下行 2KB/s send 15ms(序 2) 事件循环滞后 0ms | UI -ms(show -) 0.0fps 节拍 0ms | JPEG 11KB 编 19ms b64 0ms copy 0ms 帧间隔 0ms | 播放 857ms 块间隙 0次/最大 0ms 欠载 0
+18:36:38 INFO o5.session: [timing] units=127(+drop 5) 网 492.2ms(均 211.6) 采集->发送 21794.7ms(均 25156.7) ACK 1036.4ms(均 3019.2) 响应 8780.8ms(均 946.3) 收音->出声 1.8ms(均 7767.4) 建会话 6.23s
+18:36:39 INFO o5.audio.helper: hwref: stats mic=-48.1 out=-48.3 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=490us age_max=1032us xruns=0 underruns=0 slips=0
+18:36:44 INFO o5.audio.helper: hwref: stats mic=-51.2 out=-51.6 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=482us age_max=1054us xruns=0 underruns=0 slips=0
+18:36:47 INFO o5.proc_perf: [perf] CPU 2%（-） wifi -66dBm | 上行 201KB/s 下行 3KB/s send 17ms(序 2) 事件循环滞后 0ms | UI -ms(show -) 0.0fps 节拍 0ms | JPEG 11KB 编 19ms b64 0ms copy 0ms 帧间隔 0ms | 播放 857ms 块间隙 0次/最大 0ms 欠载 0
+18:36:48 INFO o5.session: [timing] units=147(+drop 5) 网 346.8ms(均 260.2) 采集->发送 11581.0ms(均 19488.5) ACK 605.7ms(均 899.6) 响应 8780.8ms(均 946.3) 收音->出声 1.8ms(均 7767.4) 建会话 6.23s
+18:36:49 INFO o5.audio.helper: hwref: stats mic=-48.4 out=-48.6 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=479us age_max=1035us xruns=0 underruns=0 slips=0
+18:36:54 INFO o5.audio.helper: hwref: stats mic=-50.3 out=-50.6 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=483us age_max=1045us xruns=0 underruns=0 slips=0
+18:36:57 INFO o5.proc_perf: [perf] CPU 2%（-） wifi -74dBm | 上行 231KB/s 下行 4KB/s send 15ms(序 2) 事件循环滞后 0ms | UI -ms(show -) 0.0fps 节拍 0ms | JPEG 11KB 编 19ms b64 0ms copy 0ms 帧间隔 0ms | 播放 857ms 块间隙 0次/最大 0ms 欠载 0
+18:36:58 INFO o5.session: [timing] units=169(+drop 5) 网 235.6ms(均 269.8) 采集->发送 10.2ms(均 8019.9) ACK 1154.3ms(均 871.2) 响应 8780.8ms(均 946.3) 收音->出声 1.8ms(均 7767.4) 建会话 6.23s
+18:36:59 INFO o5.audio.helper: hwref: stats mic=-34.0 out=-33.9 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=511us age_max=1094us xruns=0 underruns=0 slips=0
+18:37:04 INFO o5.audio.helper: hwref: stats mic=-36.7 out=-36.5 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=50ms queue=0ms age_avg=474us age_max=1008us xruns=0 underruns=0 slips=0

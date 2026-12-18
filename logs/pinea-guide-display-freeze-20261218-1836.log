@@ -1,0 +1,48 @@
+18:36:53
+ 18:36:53 up 4 min,  0 users,  load average: 2.71, 1.95, 0.86
+275.33 365.12
+=== POWER ===
+Discharging
+100
+4212000
+=== PROCESSES ===
+   3349       1 Rsl  10.6 10.8 49872       03:00 python3 /maixapp/apps/pinea_guide/main.py
+   3360    3349 S    25.1  9.9 45572       02:58 /usr/local/bin/python3 -u -X faulthandler /maixapp/apps/pinea_guide/ui_worker.py
+   3363    3349 Sl   11.7  3.8 17768       02:57 /maixapp/modelbest/current/apps/map_omni_cam2/o5-harness-rs --headless --mode omni --config /maixapp/apps/pinea_guide/o5_guide_config.json --log-file /maixapp/apps/pinea_guide/o5_guide.log
+   3467    3363 Sl    8.6  1.0  4812       02:49 /maixapp/modelbest/releases/1.1.12/apps/map_omni_cam2/o5-hwref-capture --engine axfixed --route 3 --play-rate 48000 --stats 5
+=== SHM ===
+-rw-r--r-- 1 root root 921600 2026-12-18 18:36:53.777415602 +0800 /dev/shm/pinea_guide_frame.rgb
+-rw-r--r-- 1 root root  51984 2026-12-18 18:34:41.177875940 +0800 /dev/shm/pinea_guide_pip.rgb
+-rw-r--r-- 1 root root    504 2026-12-18 18:36:53.847410659 +0800 /dev/shm/pinea_guide_state.json
+=== FRAME HASHES ===
+2d06ef76996d03f9c7c87f847b692261f2ff5a17cf6d00a5f1d025ba0bfe8558  /dev/shm/pinea_guide_frame.rgb
+f0933b509c2357580b11ef1bab82486b2f9558f1fbdb6477c0c738a5334149a3  /dev/shm/pinea_guide_frame.rgb
+24a0b02d9abd817a65118ce460b2c5f838df88d3111c6329bfc6f8aa88b4b07d  /dev/shm/pinea_guide_frame.rgb
+=== DISPLAY THREAD STACK ===
+[<0>] __switch_to+0xb8/0xe8
+[<0>] drm_atomic_helper_wait_for_vblanks.part.0+0x1ac/0x260
+[<0>] drm_atomic_helper_commit_tail_rpm+0x60/0x78
+[<0>] commit_tail+0x40/0x78
+[<0>] drm_atomic_helper_commit+0xc8/0x140
+[<0>] drm_atomic_commit+0x48/0x58
+[<0>] drm_mode_atomic_ioctl+0x888/0x970
+[<0>] drm_ioctl_kernel+0x90/0xe8
+[<0>] drm_ioctl+0x1c8/0x3a8
+[<0>] do_vfs_ioctl+0x464/0x840
+[<0>] ksys_ioctl+0x44/0x90
+[<0>] __arm64_sys_ioctl+0x1c/0x28
+[<0>] el0_svc_handler+0x6c/0xd8
+[<0>] el0_svc+0x8/0xc
+[<0>] 0xffffffffffffffff
+=== TRIP TAIL ===
+ "source": "web", "mode": "crossing"}
+{"ts": "2026-12-18 18:29:37", "type": "guide_state", "source": "web", "level": "caution", "category": "stairs", "direction": "left", "tip": "前方2米有台阶，请靠左慢行"}
+{"ts": "2026-12-18 18:29:38", "type": "sos", "source": "web", "reason": "自动验证", "notified": "板端已记录（未配置家属推送 Webhook）"}
+{"ts": "2026-12-18 18:29:39", "type": "guide_state", "source": "web", "level": "safe", "category": "clear", "direction": "straight", "tip": "前方畅通，请安心直行"}
+{"ts": "2026-12-18 18:34:27", "type": "guide_state", "source": "model", "level": "safe", "category": "clear", "direction": "straight", "tip": "前方安全"}
+{"ts": "2026-12-18 18:36:14", "type": "mode_switch", "source": "touch", "mode": "crossing"}
+{"ts": "2026-12-18 18:36:16", "type": "mode_switch", "source": "touch", "mode": "indoor"}
+=== UI WORKER LOG SIZE ===
+0 /maixapp/apps/pinea_guide/ui_worker.log
+=== MAIN STDOUT ===
+0 /maixapp/tmp/last_run.log

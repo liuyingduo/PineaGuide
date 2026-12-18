@@ -242,8 +242,15 @@ def start_tool_server(store: StateStore) -> Tuple[ThreadingHTTPServer, threading
                 new_mode = store.switch_mode(req_mode if req_mode in MODE_LABELS else None, source=source)
                 self._send_json(200, {"ok": True, "mode": new_mode, "label": MODE_LABELS[new_mode]})
 
+            elif path == "/tool/volume":
+                new_volume = store.set_volume(body.get("volume"), source=source)
+                self._send_json(200, {"ok": True, "output_volume": new_volume})
+
             elif path == "/api/settings":
                 updated = save_settings(body)
+                if "output_volume" in body:
+                    store.set_volume(updated.get("output_volume"), source="web")
+                    updated = load_settings()
                 self._send_json(200, {"ok": True, "settings": updated})
 
             else:

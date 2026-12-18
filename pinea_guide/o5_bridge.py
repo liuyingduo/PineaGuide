@@ -310,11 +310,14 @@ class HarnessBridge:
                     self.proc.wait(timeout=2)
                 except Exception:
                     pass
+        # 给喂流/音频 helper 一点时间优雅退出（释放摄像头 / ALSA），不要立刻 -9。
+        time.sleep(0.8)
+
         # 兜底清理喂流与音频子进程，防止占用摄像头或声卡
         for pat in ("guide_camera_feeder.py", "o5-hwref-capture", "o5-axera-capture"):
             try:
                 subprocess.run(
-                    ["pkill", "-9", "-f", pat],
+                    ["pkill", "-TERM", "-f", pat],
                     stdin=subprocess.DEVNULL,
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,
@@ -322,3 +325,30 @@ class HarnessBridge:
                 )
             except Exception:
                 pass
+        time.sleep(0.2)
+        for pat in ("guide_camera_feeder.py", "o5-hwref-capture", "o5-axera-capture"):
+            try:
+                subprocess.run(
+                    ["pkill", "-KILL", "-f", pat],
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    timeout=2,
+                )
+            except Exception:
+                pass
+
+        # 等旧日志线程彻底退出，避免 restart 后新旧两个 tail 线程同时消费同一日志。
+        thread = self._tail_thread
+        if thread is not None and thread is not threading.current_thread():
+            try:
+                thread.join(timeout=1.0)
+            except RuntimeError:
+                pass
+        self._tail_thread = None
+
+    def restart(self) -> bool:
+        """按最新 user_settings.json 重建配置并重启官方 O5 Harness（用于音量热更新）。"""
+        self.stop()
+        time.sleep(0.2)
+        return self.start()

@@ -1,0 +1,127 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/aarch64-linux-gnu/libthread_db.so.1".
+warning: Cannot parse .gnu_debugdata section; LZMA support was disabled at compile time
+[New Thread 0xffffefa0e100 (LWP 14285)]
+-- [I] [Maix Comm Protocol] auto set pinmap A21 to UART4_TX for uart4
+-- [I] [Maix Comm Protocol] auto set pinmap A22 to UART4_RX for uart4
+-- [I] [Maix Comm Protocol] listening on uart port: uart4(/dev/ttyS4)
+[New Thread 0xffffef1fe100 (LWP 14286)]
+-- [I] wait read key thread exit
+-- [I] read key thread exit
+[Thread 0xffffefa0e100 (LWP 14285) exited]
+[New Thread 0xffffefa0e100 (LWP 14287)]
+-- [I] maix multi-media driver used count: 1
+[New Thread 0xffffee88f100 (LWP 14288)]
+[SAMPLE-VO][SAMPLE_VO_WIN_INFO-334] Win-info: {1, 1, 480x640}
+-- [I] u32BlkCnt = 4, u64BlkSize = 0x70800, pPoolID = 4
+
+-- [I] init fb0 done
+
+[New Thread 0xffffee07f100 (LWP 14289)]
+[SAMPLE-VO][SAMPLE_VO_WIN_INFO-334] Win-info: {1, 1, 480x640}
+[SAMPLE-VO][SAMPLE_COMM_VO_StartChn-369] layer0 u32Width:480, u32Height:640
+[SAMPLE-VO][SAMPLE_COMM_VO_StartVO-555] done, s32Ret = 0x0
+-- [W] pwm 3 already exported, unexport first automatically
+-- [I] find touch screen device: /dev/input/event1
+[New Thread 0xffffe594f100 (LWP 14298)]
+[Detaching after vfork from child process 14299]
+[New Thread 0xffffe4c8b100 (LWP 14300)]
+[New Thread 0xffffdbfff100 (LWP 14399)]
+[Thread 0xffffdbfff100 (LWP 14399) exited]
+[New Thread 0xffffdbfff100 (LWP 14454)]
+[Thread 0xffffdbfff100 (LWP 14454) exited]
+[New Thread 0xffffdbfff100 (LWP 14455)]
+[Thread 0xffffdbfff100 (LWP 14455) exited]
+[New Thread 0xffffdbfff100 (LWP 14456)]
+[Thread 0xffffdbfff100 (LWP 14456) exited]
+
+Thread 1 "python3" received signal SIGSEGV, Segmentation fault.
+0x0000fffff55f6fd0 in ?? () from /usr/local/lib/python3.13/site-packages/PIL/../pillow.libs/libharfbuzz-e9716ad0.so.0.61210.0
+Invalid register `rip'
+
+Thread 8 (Thread 0xffffe4c8b100 (LWP 14300)):
+#0  0x0000fffff7914aac in clock_nanosleep () from /lib/aarch64-linux-gnu/libc.so.6
+#1  0x0000fffff7cf7560 in pysleep (timeout=<error reading variable: dwarf2_find_location_expression: Corrupted DWARF expression.>) at ./Modules/timemodule.c:2260
+#2  time_sleep (self=<optimized out>, timeout_obj=<optimized out>) at ./Modules/timemodule.c:406
+#3  0x0000fffff7bb6270 in _PyEval_EvalFrameDefault (tstate=0xaaaaab5779e0, frame=0xfffff7858188, throwflag=-456613128) at ./Include/cpython/methodobject.h:50
+#4  0x0000fffff7b477a4 in _PyObject_VectorcallTstate (kwnames=<optimized out>, nargsf=<optimized out>, args=<optimized out>, callable=<optimized out>, tstate=<optimized out>) at ./Include/internal/pycore_call.h:168
+#5  method_vectorcall (method=<optimized out>, args=0xfffff7f17a48 <_PyRuntime+88320>, nargsf=<optimized out>, kwnames=0x0) at Objects/classobject.c:92
+#6  0x0000fffff7bba27c in _PyEval_EvalFrameDefault (tstate=0xaaaaab5779e0, frame=0xfffff7858110, throwflag=-456613128) at Python/generated_cases.c.h:1355
+#7  0x0000fffff7b477a4 in _PyObject_VectorcallTstate (kwnames=<optimized out>, nargsf=<optimized out>, args=<optimized out>, callable=<optimized out>, tstate=<optimized out>) at ./Include/internal/pycore_call.h:168
+#8  method_vectorcall (method=<optimized out>, args=0xfffff7f17a48 <_PyRuntime+88320>, nargsf=<optimized out>, kwnames=0x0) at Objects/classobject.c:92
+#9  0x0000fffff7cf5cbc in thread_run (boot_raw=0xaaaaab56c3a0) at ./Modules/_threadmodule.c:337
+#10 0x0000fffff7cc234c in pythread_wrapper (arg=<optimized out>) at Python/thread_pthread.h:243
+#11 0x0000fffff78e03c8 in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+#12 0x0000fffff7949edc in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+
+Thread 7 (Thread 0xffffe594f100 (LWP 14298)):
+#0  0x0000fffff793fba0 in poll () from /lib/aarch64-linux-gnu/libc.so.6
+#1  0x0000fffff6e33e30 in poll (__timeout=500, __nfds=<optimized out>, __fds=<optimized out>) at /usr/include/aarch64-linux-gnu/bits/poll2.h:39
+#2  select_poll_poll_impl (timeout_obj=<optimized out>, self=0xffffefa73570) at ./Modules/selectmodule.c:680
+#3  select_poll_poll (self=0xffffefa73570, args=<optimized out>, nargs=<optimized out>) at ./Modules/clinic/selectmodule.c.h:241
+#4  0x0000fffff7bb687c in _PyEval_EvalFrameDefault (tstate=0xaaaaab51ced0, frame=0xfffff785c220, throwflag=-443227576) at Python/generated_cases.c.h:1640
+#5  0x0000fffff7b477a4 in _PyObject_VectorcallTstate (kwnames=<optimized out>, nargsf=<optimized out>, args=<optimized out>, callable=<optimized out>, tstate=<optimized out>) at ./Include/internal/pycore_call.h:168
+#6  method_vectorcall (method=<optimized out>, args=0xfffff7f17a48 <_PyRuntime+88320>, nargsf=<optimized out>, kwnames=0x0) at Objects/classobject.c:92
+#7  0x0000fffff7bba27c in _PyEval_EvalFrameDefault (tstate=0xaaaaab51ced0, frame=0xfffff785c110, throwflag=-443227576) at Python/generated_cases.c.h:1355
+#8  0x0000fffff7b477a4 in _PyObject_VectorcallTstate (kwnames=<optimized out>, nargsf=<optimized out>, args=<optimized out>, callable=<optimized out>, tstate=<optimized out>) at ./Include/internal/pycore_call.h:168
+#9  method_vectorcall (method=<optimized out>, args=0xfffff7f17a48 <_PyRuntime+88320>, nargsf=<optimized out>, kwnames=0x0) at Objects/classobject.c:92
+#10 0x0000fffff7cf5cbc in thread_run (boot_raw=0xaaaaab550150) at ./Modules/_threadmodule.c:337
+#11 0x0000fffff7cc234c in pythread_wrapper (arg=<optimized out>) at Python/thread_pthread.h:243
+#12 0x0000fffff78e03c8 in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+#13 0x0000fffff7949edc in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+
+Thread 6 (Thread 0xffffee07f100 (LWP 14289)):
+#0  0x0000fffff7941b90 in ioctl () from /lib/aarch64-linux-gnu/libc.so.6
+#1  0x0000fffff0355244 in drmIoctl () from /opt/lib/libax_vo.so
+#2  0x0000fffff035b2a4 in drmModeAtomicCommit () from /opt/lib/libax_vo.so
+#3  0x0000fffff03493cc in ?? () from /opt/lib/libax_vo.so
+#4  0x0000fffff034cfdc in ?? () from /opt/lib/libax_vo.so
+#5  0x0000fffff78e03c8 in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+#6  0x0000fffff7949edc in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+
+Thread 5 (Thread 0xffffee88f100 (LWP 14288)):
+#0  0x0000fffff78dcba8 in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+#1  0x0000fffff78df6c4 in pthread_cond_wait () from /lib/aarch64-linux-gnu/libc.so.6
+#2  0x0000fffff0a25a74 in ?? () from /opt/lib/libax_sys.so
+#3  0x0000fffff0a2b9e4 in ?? () from /opt/lib/libax_sys.so
+#4  0x0000fffff78e03c8 in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+#5  0x0000fffff7949edc in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+
+Thread 4 (Thread 0xffffefa0e100 (LWP 14287)):
+#0  0x0000fffff794a07c in epoll_pwait () from /lib/aarch64-linux-gnu/libc.so.6
+#1  0x0000fffff4f9c180 in maix::peripheral::key::_read_process(void*) () from /usr/local/lib/python3.13/site-packages/maix/_maix.so
+#2  0x0000fffff4f692c4 in std::thread::_State_impl<std::thread::_Invoker<std::tuple<std::function<void (void*)>, void*> > >::_M_run() () from /usr/local/lib/python3.13/site-packages/maix/_maix.so
+#3  0x0000ffffefee29cc in ?? () from /lib/aarch64-linux-gnu/libstdc++.so.6
+#4  0x0000fffff78e03c8 in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+#5  0x0000fffff7949edc in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+
+Thread 3 (Thread 0xffffef1fe100 (LWP 14286)):
+#0  0x0000fffff7914aac in clock_nanosleep () from /lib/aarch64-linux-gnu/libc.so.6
+#1  0x0000fffff7919d0c in nanosleep () from /lib/aarch64-linux-gnu/libc.so.6
+#2  0x0000fffff4f63118 in maix::time::sleep_ms(unsigned long) () from /usr/local/lib/python3.13/site-packages/maix/_maix.so
+#3  0x0000fffff4f8f170 in maix::peripheral::uart::UART::read(unsigned char*, int, int, int) () from /usr/local/lib/python3.13/site-packages/maix/_maix.so
+#4  0x0000fffff5027ec0 in maix::comm::CommProtocol::get_msg(int) () from /usr/local/lib/python3.13/site-packages/maix/_maix.so
+#5  0x0000fffff5027ff0 in maix::comm::_comm_loop() () from /usr/local/lib/python3.13/site-packages/maix/_maix.so
+#6  0x0000ffffefee29cc in ?? () from /lib/aarch64-linux-gnu/libstdc++.so.6
+#7  0x0000fffff78e03c8 in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+#8  0x0000fffff7949edc in ?? () from /lib/aarch64-linux-gnu/libc.so.6
+
+Thread 1 (Thread 0xfffff7fed020 (LWP 14261)):
+#0  0x0000fffff55f6fd0 in ?? () from /usr/local/lib/python3.13/site-packages/PIL/../pillow.libs/libharfbuzz-e9716ad0.so.0.61210.0
+#1  0x0000fffff55f2ae4 in hb_aat_layout_has_positioning () from /usr/local/lib/python3.13/site-packages/PIL/../pillow.libs/libharfbuzz-e9716ad0.so.0.61210.0
+#2  0x0000fffff5670f94 in ?? () from /usr/local/lib/python3.13/site-packages/PIL/../pillow.libs/libharfbuzz-e9716ad0.so.0.61210.0
+#3  0x0000fffff567143c in ?? () from /usr/local/lib/python3.13/site-packages/PIL/../pillow.libs/libharfbuzz-e9716ad0.so.0.61210.0
+#4  0x0000fffff56783d0 in hb_shape_plan_create2 () from /usr/local/lib/python3.13/site-packages/PIL/../pillow.libs/libharfbuzz-e9716ad0.so.0.61210.0
+#5  0x0000fffff5678524 in hb_shape_plan_create_cached2 () from /usr/local/lib/python3.13/site-packages/PIL/../pillow.libs/libharfbuzz-e9716ad0.so.0.61210.0
+#6  0x0000fffff56789d4 in hb_shape_full () from /usr/local/lib/python3.13/site-packages/PIL/../pillow.libs/libharfbuzz-e9716ad0.so.0.61210.0
+#7  0x0000fffff5886348 in _raqm_shape (rq=0xaaaaab57fb20) at src/thirdparty/raqm/raqm.c:2199
+#8  raqm_layout (rq=rq@entry=0xaaaaab57fb20) at src/thirdparty/raqm/raqm.c:1306
+#9  0x0000fffff5882340 in text_layout_raqm (string=<optimized out>, self=0xffffefa1f300, dir=<optimized out>, features=<optimized out>, lang=<optimized out>, glyph_info=0xfffffffff058) at src/_imagingft.c:369
+#10 text_layout (string=<optimized out>, self=self@entry=0xffffefa1f300, dir=<optimized out>, features=<optimized out>, lang=<optimized out>, glyph_info=glyph_info@entry=0xfffffffff058, mask=mask@entry=0, color=color@entry=0) at src/_imagingft.c:509
+#11 0x0000fffff5882b34 in font_render (self=0xffffefa1f300, args=<optimized out>) at src/_imagingft.c:904
+#12 0x0000fffff7b4a884 in method_vectorcall_VARARGS (func=0xfffff61ca480, args=0xfffff7fbe868, nargsf=<optimized out>, kwnames=0x0) at Objects/descrobject.c:324
+#13 0x0000fffff7b45118 in _PyObject_VectorcallTstate (kwnames=<optimized out>, nargsf=<optimized out>, args=<optimized out>, callable=0xfffff61ca480, tstate=0xfffff7f472e8 <_PyRuntime+283040>) at ./Include/internal/pycore_call.h:168
+#14 PyObject_Vectorcall (callable=0xfffff61ca480, args=<optimized out>, nargsf=<optimized out>, kwnames=<optimized out>) at Objects/call.c:327
+#15 0x0000fffff7bbd280 in _PyEval_EvalFrameDefault (tstate=0xfffff7f472e8 <_PyRuntime+283040>, frame=0xfffff7fbe7b0, throwflag=-177631864) at Python/generated_cases.c.h:1839
+#16 0x0000fffff7b47820 in _PyObject_VectorcallTstate (kwnames=0xffffefa2f220, nargsf=<optimized out>, args=0xffffefa985d0, callable=0xfffff61c5bc0, tstate=0xfffff7f472e8 <_PyRuntime+283040>) at ./Include/internal/pycore_call.h:168
+#17 method_vectorcall (method=<optimized out>, args=0xffffefa985d8, nargsf=<optimized out>, kwnames=0xffffefa2f220) at Objects/classobject.c:62

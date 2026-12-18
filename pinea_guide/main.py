@@ -17,19 +17,26 @@ APP_DIR = Path(__file__).resolve().parent
 if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
-from config import BUSY_FILE, SCREEN_H, SCREEN_W  # noqa: E402
-from o5_bridge import HarnessBridge  # noqa: E402
-from state import StateStore  # noqa: E402
-from tool_server import start_tool_server  # noqa: E402
-from ui_renderer import (  # noqa: E402
+from config import (  # noqa: E402
     BTN_EXIT,
     BTN_MODE,
     BTN_PIP,
     BTN_PIP_BOX,
     BTN_SOS,
     BTN_SOS_DISMISS,
-    CartoonRenderer,
+    BTN_SETTINGS,
+    BTN_SETTINGS_BACK,
+    BTN_VOL_DOWN,
+    BTN_VOL_UP,
+    BUSY_FILE,
+    SCREEN_H,
+    SCREEN_W,
+    VOLUME_STEP,
 )
+from o5_bridge import HarnessBridge  # noqa: E402
+from state import StateStore  # noqa: E402
+from tool_server import start_tool_server  # noqa: E402
+from ui_client import RendererClient  # noqa: E402
 
 
 def _in_box(x: int, y: int, box) -> bool:
@@ -120,19 +127,29 @@ def main() -> int:
     ts = touchscreen.TouchScreen()
 
     store = StateStore()
-    renderer = CartoonRenderer()
+    # Pillow 渲染放在独立单线程子进程，避免与日志/HTTP 线程及 Maix 原生线程并发。
+    # 主进程只负责状态、工具、Harness 生命周期与显示，不再在本进程调用 Pillow 绘制。
+    ui = RendererClient()
+    ui.start()
+    ui.publish(store.snapshot())
+    first_deadline = time.monotonic() + 2.0
+    while time.monotonic() < first_deadline and running and not app.need_exit():
+        first_raw = ui.poll_frame()
+        if first_raw is not None:
+            disp.show(image.from_bytes(SCREEN_W, SCREEN_H, image.Format.FMT_RGB888, first_raw))
+            break
+        time.sleep(0.02)
+
     http_server, _ = start_tool_server(store)
     bridge = HarnessBridge(store)
-
-    # 先画出第一帧“唤醒中”的可爱画面，让用户秒见反馈，再拉起 Harness
-    first_frame = renderer.render(store.snapshot())
-    disp.show(image.from_bytes(SCREEN_W, SCREEN_H, image.Format.FMT_RGB888, first_frame.tobytes()))
-
     bridge.start()
 
     last_touch_down = False
     last_tap_ts = 0.0
-    frame_interval = 0.10  # 10 FPS 流畅动画，低 CPU/低功耗
+    loop_interval = 0.05  # 主进程轮询输入/状态的节拍；帧率由 UI 子进程控制为 10 FPS
+    applied_volume = store.snapshot()["output_volume"]
+    pending_volume = None
+    pending_volume_at = 0.0
 
     try:
         while running and not app.need_exit():
@@ -150,10 +167,19 @@ def main() -> int:
                 if snap_now["sos_active"]:
                     if _in_box(tx, ty, BTN_SOS_DISMISS) or ty > 350:
                         store.dismiss_sos()
+                elif snap_now["settings_open"]:
+                    if _in_box(tx, ty, BTN_SETTINGS_BACK):
+                        store.set_settings_open(False)
+                    elif _in_box(tx, ty, BTN_VOL_DOWN):
+                        store.adjust_volume(-VOLUME_STEP, source="touch")
+                    elif _in_box(tx, ty, BTN_VOL_UP):
+                        store.adjust_volume(VOLUME_STEP, source="touch")
                 else:
                     if _in_box(tx, ty, BTN_EXIT):
                         running = False
                         break
+                    elif _in_box(tx, ty, BTN_SETTINGS):
+                        store.set_settings_open(True)
                     elif _in_box(tx, ty, BTN_MODE):
                         store.switch_mode(source="touch")
                     elif _in_box(tx, ty, BTN_PIP) or _in_box(tx, ty, BTN_PIP_BOX):
@@ -162,18 +188,45 @@ def main() -> int:
                         store.trigger_sos("用户手动点开紧急联系卡", "屏幕已展示紧急联系信息", source="touch")
             last_touch_down = bool(pressed)
 
-            # 2. 渲染并显示卡通帧
-            pil_img = renderer.render(store.snapshot())
-            maix_img = image.from_bytes(SCREEN_W, SCREEN_H, image.Format.FMT_RGB888, pil_img.tobytes())
-            disp.show(maix_img)
+            # 2. 发布最新状态给 UI 子进程，有新帧就显示（子进程异常退出会自动拉起）
+            snap = store.snapshot()
+            desired_volume = snap["output_volume"]
+            if desired_volume != applied_volume:
+                if desired_volume != pending_volume:
+                    pending_volume = desired_volume
+                    pending_volume_at = loop_t0
+            else:
+                pending_volume = None
+
+            # 连点调节时防抖：停止点按 0.8 秒后重启一次 O5，让 outputVolume 生效。
+            if pending_volume is not None and (loop_t0 - pending_volume_at) >= 0.8:
+                try:
+                    store.set_connection("connecting", "正在应用新音量...")
+                    ui.publish(store.snapshot())
+                    bridge.restart()
+                    applied_volume = pending_volume
+                except Exception as exc:
+                    print(f"[pinea] volume apply failed: {exc}", file=sys.stderr, flush=True)
+                pending_volume = None
+                snap = store.snapshot()
+
+            ui.publish(snap)
+            raw_frame = ui.poll_frame()
+            if raw_frame is not None:
+                maix_img = image.from_bytes(SCREEN_W, SCREEN_H, image.Format.FMT_RGB888, raw_frame)
+                disp.show(maix_img)
 
             dt = time.monotonic() - loop_t0
-            if dt < frame_interval:
-                time.sleep(frame_interval - dt)
+            if dt < loop_interval:
+                time.sleep(loop_interval - dt)
     finally:
         bridge.stop()
         try:
             http_server.shutdown()
+        except Exception:
+            pass
+        try:
+            ui.stop()
         except Exception:
             pass
         try:
