@@ -1,0 +1,167 @@
+﻿===== 设备与版本 =====
+Fri Dec 18 16:52:22 CST 2026
+ 16:52:22 up 2 min,  0 users,  load average: 4.12, 1.82, 0.69
+maixcam2-2026-11-20-maixpy-v4.12.6
+ "current": "1.1.12",
+ "previous": "1.0.6",
+ "device_id": "5fabe7c8cf8d6503",
+  "device_id": "5fabe7c8cf8d6503",
+ "idle": true,
+===== 供电与温度 =====
+/sys/class/power_supply/cw2015-battery/status:Discharging
+/sys/class/power_supply/cw2015-battery/capacity:91
+/sys/class/power_supply/cw2015-battery/voltage_now:4176000
+/sys/class/thermal/thermal_zone0/temp:45350
+===== 今日内核重启时间点 =====
+grep: (standard input): binary file matches
+===== o5_harness_rs.log 最近 150 行 =====
+16:47:52 INFO o5.audio_io: 扬声器音量: 64%
+16:47:52 INFO o5.main: 扬声器音量: 64%（配置已保存）
+16:47:55 INFO o5.proc_perf: [perf] CPU 48%（o5-camera 42%） wifi -66dBm | 上行 0KB/s 下行 0KB/s send 29ms(序 2) 事件循环滞后 0ms | UI 2ms(show 3) 13.4fps 节拍 30ms | JPEG 8KB 编 20ms b64 0ms copy 0ms 帧间隔 79ms | 播放 960ms 块间隙 0次/最大 0ms 欠载 0
+16:48:02 INFO o5.session: [timing] units=6(+drop 0) 网 50.3ms(均 285.1) 采集->发送 8084.0ms(均 2556.7) ACK 8642.2ms(均 5559.8) 响应 868.5ms(均 868.5) 收音->出声 8360.3ms(均 4235.6) 建会话 5.52s
+16:48:05 INFO o5.proc_perf: [perf] CPU 49%（o5-camera 42%） wifi -65dBm | 上行 0KB/s 下行 0KB/s send 29ms(序 2) 事件循环滞后 0ms | UI 2ms(show 2) 14.9fps 节拍 33ms | JPEG 8KB 编 20ms b64 0ms copy 0ms 帧间隔 84ms | 播放 960ms 块间隙 0次/最大 0ms 欠载 0
+16:48:08 INFO o5.session: state -> Closing (正在关闭)
+16:48:09 INFO o5.session: state -> Closed (会话已关闭)
+16:48:09 INFO o5.audio_io: 麦克风已停止（本次共采集 6.3 秒）
+16:48:09 INFO o5.camera: 摄像头已停止（读帧 2846，跳帧 0，上行编码 6）
+16:48:09 INFO o5.session: session 结束: state=Closed detail=会话已关闭
+16:48:09 INFO o5.audio_io: 麦克风已停止（本次共采集 6.3 秒）
+16:48:09 INFO o5.audio_io: 扬声器线程退出
+16:48:10 INFO o5.audio_io: 线程已提权（SCHED_RR prio 10）
+16:48:10 INFO o5.session: 连接 wss://api.modelbest.cn/v1/realtime?model=minicpm-o5-realtime&mode=video（mode=omni, protocol=5）
+16:48:10 INFO o5.session: state -> Connecting (连接中)
+16:48:10 INFO o5.feeder: 显示暂让摄像头初始化
+16:48:11 INFO o5.feeder: 显示 feeder 管道断开，2s 后 respawn（第 1 次）: Broken pipe (os error 32)
+16:48:11 INFO o5.feeder: feeder_camera 子进程已启动：512x384 fps<=15（/maixapp/modelbest/releases/1.1.12/apps/map_omni_cam2/feeder_camera.py）
+16:48:11 INFO o5.camera: 摄像头已启动（feeder 512x384 fps<=15，预览 640x480）
+16:48:12 INFO o5.app: 摄像头已收到首帧，恢复显示
+16:48:12 INFO o5.session: WebSocket 已连接，等待排队/会话
+16:48:12 INFO o5.session: 排队完成，发送 session.init
+16:48:12 INFO o5.session: state -> Initializing (等待 session.created)
+16:48:15 INFO o5.proc_perf: [perf] CPU 36%（-） wifi -67dBm | 上行 0KB/s 下行 0KB/s send 29ms(序 2) 事件循环滞后 0ms | UI 3ms(show 2) 13.6fps 节拍 30ms | JPEG 8KB 编 20ms b64 0ms copy 0ms 帧间隔 99ms | 播放 960ms 块间隙 0次/最大 0ms 欠载 0
+16:48:20 INFO o5.session: [timing] units=6(+drop 0) 网 175.9ms(均 240.3) 采集->发送 8084.0ms(均 2556.7) ACK 8642.2ms(均 5559.8) 响应 868.5ms(均 868.5) 收音->出声 8360.3ms(均 4235.6) 建会话 5.52s
+16:48:21 INFO o5.session: session.created: id=a15c09c3f8db68a1b12dfa5e6f35bfc4
+16:48:21 INFO o5.session: state -> Ready (会话就绪)
+16:48:21 INFO o5.audio_io: 麦克风已启动（16k 单声道）
+16:48:21 INFO o5.audio_io: 线程已提权（SCHED_RR prio 10）
+16:48:21 INFO o5.hwref_capture: swref capture: /maixapp/modelbest/releases/1.1.12/apps/map_omni_cam2/o5-hwref-capture --engine axfixed --route 3 --play-rate 48000 --stats 5
+16:48:21 INFO o5.audio.helper: hwref: playback plughw:0,1 buffer=2880 period=480 frames @48000 Hz
+16:48:21 INFO o5.audio.helper: hwref: confirmed full duplex, engine=axfixed ref=software latency=641 target=30ms tail=128ms suppress=-40/-15 mic_slot=0 device=plughw:0,1
+16:48:23 INFO o5.session: 首个 committed ACK（冷启动结束，在途限制 30 -> 2）
+16:48:25 INFO o5.hwref_capture: 播放通道就绪: swref helper (24000 Hz -> 24000 Hz)
+16:48:25 INFO o5.audio_io: 播放通道就绪: 24000 Hz
+16:48:25 INFO o5.proc_perf: [perf] CPU 50%（o5-camera 42%） wifi -64dBm | 上行 91KB/s 下行 13KB/s send 30ms(序 2) 事件循环滞后 0ms | UI 3ms(show 2) 14.9fps 节拍 30ms | JPEG 9KB 编 20ms b64 0ms copy 0ms 帧间隔 107ms | 播放 960ms 块间隙 0次/最大 0ms 欠载 0
+16:48:26 INFO o5.audio.helper: hwref: stats mic=-20.9 out=-24.0 dBFS ref_active=9% reduction_when_ref_active=3.3 dB alsa_fill=40ms queue=0ms age_avg=471us age_max=1041us xruns=0 underruns=0 slips=0
+16:48:29 INFO o5.main: [口播回合] 这是一包湿巾，包装上印着卡通图案和“湿清洁湿巾”字样。
+16:48:30 INFO o5.main: [打断] 让位收束，清口播积压
+16:48:30 INFO o5.audio_io: 打断：播放缓冲已清空（aplay 重建）
+16:48:30 INFO o5.session: [timing] units=15(+drop 0) 网 751.6ms(均 268.9) 采集->发送 33.3ms(均 1072.1) ACK 348.3ms(均 2771.6) 响应 258.6ms(均 563.6) 收音->出声 56089.4ms(均 29363.5) 建会话 10.9s
+16:48:31 INFO o5.audio.helper: hwref: stats mic=-15.7 out=-30.2 dBFS ref_active=35% reduction_when_ref_active=14.5 dB alsa_fill=40ms queue=0ms age_avg=872us age_max=3633us xruns=0 underruns=0 slips=0
+16:48:35 INFO o5.proc_perf: [perf] CPU 52%（o5-camera 41%,o5-ui 5%） wifi -77dBm | 上行 97KB/s 下行 53KB/s send 43ms(序 2) 事件循环滞后 0ms | UI 4ms(show 4) 15.0fps 节拍 44ms | JPEG 9KB 编 19ms b64 0ms copy 0ms 帧间隔 110ms | 播放 851ms 块间隙 0次/最大 0ms 欠载 0
+16:48:36 INFO o5.audio.helper: hwref: stats mic=-51.4 out=-51.8 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=6165us age_max=9551us xruns=0 underruns=0 slips=0
+16:48:40 INFO o5.session: [timing] units=22(+drop 0) 网 1278.2ms(均 317.5) 采集->发送 2912.6ms(均 1041.6) ACK 4840.3ms(均 2534.5) 响应 258.6ms(均 563.6) 收音->出声 56089.4ms(均 29363.5) 建会话 10.9s
+16:48:41 INFO o5.audio.helper: hwref: stats mic=-43.8 out=-43.9 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=11550us age_max=14186us xruns=0 underruns=0 slips=0
+16:48:45 INFO o5.proc_perf: [perf] CPU 50%（o5-camera 40%,o5-ui 5%） wifi -74dBm | 上行 66KB/s 下行 1KB/s send 51ms(序 2) 事件循环滞后 0ms | UI 3ms(show 2) 14.9fps 节拍 34ms | JPEG 10KB 编 19ms b64 0ms copy 0ms 帧间隔 97ms | 播放 851ms 块间隙 0次/最大 0ms 欠载 0
+16:48:46 INFO o5.audio.helper: hwref: stats mic=-36.4 out=-36.2 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=50ms queue=0ms age_avg=15748us age_max=18110us xruns=0 underruns=0 slips=0
+16:48:50 INFO o5.session: [timing] units=27(+drop 0) 网 986.4ms(均 356.9) 采集->发送 1950.6ms(均 1126.3) ACK 2804.1ms(均 2243.8) 响应 258.6ms(均 563.6) 收音->出声 56089.4ms(均 29363.5) 建会话 10.9s
+16:48:51 INFO o5.audio.helper: hwref: stats mic=-55.4 out=-56.3 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=50ms queue=0ms age_avg=18911us age_max=20815us xruns=0 underruns=0 slips=0
+16:48:55 INFO o5.proc_perf: [perf] CPU 52%（o5-camera 42%,o5-ui 5%） wifi -75dBm | 上行 10KB/s 下行 0KB/s send 49ms(序 2) 事件循环滞后 0ms | UI 4ms(show 2) 14.9fps 节拍 42ms | JPEG 12KB 编 20ms b64 0ms copy 0ms 帧间隔 101ms | 播放 851ms 块间隙 0次/最大 0ms 欠载 0
+16:48:56 INFO o5.audio.helper: hwref: stats mic=-35.4 out=-35.2 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=50ms queue=0ms age_avg=21490us age_max=22989us xruns=0 underruns=0 slips=0
+16:49:00 INFO o5.session: [timing] units=29(+drop 0) 网 986.4ms(均 356.9) 采集->发送 13585.8ms(均 1836.4) ACK 13631.9ms(均 2989.7) 响应 258.6ms(均 563.6) 收音->出声 56089.4ms(均 29363.5) 建会话 10.9s
+16:49:01 INFO o5.audio.helper: hwref: stats mic=-55.7 out=-56.8 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=50ms queue=0ms age_avg=23490us age_max=24908us xruns=0 underruns=0 slips=0
+16:49:05 INFO o5.session: state -> Closing (正在关闭)
+16:49:05 INFO o5.proc_perf: [perf] CPU 52%（o5-camera 42%,o5-ui 5%） wifi -76dBm | 上行 10KB/s 下行 0KB/s send 48ms(序 2) 事件循环滞后 0ms | UI 4ms(show 3) 15.0fps 节拍 42ms | JPEG 16KB 编 20ms b64 0ms copy 0ms 帧间隔 148ms | 播放 851ms 块间隙 0次/最大 0ms 欠载 0
+16:49:06 INFO o5.audio.helper: hwref: stats mic=-55.9 out=-56.9 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=50ms queue=0ms age_avg=25307us age_max=26515us xruns=0 underruns=0 slips=0
+16:49:10 INFO o5.session: state -> Closed (连接结束)
+16:49:10 INFO o5.session: session 结束: state=Closed detail=连接结束
+16:49:10 INFO o5.audio_io: 麦克风已停止（本次共采集 48.6 秒）
+16:49:10 INFO o5.camera: o5-camera: 帧源已结束，采集线程退出
+16:49:10 INFO o5.camera: 摄像头已停止（读帧 2475，跳帧 0，上行编码 42）
+16:49:10 INFO o5.audio_io: 麦克风已停止（本次共采集 48.6 秒）
+16:49:10 INFO o5.audio_io: 扬声器线程退出
+16:49:13 INFO o5.audio_io: 线程已提权（SCHED_RR prio 10）
+16:49:13 INFO o5.session: 连接 wss://api.modelbest.cn/v1/realtime?model=minicpm-o5-realtime&mode=video（mode=omni, protocol=5）
+16:49:13 INFO o5.session: state -> Connecting (连接中)
+16:49:14 INFO o5.feeder: 显示暂让摄像头初始化
+16:49:14 INFO o5.feeder: 显示 feeder 管道断开，2s 后 respawn（第 1 次）: Broken pipe (os error 32)
+16:49:14 INFO o5.feeder: feeder_camera 子进程已启动：512x384 fps<=15（/maixapp/modelbest/releases/1.1.12/apps/map_omni_cam2/feeder_camera.py）
+16:49:14 INFO o5.camera: 摄像头已启动（feeder 512x384 fps<=15，预览 640x480）
+16:49:15 INFO o5.session: WebSocket 已连接，等待排队/会话
+16:49:15 INFO o5.session: 排队完成，发送 session.init
+16:49:15 INFO o5.session: state -> Initializing (等待 session.created)
+16:49:15 INFO o5.app: 摄像头已收到首帧，恢复显示
+16:49:15 INFO o5.proc_perf: [perf] CPU 27%（-） wifi -73dBm | 上行 0KB/s 下行 0KB/s send 48ms(序 2) 事件循环滞后 0ms | UI 3ms(show 1) 12.6fps 节拍 34ms | JPEG 16KB 编 20ms b64 0ms copy 0ms 帧间隔 87ms | 播放 851ms 块间隙 0次/最大 0ms 欠载 0
+16:49:20 INFO o5.session: session.created: id=c63a62d4da79d052667edcd72f0e9708
+16:49:20 INFO o5.session: state -> Ready (会话就绪)
+16:49:20 INFO o5.audio_io: 麦克风已启动（16k 单声道）
+16:49:20 INFO o5.audio_io: 线程已提权（SCHED_RR prio 10）
+16:49:20 INFO o5.hwref_capture: swref capture: /maixapp/modelbest/releases/1.1.12/apps/map_omni_cam2/o5-hwref-capture --engine axfixed --route 3 --play-rate 48000 --stats 5
+16:49:20 INFO o5.audio.helper: hwref: playback plughw:0,1 buffer=2880 period=480 frames @48000 Hz
+16:49:20 INFO o5.audio.helper: hwref: confirmed full duplex, engine=axfixed ref=software latency=641 target=30ms tail=128ms suppress=-40/-15 mic_slot=0 device=plughw:0,1
+16:50:49 INFO o5.main: MaixCAM2 MiniCPM-O Harness v0.1.0（headless=false）
+16:50:49 INFO o5.main: 配置: /maixapp/modelbest/releases/1.1.12/apps/map_omni_cam2/config.example.json
+16:50:49 INFO o5.main: 网络模式: wifi
+16:50:49 INFO o5.main: 端点: wss://api.modelbest.cn/v1/realtime?model=minicpm-o5-realtime  协议: v5  模式: omni
+16:50:49 INFO o5.main: 日志: /maixapp/modelbest/releases/1.1.12/apps/map_omni_cam2/o5_harness_rs.log
+16:50:49 INFO o5.main: 后台大脑: 未配置（delegate_task 不可用）
+16:50:49 INFO o5.main: 音色: builtin:ref_minicpm_signature_fix.wav（sha256 b5b40ca8879b…, 197694 字节 WAV）
+16:50:49 INFO o5.feeder: feeder_camera 子进程已启动：512x384 fps<=15（/maixapp/modelbest/releases/1.1.12/apps/map_omni_cam2/feeder_camera.py）
+16:50:49 INFO o5.camera: 摄像头已启动（feeder 512x384 fps<=15，预览 640x480）
+16:50:50 INFO o5.app: 摄像头已收到首帧，恢复显示
+16:50:50 INFO o5.font: 字体已加载: /maixapp/share/font/SourceHanSansCN-Regular.otf (face 0)
+16:50:53 INFO o5.audio_io: 线程已提权（SCHED_RR prio 10）
+16:50:53 INFO o5.session: 连接 wss://api.modelbest.cn/v1/realtime?model=minicpm-o5-realtime&mode=video（mode=omni, protocol=5）
+16:50:53 INFO o5.session: state -> Connecting (连接中)
+16:50:55 INFO o5.session: WebSocket 已连接，等待排队/会话
+16:50:55 INFO o5.session: 排队完成，发送 session.init
+16:50:55 INFO o5.session: state -> Initializing (等待 session.created)
+16:50:59 INFO o5.proc_perf: [perf] CPU 43%（-） wifi -66dBm | 上行 0KB/s 下行 0KB/s send -ms(序 -) 事件循环滞后 0ms | UI 2ms(show 2) 13.0fps 节拍 29ms | JPEG -KB 编 -ms b64 -ms copy -ms 帧间隔 106ms | 播放 -ms 块间隙 0次/最大 0ms 欠载 0
+16:51:00 INFO o5.session: session.created: id=428f14e92128f89136eed601f3598fa1
+16:51:00 INFO o5.session: state -> Ready (会话就绪)
+16:51:00 INFO o5.audio_io: 麦克风已启动（16k 单声道）
+16:51:00 INFO o5.audio_io: 线程已提权（SCHED_RR prio 10）
+16:51:00 INFO o5.hwref_capture: swref capture: /maixapp/modelbest/releases/1.1.12/apps/map_omni_cam2/o5-hwref-capture --engine axfixed --route 3 --play-rate 48000 --stats 5
+16:51:00 INFO o5.audio.helper: hwref: playback plughw:0,1 buffer=2880 period=480 frames @48000 Hz
+16:51:00 INFO o5.audio.helper: hwref: confirmed full duplex, engine=axfixed ref=software latency=641 target=30ms tail=128ms suppress=-40/-15 mic_slot=0 device=plughw:0,1
+16:51:02 INFO o5.session: 首个 committed ACK（冷启动结束，在途限制 30 -> 2）
+16:51:03 INFO o5.session: [timing] units=2(+drop 0) 网 47.1ms(均 39.0) 采集->发送 46.8ms(均 43.3) ACK 488.5ms(均 488.5) 响应 -ms(均 -) 收音->出声 -ms(均 -) 建会话 7.3s
+16:51:05 INFO o5.audio.helper: hwref: stats mic=-33.5 out=-33.3 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=48491us age_max=87576us xruns=0 underruns=0 slips=0
+16:51:05 INFO o5.hwref_capture: 播放通道就绪: swref helper (24000 Hz -> 24000 Hz)
+16:51:05 INFO o5.audio_io: 播放通道就绪: 24000 Hz
+16:51:07 INFO o5.main: [口播回合] 这是一包片状干燥剂，包装上印着可爱的卡通图案。
+16:51:08 INFO o5.main: [打断] 让位收束，清口播积压
+16:51:08 INFO o5.audio_io: 打断：播放缓冲已清空（aplay 重建）
+16:51:09 INFO o5.proc_perf: [perf] CPU 50%（o5-camera 41%） wifi -66dBm | 上行 133KB/s 下行 54KB/s send 59ms(序 2) 事件循环滞后 0ms | UI 3ms(show 2) 14.9fps 节拍 37ms | JPEG 13KB 编 21ms b64 0ms copy 0ms 帧间隔 175ms | 播放 986ms 块间隙 0次/最大 0ms 欠载 0
+16:51:10 INFO o5.audio.helper: hwref: stats mic=-13.2 out=-19.2 dBFS ref_active=42% reduction_when_ref_active=6.0 dB alsa_fill=50ms queue=0ms age_avg=112173us age_max=131889us xruns=0 underruns=0 slips=0
+16:51:13 INFO o5.session: [timing] units=12(+drop 0) 网 50.2ms(均 43.7) 采集->发送 31.6ms(均 66.2) ACK 450.4ms(均 636.3) 响应 1057.6ms(均 1192.6) 收音->出声 1.6ms(均 1.6) 建会话 7.3s
+16:51:15 INFO o5.hwref_capture: 播放通道就绪: swref helper (24000 Hz -> 24000 Hz)
+16:51:15 INFO o5.audio_io: 播放通道就绪: 24000 Hz
+16:51:15 INFO o5.audio.helper: hwref: stats mic=-20.0 out=-25.3 dBFS ref_active=4% reduction_when_ref_active=5.4 dB alsa_fill=40ms queue=40ms age_avg=144561us age_max=155094us xruns=0 underruns=0 slips=0
+16:51:19 INFO o5.proc_perf: [perf] CPU 53%（o5-camera 42%） wifi -67dBm | 上行 101KB/s 下行 64KB/s send 50ms(序 2) 事件循环滞后 0ms | UI 4ms(show 3) 15.0fps 节拍 38ms | JPEG 13KB 编 20ms b64 0ms copy 0ms 帧间隔 114ms | 播放 988ms 块间隙 0次/最大 0ms 欠载 0
+16:51:19 INFO o5.main: [口播回合] 这是片状干燥剂，包装上印着卡通图案，通常用来吸潮。
+16:51:20 INFO o5.audio_io: 打断：播放缓冲已清空（aplay 重建）
+16:51:20 INFO o5.main: [打断] 让位收束，清口播积压
+16:51:20 INFO o5.audio.helper: hwref: stats mic=-9.5 out=-21.0 dBFS ref_active=68% reduction_when_ref_active=11.5 dB alsa_fill=40ms queue=0ms age_avg=161192us age_max=166752us xruns=0 underruns=0 slips=0
+16:51:25 INFO o5.session: [timing] units=22(+drop 0) 网 35.1ms(均 40.8) 采集->发送 2917.8ms(均 194.1) ACK 428.2ms(均 574.9) 响应 161.5ms(均 848.9) 收音->出声 6430.0ms(均 3215.8) 建会话 7.3s
+16:51:25 INFO o5.audio.helper: hwref: stats mic=-39.8 out=-39.7 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=169698us age_max=172698us xruns=0 underruns=0 slips=0
+16:51:29 INFO o5.hwref_capture: 播放通道就绪: swref helper (24000 Hz -> 24000 Hz)
+16:51:29 INFO o5.audio_io: 播放通道就绪: 24000 Hz
+16:51:29 INFO o5.proc_perf: [perf] CPU 51%（o5-camera 40%） wifi -67dBm | 上行 92KB/s 下行 17KB/s send 147ms(序 2) 事件循环滞后 0ms | UI 4ms(show 3) 14.9fps 节拍 33ms | JPEG 14KB 编 20ms b64 0ms copy 0ms 帧间隔 148ms | 播放 910ms 块间隙 0次/最大 0ms 欠载 0
+16:51:30 INFO o5.audio.helper: hwref: stats mic=-16.3 out=-26.3 dBFS ref_active=25% reduction_when_ref_active=10.1 dB alsa_fill=50ms queue=0ms age_avg=170198us age_max=175158us xruns=0 underruns=0 slips=0
+16:51:31 INFO o5.main: [口播回合] 上面写的是“片清洁湿巾”，看来不是干燥剂，而是一包清洁湿巾。
+16:51:32 INFO o5.main: [打断] 让位收束，清口播积压
+16:51:32 INFO o5.audio_io: 打断：播放缓冲已清空（aplay 重建）
+16:51:35 INFO o5.audio.helper: hwref: stats mic=-14.7 out=-27.6 dBFS ref_active=20% reduction_when_ref_active=12.9 dB alsa_fill=50ms queue=0ms age_avg=58128us age_max=135817us xruns=0 underruns=0 slips=0
+16:51:35 INFO o5.session: [timing] units=35(+drop 0) 网 215.1ms(均 265.3) 采集->发送 26.9ms(均 440.6) ACK 452.1ms(均 879.6) 响应 455.0ms(均 750.4) 收音->出声 9326.6ms(均 5252.7) 建会话 7.3s
+16:51:39 INFO o5.proc_perf: [perf] CPU 52%（o5-camera 40%,o5-ui 5%） wifi -70dBm | 上行 110KB/s 下行 60KB/s send 123ms(序 2) 事件循环滞后 0ms | UI 4ms(show 2) 14.9fps 节拍 35ms | JPEG 13KB 编 19ms b64 0ms copy 0ms 帧间隔 101ms | 播放 879ms 块间隙 0次/最大 0ms 欠载 0
+16:51:40 INFO o5.audio.helper: hwref: stats mic=-35.2 out=-35.1 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=40ms queue=0ms age_avg=111us age_max=910us xruns=0 underruns=0 slips=0
+16:51:45 INFO o5.audio.helper: hwref: stats mic=-55.8 out=-56.8 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=50ms queue=0ms age_avg=221us age_max=1115us xruns=0 underruns=0 slips=0
+16:51:45 INFO o5.session: [timing] units=40(+drop 0) 网 66.5ms(均 243.2) 采集->发送 63.2ms(均 438.6) ACK 692.4ms(均 855.9) 响应 455.0ms(均 750.4) 收音->出声 9326.6ms(均 5252.7) 建会话 7.3s
+16:51:49 INFO o5.proc_perf: [perf] CPU 51%（o5-camera 40%,o5-ui 5%） wifi -77dBm | 上行 21KB/s 下行 0KB/s send 124ms(序 2) 事件循环滞后 0ms | UI 4ms(show 2) 15.0fps 节拍 44ms | JPEG 18KB 编 20ms b64 0ms copy 0ms 帧间隔 117ms | 播放 879ms 块间隙 0次/最大 0ms 欠载 0
+16:51:50 INFO o5.audio.helper: hwref: stats mic=-55.2 out=-56.1 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=50ms queue=0ms age_avg=312us age_max=978us xruns=0 underruns=0 slips=0
+16:51:55 INFO o5.audio.helper: hwref: stats mic=-50.8 out=-51.1 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=50ms queue=0ms age_avg=324us age_max=1184us xruns=0 underruns=0 slips=0
+16:51:55 INFO o5.session: [timing] units=41(+drop 0) 网 1337.6ms(均 352.7) 采集->发送 11683.2ms(均 826.2) ACK 13568.1ms(均 1290.0) 响应 455.0ms(均 750.4) 收音->出声 9326.6ms(均 5252.7) 建会话 7.3s
+16:51:59 INFO o5.proc_perf: [perf] CPU 51%（o5-camera 41%,o5-ui 6%） wifi -78dBm | 上行 12KB/s 下行 0KB/s send 124ms(序 2) 事件循环滞后 0ms | UI 4ms(show 3) 14.9fps 节拍 42ms | JPEG 19KB 编 20ms b64 0ms copy 0ms 帧间隔 127ms | 播放 879ms 块间隙 0次/最大 0ms 欠载 0
+16:52:00 INFO o5.ui: UI 退出
+16:52:00 INFO o5.session: state -> Closing (正在关闭)
+16:52:00 INFO o5.audio.helper: hwref: stats mic=-52.7 out=-53.2 dBFS ref_active=0% reduction_when_ref_active=0.0 dB alsa_fill=50ms queue=0ms age_avg=369us age_max=1233us xruns=0 underruns=0 slips=0

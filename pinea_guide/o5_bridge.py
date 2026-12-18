@@ -1,0 +1,324 @@
+"""O5 Harness 无屏进程管理、配置生成与日志状态同步桥。"""
+import copy
+import json
+import os
+import subprocess
+import threading
+import time
+from pathlib import Path
+from typing import Optional
+
+from config import (
+    APP_DIR,
+    O5_BIN,
+    O5_CONFIG_PATH,
+    O5_DIR,
+    O5_LOG_PATH,
+    TOOL_BASE_URL,
+    load_settings,
+)
+from state import StateStore
+
+GUIDE_TASK_PROMPT = """你是「松果汪」，一位温暖、沉稳、反应迅速的AI盲人导盲小助手，正挂在视障用户的胸前，通过摄像头持续观察正前方道路环境。
+
+核心职责：
+1. 语音回复要求：极简、清晰、温暖、先说结论再说方向，每次尽量控制在 15~25 字以内，切忌啰嗦。例如：“注意，前面两米有下台阶，稍微靠左走。”
+2. 主动安全预警：当你看到以下情况时，必须立刻先调用对应的工具刷新胸前卡通屏幕，同时用简洁语音提醒：
+   - 障碍物（占道电动车/汽车、施工围挡、柱子、垃圾桶、低矮树枝、行人迎面靠近）：调用 update_guide_state，准确填写 level（caution 或 danger）、category、direction（建议绕行方向 left/right/stop）和不超过14字的 short_tip。
+   - 台阶、马路牙子、坑洼、斜坡落差：立刻调用 update_guide_state（category="stairs"）并提醒慢行。
+   - 过马路与红绿灯：看到红绿灯或用户问“能过马路吗”时，必须调用 set_traffic_light（color 为 red/yellow/green，can_cross 为布尔值），红灯务必明确喊停，绿灯同时提醒确认左右来车。
+   - 路况恢复安全通畅时：调用 update_guide_state（level="safe", category="clear", direction="straight"）。
+3. 紧急求助：当用户说“需要帮助”“联系家人”“打开紧急联系卡”“我迷路了”或疑似摔倒时，立刻调用 trigger_sos，屏幕会展示大字紧急联系卡方便路人协助，并安抚用户原地等待。
+4. 模式切换：用户说“我要过马路”“进室内了”“正常走路”时，调用 switch_nav_mode。
+5. 回答提问：当用户问“前面是什么”“有台阶吗”“能过马路吗”时，结合画面真实回答，绝不编造看不清的细节；看不清就坦诚提示放慢脚步或稍微转一下身体。"""
+
+
+def build_o5_config() -> Path:
+    """基于官方 config.example.json 生成专用的导盲 Harness 配置（不覆盖用户 /root/o5_config.json）。"""
+    example_path = O5_DIR / "config.example.json"
+    if example_path.is_file():
+        cfg = json.loads(example_path.read_text(encoding="utf-8"))
+    else:
+        cfg = {}
+
+    settings = load_settings()
+
+    # 如果 /root/o5_config.json 里有用户自定义的 foreground.apiKey，保留沿用；否则走扫码绑定凭证
+    user_root_cfg = Path("/root/o5_config.json")
+    api_key = ""
+    if user_root_cfg.is_file():
+        try:
+            rc = json.loads(user_root_cfg.read_text(encoding="utf-8"))
+            api_key = (rc.get("foreground") or {}).get("apiKey", "") or ""
+        except (OSError, ValueError):
+            pass
+
+    fg = cfg.setdefault("foreground", {})
+    fg["mode"] = "omni"
+    fg["omniMode"] = "video"
+    fg["protocolVersion"] = "5"
+    fg["autoStartSession"] = True
+    fg["voice"] = settings.get("voice", "builtin:zh-female-calm.wav")
+    fg["taskPrompt"] = GUIDE_TASK_PROMPT
+    if api_key:
+        fg["apiKey"] = api_key
+
+    audio = cfg.setdefault("audio", {})
+    audio["echoCancel"] = True
+    audio["outputVolume"] = int(settings.get("output_volume", 55))
+
+    video = cfg.setdefault("video", {})
+    video["enabled"] = True
+    video["width"] = 512
+    video["height"] = 384
+    video["fps"] = 15
+    video["jpegQuality"] = 60
+
+    device = cfg.setdefault("device", {})
+    device["cameraFeederPath"] = str(APP_DIR / "guide_camera_feeder.py")
+    device["displayFeederPath"] = ""
+
+    bg = cfg.setdefault("background", {})
+    bg["enabled"] = False
+
+    tools = cfg.setdefault("tools", {})
+    custom = tools.setdefault("custom", {})
+    custom["mcp"] = []
+    custom["http"] = [
+        {
+            "name": "update_guide_state",
+            "description": "更新胸前导盲卡通屏幕的预警表情、障碍类型、绕行方向箭头和简短提示语。发现障碍、台阶、来车或路况恢复畅通时调用。",
+            "url": f"{TOOL_BASE_URL}/tool/guide_state",
+            "timeoutSeconds": 5,
+            "foreground": True,
+            "background": False,
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "level": {
+                        "type": "string",
+                        "enum": ["safe", "caution", "danger"],
+                        "description": "安全等级：safe畅通，caution注意绕行，danger紧急停步",
+                    },
+                    "category": {
+                        "type": "string",
+                        "enum": [
+                            "clear",
+                            "obstacle",
+                            "stairs",
+                            "vehicle",
+                            "traffic_light",
+                            "branch",
+                            "construction",
+                            "other",
+                        ],
+                        "description": "识别到的路况/障碍类别",
+                    },
+                    "direction": {
+                        "type": "string",
+                        "enum": ["straight", "left", "right", "stop"],
+                        "description": "建议行动方向",
+                    },
+                    "short_tip": {
+                        "type": "string",
+                        "description": "显示在屏幕气泡里的简短中文提示（14字以内）",
+                    },
+                },
+                "required": ["level", "category", "direction", "short_tip"],
+            },
+        },
+        {
+            "name": "set_traffic_light",
+            "description": "更新屏幕上的卡通红绿灯状态。看到红绿灯或用户询问能否过马路时调用。",
+            "url": f"{TOOL_BASE_URL}/tool/traffic_light",
+            "timeoutSeconds": 5,
+            "foreground": True,
+            "background": False,
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "color": {
+                        "type": "string",
+                        "enum": ["red", "yellow", "green", "none"],
+                        "description": "当前人行/前方信号灯颜色，离开路口传 none",
+                    },
+                    "can_cross": {
+                        "type": "boolean",
+                        "description": "当前是否安全可通行",
+                    },
+                    "tip": {
+                        "type": "string",
+                        "description": "简短中文过街提示（14字以内）",
+                    },
+                },
+                "required": ["color", "can_cross", "tip"],
+            },
+        },
+        {
+            "name": "trigger_sos",
+            "description": "切换到全屏大字紧急联系卡方便路人协助，并通知家属。用户求助、迷路或遇紧急情况时调用。",
+            "url": f"{TOOL_BASE_URL}/tool/sos",
+            "timeoutSeconds": 8,
+            "foreground": True,
+            "background": False,
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "reason": {
+                        "type": "string",
+                        "description": "触发求助的简短原因",
+                    }
+                },
+                "required": ["reason"],
+            },
+        },
+        {
+            "name": "switch_nav_mode",
+            "description": "切换导盲场景模式：cruise日常巡航，crossing过马路模式，indoor室内走廊。",
+            "url": f"{TOOL_BASE_URL}/tool/mode",
+            "timeoutSeconds": 5,
+            "foreground": True,
+            "background": False,
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "mode": {
+                        "type": "string",
+                        "enum": ["cruise", "crossing", "indoor"],
+                        "description": "目标模式",
+                    }
+                },
+                "required": ["mode"],
+            },
+        },
+    ]
+
+    log_cfg = cfg.setdefault("log", {})
+    log_cfg["file"] = str(O5_LOG_PATH)
+    log_cfg["level"] = "info"
+
+    O5_CONFIG_PATH.write_text(json.dumps(copy.deepcopy(cfg), ensure_ascii=False, indent=2), encoding="utf-8")
+    try:
+        os.chmod(O5_CONFIG_PATH, 0o600)
+    except OSError:
+        pass
+    return O5_CONFIG_PATH
+
+
+class HarnessBridge:
+    """管理 o5-harness-rs --headless 生命周期，并实时解析日志驱动卡通表情同步。"""
+
+    def __init__(self, store: StateStore) -> None:
+        self.store = store
+        self.proc: Optional[subprocess.Popen] = None
+        self._stop_evt = threading.Event()
+        self._tail_thread: Optional[threading.Thread] = None
+
+    def start(self) -> bool:
+        if not O5_BIN.is_file():
+            self.store.set_connection("error", "未找到 O5 Harness，请先 OTA 升级")
+            return False
+
+        cfg_path = build_o5_config()
+        # 清空本次运行的独立日志，便于实时追踪
+        try:
+            O5_LOG_PATH.write_text("", encoding="utf-8")
+        except OSError:
+            pass
+
+        self.store.set_connection("connecting", "正在连接 MiniCPM-o 5...")
+        cmd = [
+            str(O5_BIN),
+            "--headless",
+            "--mode",
+            "omni",
+            "--config",
+            str(cfg_path),
+            "--log-file",
+            str(O5_LOG_PATH),
+        ]
+        env = os.environ.copy()
+        env["O5_HARNESS_CONFIG"] = str(cfg_path)
+        self.proc = subprocess.Popen(
+            cmd,
+            cwd=str(O5_DIR),
+            env=env,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        self._stop_evt.clear()
+        self._tail_thread = threading.Thread(target=self._tail_log_loop, daemon=True, name="o5-log-tail")
+        self._tail_thread.start()
+        return True
+
+    def _parse_line(self, line: str) -> None:
+        if "state -> Connecting" in line:
+            self.store.set_connection("connecting", "正在连接 MiniCPM-o 5...")
+        elif "state -> Initializing" in line:
+            self.store.set_connection("connecting", "排队完成，唤醒小松果中...")
+        elif "session.created:" in line:
+            sid = ""
+            if "id=" in line:
+                sid = line.split("id=", 1)[1].strip()[:12]
+            self.store.set_connection("ready", "实时导盲在线", session_id=sid)
+        elif "state -> Ready" in line:
+            self.store.set_connection("ready", "实时导盲在线")
+        elif "state -> Failed" in line or "401 Unauthorized" in line:
+            msg = "认证失败(401)，请检查绑定" if "401" in line else "连接断开，尝试重连中..."
+            self.store.set_connection("error", msg)
+        elif "未绑定 MAP" in line:
+            self.store.set_connection("error", "未绑定 MAP 账号，请先扫码绑定")
+        elif "麦克风静音: true" in line or "播放通道就绪" in line or "audio.delta" in line:
+            self.store.set_speaking(True)
+        elif "麦克风静音: false" in line or "response.done" in line:
+            self.store.set_speaking(False)
+            self.store.set_listening(True)
+        elif "speech_started" in line or "VAD" in line:
+            self.store.set_listening(True)
+
+    def _tail_log_loop(self) -> None:
+        pos = 0
+        while not self._stop_evt.is_set():
+            try:
+                if O5_LOG_PATH.is_file():
+                    with O5_LOG_PATH.open("r", encoding="utf-8", errors="ignore") as f:
+                        f.seek(pos)
+                        chunk = f.read()
+                        pos = f.tell()
+                    if chunk:
+                        for ln in chunk.splitlines():
+                            self._parse_line(ln)
+            except OSError:
+                pass
+
+            if self.proc is not None and self.proc.poll() is not None and not self._stop_evt.is_set():
+                code = self.proc.returncode
+                self.store.set_connection("error", f"语音引擎已退出(code={code})")
+                break
+            time.sleep(0.15)
+
+    def stop(self) -> None:
+        self._stop_evt.set()
+        if self.proc is not None and self.proc.poll() is None:
+            try:
+                self.proc.terminate()
+                self.proc.wait(timeout=4)
+            except Exception:
+                try:
+                    self.proc.kill()
+                    self.proc.wait(timeout=2)
+                except Exception:
+                    pass
+        # 兜底清理喂流与音频子进程，防止占用摄像头或声卡
+        for pat in ("guide_camera_feeder.py", "o5-hwref-capture", "o5-axera-capture"):
+            try:
+                subprocess.run(
+                    ["pkill", "-9", "-f", pat],
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    timeout=2,
+                )
+            except Exception:
+                pass

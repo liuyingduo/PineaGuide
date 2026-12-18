@@ -1,0 +1,531 @@
+"""松果汪导盲小助手 — 640x480 超萌卡通界面渲染引擎（基于 Pillow）。
+
+所有图标（爪印、方向箭头、红绿灯、声波、星光、小相机、爱心、盾牌）均用原生矢量绘制，
+不依赖系统 Emoji 字体，确保在板端思源黑体下零乱码、零方块、高帧率抗锯齿。
+"""
+import math
+import os
+import time
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+from PIL import Image, ImageDraw, ImageFont
+
+from config import ASSETS_DIR, PIP_HEIGHT, PIP_SHM_PATH, PIP_WIDTH, SCREEN_H, SCREEN_W, load_settings
+
+# 卡通主题配色（暖棕粗描边 + 软萌马卡龙高对比）
+OUTLINE = (74, 50, 34)       # #4A3222 巧克力暖棕描边
+TEXT_DARK = (62, 40, 26)
+TEXT_MUTED = (128, 98, 76)
+WHITE = (255, 255, 255)
+CREAM = (255, 252, 244)
+
+THEMES = {
+    "safe": {
+        "bg": (223, 250, 232),
+        "dot": (196, 241, 212),
+        "hill": (190, 238, 208),
+        "accent": (46, 179, 102),
+        "pill_bg": (201, 247, 218),
+        "shadow": (175, 224, 193),
+    },
+    "caution": {
+        "bg": (255, 245, 202),
+        "dot": (255, 232, 154),
+        "hill": (255, 228, 145),
+        "accent": (235, 148, 20),
+        "pill_bg": (255, 233, 140),
+        "shadow": (235, 206, 128),
+    },
+    "danger": {
+        "bg": (255, 220, 214),
+        "dot": (255, 195, 188),
+        "hill": (255, 188, 180),
+        "accent": (232, 62, 54),
+        "pill_bg": (255, 178, 170),
+        "shadow": (235, 168, 160),
+    },
+    "waking": {
+        "bg": (238, 233, 255),
+        "dot": (221, 212, 252),
+        "hill": (216, 207, 250),
+        "accent": (126, 98, 214),
+        "pill_bg": (222, 214, 252),
+        "shadow": (196, 186, 232),
+    },
+}
+
+# 触摸按钮热区（x0, y0, x1, y1）
+BTN_EXIT = (562, 10, 628, 54)
+BTN_MODE = (16, 414, 208, 468)
+BTN_PIP = (220, 414, 412, 468)
+BTN_SOS = (424, 414, 624, 468)
+BTN_PIP_BOX = (16, 194, 182, 322)
+BTN_SOS_DISMISS = (16, 396, 624, 470)
+
+
+def _find_font_path() -> Optional[str]:
+    candidates = [
+        "/maixapp/share/font/SourceHanSansCN-Regular.otf",
+        "/maixapp/apps/scan_qrcode/assets/GenShinGothic-Monospace-Medium-2.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        r"C:\Windows\Fonts\msyhbd.ttc",
+        r"C:\Windows\Fonts\msyh.ttc",
+        r"C:\Windows\Fonts\simhei.ttf",
+    ]
+    for p in candidates:
+        if os.path.isfile(p):
+            return p
+    return None
+
+
+def _draw_cartoon_box(
+    d: ImageDraw.ImageDraw,
+    box: Tuple[int, int, int, int],
+    radius: int,
+    fill: Tuple[int, int, int],
+    shadow: Optional[Tuple[int, int, int]] = None,
+    outline: Tuple[int, int, int] = OUTLINE,
+    width: int = 3,
+    shadow_offset: int = 4,
+) -> None:
+    x0, y0, x1, y1 = box
+    if shadow is not None:
+        d.rounded_rectangle(
+            (x0 + shadow_offset, y0 + shadow_offset, x1 + shadow_offset, y1 + shadow_offset),
+            radius=radius,
+            fill=shadow,
+        )
+    d.rounded_rectangle(box, radius=radius, fill=fill, outline=outline, width=width)
+
+
+def _draw_paw(d: ImageDraw.ImageDraw, cx: int, cy: int, s: float = 1.0, color=OUTLINE) -> None:
+    # 掌心
+    d.ellipse((cx - 7 * s, cy - 3 * s, cx + 7 * s, cy + 8 * s), fill=color)
+    # 三个小肉垫脚趾
+    for ox, oy in ((-7, -6), (0, -9), (7, -6)):
+        d.ellipse((cx + (ox - 3) * s, cy + (oy - 3) * s, cx + (ox + 3) * s, cy + (oy + 3) * s), fill=color)
+
+
+def _draw_sparkle(d: ImageDraw.ImageDraw, cx: int, cy: int, r: int, color=(255, 224, 92)) -> None:
+    pts = [
+        (cx, cy - r),
+        (cx + r // 3, cy - r // 3),
+        (cx + r, cy),
+        (cx + r // 3, cy + r // 3),
+        (cx, cy + r),
+        (cx - r // 3, cy + r // 3),
+        (cx - r, cy),
+        (cx - r // 3, cy - r // 3),
+    ]
+    d.polygon(pts, fill=color, outline=OUTLINE)
+
+
+def _draw_heart(d: ImageDraw.ImageDraw, cx: int, cy: int, s: float = 1.0, fill=(255, 102, 102)) -> None:
+    r = int(8 * s)
+    d.ellipse((cx - r * 2 + 2, cy - r, cx + 2, cy + r), fill=fill)
+    d.ellipse((cx - 2, cy - r, cx + r * 2 - 2, cy + r), fill=fill)
+    d.polygon([(cx - r * 2 + 3, cy + 1), (cx + r * 2 - 3, cy + 1), (cx, cy + int(r * 2.1))], fill=fill)
+
+
+def _draw_direction_arrow(
+    d: ImageDraw.ImageDraw, cx: int, cy: int, direction: str, color: Tuple[int, int, int]
+) -> None:
+    if direction == "left":
+        pts = [
+            (cx - 32, cy),
+            (cx - 4, cy - 22),
+            (cx - 4, cy - 10),
+            (cx + 30, cy - 10),
+            (cx + 30, cy + 10),
+            (cx - 4, cy + 10),
+            (cx - 4, cy + 22),
+        ]
+        d.polygon(pts, fill=color, outline=OUTLINE)
+    elif direction == "right":
+        pts = [
+            (cx + 32, cy),
+            (cx + 4, cy - 22),
+            (cx + 4, cy - 10),
+            (cx - 30, cy - 10),
+            (cx - 30, cy + 10),
+            (cx + 4, cy + 10),
+            (cx + 4, cy + 22),
+        ]
+        d.polygon(pts, fill=color, outline=OUTLINE)
+    elif direction == "stop":
+        # 八角红牌 + 白色大叹号
+        r = 25
+        k = 10
+        pts = [
+            (cx - k, cy - r), (cx + k, cy - r),
+            (cx + r, cy - k), (cx + r, cy + k),
+            (cx + k, cy + r), (cx - k, cy + r),
+            (cx - r, cy + k), (cx - r, cy - k),
+        ]
+        d.polygon(pts, fill=(235, 64, 56), outline=OUTLINE)
+        d.rounded_rectangle((cx - 4, cy - 14, cx + 4, cy + 3), radius=3, fill=WHITE)
+        d.ellipse((cx - 4, cy + 7, cx + 4, cy + 15), fill=WHITE)
+    else:  # straight
+        pts = [
+            (cx, cy - 26),
+            (cx + 22, cy - 2),
+            (cx + 10, cy - 2),
+            (cx + 10, cy + 24),
+            (cx - 10, cy + 24),
+            (cx - 10, cy - 2),
+            (cx - 22, cy - 2),
+        ]
+        d.polygon(pts, fill=color, outline=OUTLINE)
+
+
+def _wrap_cn(text: str, max_chars: int) -> List[str]:
+    text = text.strip()
+    if len(text) <= max_chars:
+        return [text]
+    lines: List[str] = []
+    cur = ""
+    for ch in text:
+        cur += ch
+        if len(cur) >= max_chars:
+            lines.append(cur)
+            cur = ""
+    if cur:
+        lines.append(cur)
+    return lines[:3]
+
+
+class CartoonRenderer:
+    def __init__(self) -> None:
+        font_path = _find_font_path()
+        self.font_16 = self._load_font(font_path, 16)
+        self.font_18 = self._load_font(font_path, 18)
+        self.font_20 = self._load_font(font_path, 20)
+        self.font_24 = self._load_font(font_path, 24)
+        self.font_26 = self._load_font(font_path, 26)
+        self.font_30 = self._load_font(font_path, 30)
+        self.font_34 = self._load_font(font_path, 34)
+
+        self.sprites: Dict[str, Image.Image] = {}
+        for name in ("pup_happy", "pup_blink", "pup_listen", "pup_caution", "pup_danger", "pup_sos", "pup_sleepy"):
+            p = ASSETS_DIR / f"{name}.png"
+            if p.is_file():
+                self.sprites[name] = Image.open(p).convert("RGBA")
+
+        # 预渲染各主题静态背景（极速贴图，省 CPU）
+        self.bg_cache: Dict[str, Image.Image] = {k: self._make_bg(k) for k in THEMES}
+        self.sos_bg = self._make_sos_bg()
+
+        # 预生成画中画圆角遮罩
+        self.pip_mask = Image.new("L", (PIP_WIDTH, PIP_HEIGHT), 0)
+        ImageDraw.Draw(self.pip_mask).rounded_rectangle((0, 0, PIP_WIDTH - 1, PIP_HEIGHT - 1), radius=14, fill=255)
+        self._last_pip_img: Optional[Image.Image] = None
+        self._last_pip_mtime: float = 0.0
+
+        # 缓存用户联系信息（每 2 秒刷新一次）
+        self._settings = load_settings()
+        self._settings_ts = time.monotonic()
+
+    @staticmethod
+    def _load_font(path: Optional[str], size: int) -> ImageFont.FreeTypeFont:
+        if path:
+            try:
+                return ImageFont.truetype(path, size)
+            except OSError:
+                pass
+        return ImageFont.load_default()
+
+    def _make_bg(self, theme_key: str) -> Image.Image:
+        th = THEMES[theme_key]
+        img = Image.new("RGB", (SCREEN_W, SCREEN_H), th["bg"])
+        d = ImageDraw.Draw(img)
+        # 柔和波点装饰
+        dots = [
+            (46, 90, 20), (140, 130, 12), (590, 96, 22), (510, 150, 14),
+            (84, 360, 16), (566, 340, 18), (220, 94, 10), (446, 102, 12),
+        ]
+        for x, y, r in dots:
+            d.ellipse((x - r, y - r, x + r, y + r), fill=th["dot"])
+        # 底部圆弧草坡/小山丘
+        d.ellipse((-80, 298, SCREEN_W + 80, 560), fill=th["hill"])
+        # 小狗背后的柔和光环
+        d.ellipse((194, 68, 446, 320), fill=WHITE)
+        return img
+
+    def _make_sos_bg(self) -> Image.Image:
+        img = Image.new("RGB", (SCREEN_W, SCREEN_H), (255, 246, 238))
+        d = ImageDraw.Draw(img)
+        # 顶部醒目紧急横幅
+        d.rectangle((0, 0, SCREEN_W, 66), fill=(232, 62, 54))
+        d.line((0, 66, SCREEN_W, 66), fill=OUTLINE, width=4)
+        # 柔和爱心圆底
+        d.ellipse((16, 86, 244, 314), fill=(255, 226, 222), outline=(255, 182, 176), width=4)
+        return img
+
+    def _draw_text_bold(
+        self,
+        d: ImageDraw.ImageDraw,
+        xy: Tuple[int, int],
+        text: str,
+        font: ImageFont.ImageFont,
+        fill=TEXT_DARK,
+        anchor: str = "la",
+        stroke: int = 0,
+        stroke_fill=WHITE,
+    ) -> None:
+        if stroke > 0:
+            d.text(xy, text, font=font, fill=fill, anchor=anchor, stroke_width=stroke, stroke_fill=stroke_fill)
+        else:
+            d.text(xy, text, font=font, fill=fill, anchor=anchor)
+
+    def _read_pip_frame(self) -> Optional[Image.Image]:
+        try:
+            st = PIP_SHM_PATH.stat()
+            if st.st_mtime != self._last_pip_mtime and st.st_size == PIP_WIDTH * PIP_HEIGHT * 3:
+                raw = PIP_SHM_PATH.read_bytes()
+                if len(raw) == PIP_WIDTH * PIP_HEIGHT * 3:
+                    self._last_pip_img = Image.frombytes("RGB", (PIP_WIDTH, PIP_HEIGHT), raw)
+                    self._last_pip_mtime = st.st_mtime
+        except OSError:
+            pass
+        return self._last_pip_img
+
+    def _pick_sprite(self, snap: Dict, t: float) -> Tuple[str, str]:
+        """返回 (sprite_name, theme_key)。"""
+        if snap["connection"] in ("waking", "connecting"):
+            return "pup_sleepy", "waking"
+        level = snap["level"]
+        if level == "danger":
+            return "pup_danger", "danger"
+        if level == "caution":
+            return "pup_caution", "caution"
+        if snap["is_speaking"]:
+            # 说话时在开心大眼与弯弯笑眼之间轻快切换
+            return ("pup_blink" if int(t * 4.5) % 2 == 0 else "pup_happy"), "safe"
+        if snap["is_listening"]:
+            return "pup_listen", "safe"
+        # 安全巡航：每 3.6 秒自然眨眼 0.18 秒
+        if (t % 3.6) < 0.18:
+            return "pup_blink", "safe"
+        return "pup_happy", "safe"
+
+    def _render_sos(self, snap: Dict, t: float) -> Image.Image:
+        if t - self._settings_ts > 2.0:
+            self._settings = load_settings()
+            self._settings_ts = t
+        cfg = self._settings
+
+        img = self.sos_bg.copy()
+        d = ImageDraw.Draw(img)
+
+        # 顶栏大字标题（供路人远看）
+        self._draw_text_bold(d, (SCREEN_W // 2, 33), "视障人士出行 · 请多关照 (SOS)", self.font_26, fill=WHITE, anchor="mm", stroke=1, stroke_fill=OUTLINE)
+
+        # 左侧抱爱心小狗 + 呼吸弹跳
+        bob = int(round(math.sin(t * 3.0) * 3))
+        sp = self.sprites.get("pup_sos") or self.sprites.get("pup_happy")
+        if sp is not None:
+            sp_s = sp.resize((220, 220), Image.Resampling.BILINEAR)
+            img.paste(sp_s, (20, 92 + bob), sp_s)
+
+        # 漂浮小爱心
+        hy = 88 + int(math.sin(t * 4.0) * 5)
+        _draw_heart(d, 218, hy, 1.0, fill=(255, 92, 92))
+        _draw_heart(d, 44, hy + 18, 0.75, fill=(255, 138, 148))
+
+        # 右侧高对比度联系信息大卡
+        _draw_cartoon_box(d, (254, 84, 624, 376), radius=22, fill=WHITE, shadow=(242, 206, 198), width=3)
+
+        self._draw_text_bold(d, (274, 102), "紧急联系人", self.font_18, fill=TEXT_MUTED)
+        self._draw_text_bold(d, (274, 128), str(cfg.get("contact_name", "家人")), self.font_30, fill=TEXT_DARK)
+
+        d.line((274, 174, 604, 174), fill=(242, 226, 212), width=2)
+
+        self._draw_text_bold(d, (274, 186), "紧急电话（请帮忙拨打）", self.font_18, fill=TEXT_MUTED)
+        self._draw_text_bold(d, (274, 214), str(cfg.get("contact_phone", "138-0000-8888")), self.font_34, fill=(214, 42, 38))
+
+        d.line((274, 266, 604, 266), fill=(242, 226, 212), width=2)
+
+        note_lines = _wrap_cn(str(cfg.get("wearer_note", "")), 16)
+        ny = 278
+        for ln in note_lines[:2]:
+            self._draw_text_bold(d, (274, ny), ln, self.font_18, fill=TEXT_DARK)
+            ny += 26
+
+        # 推送状态胶囊
+        status_txt = snap.get("sos_notified") or snap.get("sos_reason") or "紧急联系卡已开启"
+        _draw_cartoon_box(d, (272, 332, 606, 364), radius=14, fill=(255, 232, 226), shadow=None, width=2)
+        self._draw_text_bold(d, (439, 348), status_txt[:18], self.font_16, fill=(196, 46, 42), anchor="mm")
+
+        # 底部超大返回按钮
+        _draw_cartoon_box(d, (16, 404, 624, 466), radius=24, fill=(194, 245, 212), shadow=(156, 214, 178), width=3)
+        self._draw_text_bold(d, (SCREEN_W // 2, 435), "点击此处返回导盲画面", self.font_24, fill=TEXT_DARK, anchor="mm")
+        return img
+
+    def render(self, snap: Dict) -> Image.Image:
+        t = time.monotonic()
+        if snap.get("sos_active"):
+            return self._render_sos(snap, t)
+
+        sprite_name, theme_key = self._pick_sprite(snap, t)
+        th = THEMES[theme_key]
+        img = self.bg_cache[theme_key].copy()
+        d = ImageDraw.Draw(img)
+
+        # 危险状态脉冲外框
+        if theme_key == "danger" and int(t * 4) % 2 == 0:
+            d.rounded_rectangle((4, 4, SCREEN_W - 5, SCREEN_H - 5), radius=18, outline=(232, 62, 54), width=6)
+
+        # ===== 1. 顶部卡通状态栏 =====
+        # 左：模式胶囊
+        _draw_cartoon_box(d, (14, 12, 182, 52), radius=18, fill=CREAM, shadow=th["shadow"], width=3, shadow_offset=3)
+        _draw_paw(d, 36, 33, s=1.0, color=th["accent"])
+        self._draw_text_bold(d, (54, 32), snap["nav_mode_label"], self.font_20, fill=TEXT_DARK, anchor="lm")
+
+        # 中：主状态胶囊
+        _draw_cartoon_box(d, (192, 12, 488, 52), radius=18, fill=th["pill_bg"], shadow=th["shadow"], width=3, shadow_offset=3)
+        dot_color = (42, 186, 98) if snap["connection"] == "ready" else ((235, 62, 54) if snap["connection"] == "error" else (240, 165, 30))
+        pulse = 8 if (snap["connection"] == "ready" and int(t * 2) % 2 == 0) else 6
+        d.ellipse((212 - pulse, 32 - pulse, 212 + pulse, 32 + pulse), fill=dot_color, outline=OUTLINE, width=2)
+
+        if snap["connection"] != "ready":
+            header_txt = snap["connection_detail"][:12]
+        elif snap["level"] == "danger":
+            header_txt = f"危险! {snap['category_label']}"
+        elif snap["level"] == "caution":
+            header_txt = f"注意 · {snap['category_label']}"
+        elif snap["is_speaking"]:
+            header_txt = "小松果播报中..."
+        elif snap["is_listening"]:
+            header_txt = "在听你说话哦~"
+        else:
+            header_txt = "前方畅通 · 安心走"
+        self._draw_text_bold(d, (228, 32), header_txt, self.font_20, fill=TEXT_DARK, anchor="lm")
+
+        # 右中：动态声波小胶囊
+        _draw_cartoon_box(d, (496, 12, 554, 52), radius=16, fill=CREAM, shadow=th["shadow"], width=3, shadow_offset=3)
+        active_audio = snap["is_speaking"] or snap["is_listening"]
+        for i in range(4):
+            bx = 510 + i * 10
+            if active_audio:
+                bh = int(6 + 11 * abs(math.sin(t * 9.0 + i * 1.1)))
+            else:
+                bh = 5
+            bar_col = (242, 122, 102) if snap["is_speaking"] else (62, 178, 126)
+            d.rounded_rectangle((bx - 3, 32 - bh, bx + 3, 32 + bh), radius=2, fill=bar_col)
+
+        # 右：退出按钮
+        _draw_cartoon_box(d, BTN_EXIT, radius=16, fill=(255, 236, 230), shadow=th["shadow"], width=3, shadow_offset=3)
+        self._draw_text_bold(d, (595, 32), "退出", self.font_18, fill=TEXT_DARK, anchor="mm")
+
+        # ===== 2. 中间主角：松果汪卡通精灵 =====
+        bob = int(round(math.sin(t * 3.2) * 4))
+        wiggle = int(round(math.sin(t * 14.0) * 3)) if theme_key == "danger" else 0
+        # 地面小影子
+        sw = 68 - bob
+        d.ellipse((320 - sw, 304, 320 + sw, 324), fill=th["shadow"])
+        sp = self.sprites.get(sprite_name) or self.sprites.get("pup_happy")
+        if sp is not None:
+            img.paste(sp, (196 + wiggle, 68 + bob), sp)
+
+        # 装饰小星光 / 倾听波纹 / 睡眠 Zzz
+        if theme_key == "safe":
+            if int(t * 2.5) % 2 == 0:
+                _draw_sparkle(d, 434, 96 + bob, 11, (255, 224, 92))
+                _draw_sparkle(d, 206, 114 - bob, 8, (255, 186, 198))
+            if snap["is_listening"]:
+                for k in range(2):
+                    r = 14 + k * 10 + int((t * 18) % 8)
+                    d.arc((412 - r, 92 - r, 412 + r, 92 + r), start=-50, end=50, fill=(76, 178, 128), width=3)
+        elif theme_key == "waking":
+            zy = 94 - int((t * 12) % 16)
+            self._draw_text_bold(d, (426, zy), "Zzz", self.font_20, fill=(134, 108, 218), stroke=2, stroke_fill=WHITE)
+
+        # ===== 3. 左侧：方向卡 + 圆角实时画中画 =====
+        dir_map = {
+            "straight": ("直行", (56, 182, 108)),
+            "left": ("靠左绕行", (242, 152, 24)),
+            "right": ("靠右绕行", (242, 152, 24)),
+            "stop": ("立刻停步", (232, 62, 54)),
+        }
+        dir_label, dir_col = dir_map.get(snap["direction"], ("直行", (56, 182, 108)))
+        _draw_cartoon_box(d, (16, 74, 182, 182), radius=20, fill=CREAM, shadow=th["shadow"], width=3, shadow_offset=4)
+        _draw_direction_arrow(d, 99, 114, snap["direction"], dir_col)
+        self._draw_text_bold(d, (99, 160), dir_label, self.font_20, fill=TEXT_DARK, anchor="mm")
+
+        # 左下：实时摄像头画中画（或预警统计卡）
+        if snap.get("show_pip", True):
+            _draw_cartoon_box(d, BTN_PIP_BOX, radius=18, fill=WHITE, shadow=th["shadow"], width=3, shadow_offset=4)
+            pip_im = self._read_pip_frame()
+            if pip_im is not None:
+                img.paste(pip_im, (22, 200), self.pip_mask)
+            else:
+                d.rounded_rectangle((22, 200, 22 + PIP_WIDTH, 200 + PIP_HEIGHT), radius=14, fill=(240, 236, 228))
+                self._draw_text_bold(d, (98, 256), "相机预热中", self.font_16, fill=TEXT_MUTED, anchor="mm")
+            # LIVE 小红点角标
+            d.rounded_rectangle((26, 204, 88, 226), radius=9, fill=(52, 42, 36))
+            d.ellipse((32, 211, 40, 219), fill=(255, 86, 78))
+            self._draw_text_bold(d, (46, 215), "实景", self.font_16, fill=WHITE, anchor="lm")
+        else:
+            _draw_cartoon_box(d, BTN_PIP_BOX, radius=18, fill=CREAM, shadow=th["shadow"], width=3, shadow_offset=4)
+            _draw_paw(d, 99, 238, s=1.8, color=th["accent"])
+            self._draw_text_bold(d, (99, 278), f"已避障 {snap['hazard_count']} 次", self.font_18, fill=TEXT_DARK, anchor="mm")
+            self._draw_text_bold(d, (99, 302), "点此开实景窗", self.font_16, fill=TEXT_MUTED, anchor="mm")
+
+        # ===== 4. 右侧：卡通红绿灯挂件 / 守护信息卡 =====
+        tl = snap.get("traffic_light", "none")
+        if tl != "none" or snap["nav_mode"] == "crossing":
+            _draw_cartoon_box(d, (466, 74, 622, 318), radius=22, fill=CREAM, shadow=th["shadow"], width=3, shadow_offset=4)
+            self._draw_text_bold(d, (544, 94), "红绿灯监测", self.font_18, fill=TEXT_DARK, anchor="mm")
+            # 卡通红绿灯外壳
+            d.rounded_rectangle((508, 112, 580, 272), radius=24, fill=OUTLINE)
+            lamps = [
+                ("red", 142, (255, 76, 70), (112, 68, 62)),
+                ("yellow", 192, (255, 206, 56), (112, 98, 62)),
+                ("green", 242, (62, 214, 118), (64, 108, 78)),
+            ]
+            for cname, ly, on_c, off_c in lamps:
+                is_on = (tl == cname)
+                r = 19 if is_on else 17
+                if is_on and int(t * 4) % 2 == 0:
+                    d.ellipse((544 - r - 4, ly - r - 4, 544 + r + 4, ly + r + 4), fill=(255, 244, 214))
+                d.ellipse((544 - r, ly - r, 544 + r, ly + r), fill=on_c if is_on else off_c)
+                if is_on:
+                    d.ellipse((534, ly - 11, 542, ly - 3), fill=WHITE)
+            tl_txt = {"red": "红灯停!", "yellow": "黄灯等", "green": "绿灯行"}.get(tl, "观察中...")
+            tl_col = {"red": (222, 52, 46), "yellow": (214, 134, 16), "green": (36, 162, 86)}.get(tl, TEXT_MUTED)
+            self._draw_text_bold(d, (544, 294), tl_txt, self.font_20, fill=tl_col, anchor="mm")
+        else:
+            _draw_cartoon_box(d, (466, 74, 622, 318), radius=22, fill=CREAM, shadow=th["shadow"], width=3, shadow_offset=4)
+            # 守护盾牌小徽章
+            cx, cy = 544, 132
+            d.polygon([(cx, cy - 34), (cx + 30, cy - 20), (cx + 24, cy + 16), (cx, cy + 34), (cx - 24, cy + 16), (cx - 30, cy - 20)], fill=th["pill_bg"], outline=OUTLINE)
+            _draw_heart(d, cx, cy - 4, s=1.05, fill=th["accent"])
+            self._draw_text_bold(d, (544, 186), "松果汪守护中", self.font_20, fill=TEXT_DARK, anchor="mm")
+            d.line((486, 206, 602, 206), fill=(238, 224, 204), width=2)
+            self._draw_text_bold(d, (544, 228), f"避障预警: {snap['hazard_count']}次", self.font_18, fill=TEXT_DARK, anchor="mm")
+            self._draw_text_bold(d, (544, 256), f"行动指令: {snap['tool_call_count']}次", self.font_18, fill=TEXT_MUTED, anchor="mm")
+            self._draw_text_bold(d, (544, 292), "直接开口提问", self.font_16, fill=th["accent"], anchor="mm")
+
+        # ===== 5. 卡通播报字幕气泡 =====
+        _draw_cartoon_box(d, (16, 334, 624, 402), radius=22, fill=WHITE, shadow=th["shadow"], width=3, shadow_offset=4)
+        # 指向小狗的小气泡三角
+        d.polygon([(308, 336), (320, 322), (332, 336)], fill=WHITE)
+        d.line([(308, 334), (320, 321), (332, 334)], fill=OUTLINE, width=3)
+
+        tip = snap.get("short_tip", "") or "松果汪正在守护你的每一步"
+        tip_font = self.font_26 if len(tip) <= 18 else self.font_20
+        self._draw_text_bold(d, (SCREEN_W // 2, 368), tip, tip_font, fill=TEXT_DARK, anchor="mm")
+
+        # ===== 6. 底部三大盲操圆角按钮 =====
+        _draw_cartoon_box(d, BTN_MODE, radius=20, fill=(208, 238, 255), shadow=th["shadow"], width=3, shadow_offset=3)
+        self._draw_text_bold(d, (112, 441), "切换场景模式", self.font_20, fill=TEXT_DARK, anchor="mm")
+
+        pip_txt = "实景小窗: 开" if snap.get("show_pip", True) else "实景小窗: 关"
+        _draw_cartoon_box(d, BTN_PIP, radius=20, fill=(255, 240, 184), shadow=th["shadow"], width=3, shadow_offset=3)
+        self._draw_text_bold(d, (316, 441), pip_txt, self.font_20, fill=TEXT_DARK, anchor="mm")
+
+        _draw_cartoon_box(d, BTN_SOS, radius=20, fill=(255, 198, 192), shadow=th["shadow"], width=3, shadow_offset=3)
+        self._draw_text_bold(d, (524, 441), "SOS 联系卡", self.font_20, fill=(186, 36, 32), anchor="mm")
+
+        return img

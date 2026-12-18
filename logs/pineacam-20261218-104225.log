@@ -1,0 +1,266 @@
+﻿===== 采集时间 =====
+Fri Dec 18 10:42:26 CST 2026
+===== 设备 =====
+maixcam2-943c
+Linux maixcam2-943c 4.19.125 #1 SMP PREEMPT Sat Jan 31 18:35:54 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+maixcam2-2026-11-20-maixpy-v4.12.6
+===== ModelBest 版本 =====
+{
+ "current": "1.0.6",
+ "previous": null,
+ "device_id": "5fabe7c8cf8d6503",
+ "job": null,
+ "updater": {
+  "version": "2.0.0",
+  "trust_version": 1,
+  "boot_ok": true,
+  "boot": {
+   "good": "2.0.0"
+  }
+ },
+ "rolled_back_versions": [],
+ "high_water": null,
+ "idle": true,
+ "config": {
+  "server": "https://pineapi2.openbmb.cn",
+  "channel": "stable"
+ }
+}
+===== 内存/磁盘 =====
+               total        used        free      shared  buff/cache   available
+Mem:             447         101         109           0         236         334
+Swap:              0           0           0
+/dev/mmcblk1p2   58G  8.2G   50G  15% /
+===== /maixapp/tmp =====
+total 16
+drwxr-xr-x 2 root root 4096 2026-12-18 10:29:04.912216511 +0800 .
+drwxr-xr-x 6 root root 4096 2026-12-18 10:21:11.475269001 +0800 ..
+-rw-r--r-- 1 root root 6412 2026-12-18 10:39:31.013587325 +0800 last_run.log
+-rw-r--r-- 1 root root    0 2026-12-18 10:21:12.585269002 +0800 launcher_check_1st_run
+===== last_run.log 中的 Traceback/Error =====
+75-[SAMPLE-VO][SAMPLE_COMM_VO_StartVO-555] done, s32Ret = 0x0
+76--- [I] find touch screen device: /dev/input/event1
+77:Traceback (most recent call last):
+78-  File "/maixapp/apps/modelbest_update/main.py", line 12, in <module>
+79-    import updater
+80:ModuleNotFoundError: No module named 'updater'
+81:grep: write error: Broken pipe
+82--- [I] [Maix Comm Protocol] auto set pinmap A21 to UART4_TX for uart4
+83--- [I] [Maix Comm Protocol] auto set pinmap A22 to UART4_RX for uart4
+84--- [I] [Maix Comm Protocol] listening on uart port: uart4(/dev/ttyS4)
+85--- [I] maix multi-media driver used count: 1
+86-[SAMPLE-VO][SAMPLE_VO_WIN_INFO-334] Win-info: {1, 1, 480x640}
+87--- [I] u32BlkCnt = 4, u64BlkSize = 0x70800, pPoolID = 4
+88-
+89--- [I] init fb0 done
+90-
+91-[SAMPLE-VO][SAMPLE_VO_WIN_INFO-334] Win-info: {1, 1, 480x640}
+92-[SAMPLE-VO][SAMPLE_COMM_VO_StartChn-369] layer0 u32Width:480, u32Height:640
+93-[SAMPLE-VO][SAMPLE_COMM_VO_StartVO-555] done, s32Ret = 0x0
+===== last_run.log 全文 =====
+-- [I] [Maix Comm Protocol] auto set pinmap A21 to UART4_TX for uart4
+-- [I] [Maix Comm Protocol] auto set pinmap A22 to UART4_RX for uart4
+-- [I] [Maix Comm Protocol] listening on uart port: uart4(/dev/ttyS4)
+-- [I] maix multi-media driver used count: 1
+[SAMPLE-VO][SAMPLE_VO_WIN_INFO-334] Win-info: {1, 1, 480x640}
+-- [I] u32BlkCnt = 4, u64BlkSize = 0x70800, pPoolID = 4
+
+-- [I] init fb0 done
+
+[SAMPLE-VO][SAMPLE_VO_WIN_INFO-334] Win-info: {1, 1, 480x640}
+[SAMPLE-VO][SAMPLE_COMM_VO_StartChn-369] layer0 u32Width:480, u32Height:640
+[SAMPLE-VO][SAMPLE_COMM_VO_StartVO-555] done, s32Ret = 0x0
+-- [I] find touch screen device: /dev/input/event1
+-- [I] use cursor size 48x48
+==> Maix_GUI_Activity: main
+active id: main
+draw ui
+
+
+------ on main_gui
+-- PNG icon path: A:/maixapp/apps/settings/./assets/info.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/wifi.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/install_lib.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/upgrade_maixpy.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/auto_start.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/backlight.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/volume.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/language.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/datetime.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/usb.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/communication.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/ai_isp.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/about.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/power.png
+draw user ui complete
+==> Maix_GUI_Activity: Device Info
+==> Maix_GUI_Activity: Language
+==> Maix_GUI_Activity: WiFi
+==> Maix_GUI_Activity: Communicate
+==> Maix_GUI_Activity: Upgrade MaixPy
+==> Maix_GUI_Activity: USB Settings
+==> Maix_GUI_Activity: Datetime Settings
+==> Maix_GUI_Activity: About
+==> Maix_GUI_Activity: Power Off
+==> Maix_GUI_Activity: Upgrade lib
+==> Maix_GUI_Activity: Auto start
+==> Maix_GUI_Activity: Backlight
+==> Maix_GUI_Activity: Volume
+==> Maix_GUI_Activity: AI ISP
+active id: About
+draw ui
+draw user ui complete
+== Maix_GUI_Activity.destroy: About, auto_delete: 0
+child activity must be destroyed first
+destroy id: About
+== Maix_GUI_Activity.destroy: main, auto_delete: 0
+child activity must be destroyed first
+destroy id: main
+<== ~Maix_GUI_Activity: main
+child activity must be destroyed first
+Activity_LVGL::~Activity_LVGL, id:main
+-- [I] maix multi-media driver used count: 0, driver released.
+2026-12-18 10:28:59,143 map.cam2 INFO map models http=200 code=None ref=
+-- [I] [Maix Comm Protocol] auto set pinmap A21 to UART4_TX for uart4
+-- [I] [Maix Comm Protocol] auto set pinmap A22 to UART4_RX for uart4
+-- [I] [Maix Comm Protocol] listening on uart port: uart4(/dev/ttyS4)
+-- [I] maix multi-media driver used count: 1
+[SAMPLE-VO][SAMPLE_VO_WIN_INFO-334] Win-info: {1, 1, 480x640}
+-- [I] u32BlkCnt = 4, u64BlkSize = 0x70800, pPoolID = 4
+
+-- [I] init fb0 done
+
+[SAMPLE-VO][SAMPLE_VO_WIN_INFO-334] Win-info: {1, 1, 480x640}
+[SAMPLE-VO][SAMPLE_COMM_VO_StartChn-369] layer0 u32Width:480, u32Height:640
+[SAMPLE-VO][SAMPLE_COMM_VO_StartVO-555] done, s32Ret = 0x0
+-- [I] find touch screen device: /dev/input/event1
+Traceback (most recent call last):
+  File "/maixapp/apps/modelbest_update/main.py", line 12, in <module>
+    import updater
+ModuleNotFoundError: No module named 'updater'
+grep: write error: Broken pipe
+-- [I] [Maix Comm Protocol] auto set pinmap A21 to UART4_TX for uart4
+-- [I] [Maix Comm Protocol] auto set pinmap A22 to UART4_RX for uart4
+-- [I] [Maix Comm Protocol] listening on uart port: uart4(/dev/ttyS4)
+-- [I] maix multi-media driver used count: 1
+[SAMPLE-VO][SAMPLE_VO_WIN_INFO-334] Win-info: {1, 1, 480x640}
+-- [I] u32BlkCnt = 4, u64BlkSize = 0x70800, pPoolID = 4
+
+-- [I] init fb0 done
+
+[SAMPLE-VO][SAMPLE_VO_WIN_INFO-334] Win-info: {1, 1, 480x640}
+[SAMPLE-VO][SAMPLE_COMM_VO_StartChn-369] layer0 u32Width:480, u32Height:640
+[SAMPLE-VO][SAMPLE_COMM_VO_StartVO-555] done, s32Ret = 0x0
+-- [I] find touch screen device: /dev/input/event1
+-- [I] use cursor size 48x48
+==> Maix_GUI_Activity: main
+active id: main
+draw ui
+
+
+------ on main_gui
+-- PNG icon path: A:/maixapp/apps/settings/./assets/info.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/wifi.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/install_lib.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/upgrade_maixpy.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/auto_start.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/backlight.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/volume.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/language.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/datetime.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/usb.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/communication.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/ai_isp.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/about.png
+-- PNG icon path: A:/maixapp/apps/settings/./assets/power.png
+draw user ui complete
+==> Maix_GUI_Activity: Device Info
+==> Maix_GUI_Activity: Language
+==> Maix_GUI_Activity: WiFi
+==> Maix_GUI_Activity: Communicate
+==> Maix_GUI_Activity: Upgrade MaixPy
+==> Maix_GUI_Activity: USB Settings
+==> Maix_GUI_Activity: Datetime Settings
+==> Maix_GUI_Activity: About
+==> Maix_GUI_Activity: Power Off
+==> Maix_GUI_Activity: Upgrade lib
+==> Maix_GUI_Activity: Auto start
+==> Maix_GUI_Activity: Backlight
+==> Maix_GUI_Activity: Volume
+==> Maix_GUI_Activity: AI ISP
+active id: WiFi
+draw ui
+draw user ui complete
+-- [I] wifi iface: wlan0
+== Maix_GUI_Activity.destroy: WiFi, auto_delete: 0
+child activity must be destroyed first
+destroy id: WiFi
+-- [I] wait ap scan thread exit
+-- [I] wait ap scan thread exit done
+active id: WiFi
+draw ui
+draw user ui complete
+-- [I] wifi iface: wlan0
+== Maix_GUI_Activity.destroy: WiFi, auto_delete: 0
+child activity must be destroyed first
+destroy id: WiFi
+-- [I] wait ap scan thread exit
+-- [I] wait ap scan thread exit done
+== Maix_GUI_Activity.destroy: main, auto_delete: 0
+child activity must be destroyed first
+destroy id: main
+<== ~Maix_GUI_Activity: main
+child activity must be destroyed first
+Activity_LVGL::~Activity_LVGL, id:main
+-- [I] maix multi-media driver used count: 0, driver released.
+===== dmesg 最后 50 行 =====
+[  731.800242] send success, cmd: 39 00 03 c2 01 14
+[  731.800251] send success, cmd: 15 00 02 cc 10
+[  731.800290] send success, cmd: 39 00 11 b0 00 0b 13 0d 10 07 02 08 07 1f 04 11
+[  731.800292] send success, cmd: 0f 28 2f 1f
+[  731.800329] send success, cmd: 39 00 11 b1 00 0c 13 0c 10 05 02 08 08 1e 05 13
+[  731.800332] send success, cmd: 11 27 30 1f
+[  731.800348] send success, cmd: 39 00 06 ff 77 01 00 00 11
+[  731.800357] send success, cmd: 15 00 02 b0 4d
+[  731.800366] send success, cmd: 15 00 02 b1 6a
+[  731.800375] send success, cmd: 15 00 02 b2 87
+[  731.800384] send success, cmd: 15 00 02 b3 80
+[  731.800393] send success, cmd: 15 00 02 b5 45
+[  731.800402] send success, cmd: 15 00 02 b7 85
+[  731.800411] send success, cmd: 15 00 02 b8 20
+[  731.800420] send success, cmd: 15 00 02 c1 78
+[  731.800429] send success, cmd: 15 00 02 c2 78
+[  731.800438] send success, cmd: 15 64 02 d0 88
+[  731.902767] send success, cmd: 39 00 04 e0 00 00 02
+[  731.902782] send success, cmd: 39 00 0c e1 04 b0 06 b0 05 b0 07 b0 00 44 44
+[  731.902809] send success, cmd: 39 00 0d e2 20 20 44 44 96 a0 00 00 96 a0 00 00
+[  731.902828] send success, cmd: 39 00 05 e3 00 00 22 22
+[  731.902837] send success, cmd: 39 00 03 e4 44 44
+[  731.902883] send success, cmd: 39 00 11 e5 0c 90 b0 a0 0e 92 b0 a0 08 8c b0 a0
+[  731.902885] send success, cmd: 0a 8e b0 a0
+[  731.902901] send success, cmd: 39 00 05 e6 00 00 22 22
+[  731.902910] send success, cmd: 39 00 03 e7 44 44
+[  731.902955] send success, cmd: 39 00 11 e8 0d 91 b0 a0 0f 93 b0 a0 09 8d b0 a0
+[  731.902958] send success, cmd: 0b 8f b0 a0
+[  731.902967] send success, cmd: 39 00 03 e9 36 00
+[  731.902989] send success, cmd: 39 00 08 eb 00 00 e4 e4 44 88 40
+[  731.903034] send success, cmd: 39 00 11 ed f1 b2 ac 0f 67 45 ff ff ff ff 54 76
+[  731.903036] send success, cmd: f0 ca 2b 1f
+[  731.903052] send success, cmd: 39 00 07 ef 10 0d 04 08 3f 1f
+[  731.903074] send success, cmd: 39 00 06 ff 77 01 00 00 13
+[  731.903083] send success, cmd: 39 00 03 e8 00 0e
+[  731.903110] send success, cmd: 39 00 06 ff 77 01 00 00 00
+[  731.903119] send success, cmd: 05 78 01 11
+[  732.025989] send success, cmd: 39 00 06 ff 77 01 00 00 13
+[  732.026003] send success, cmd: 39 0a 04 11 e8 00 0c
+[  732.036229] send success, cmd: 39 00 03 e8 00 00
+[  732.036243] send success, cmd: 39 00 06 ff 77 01 00 00 00
+[  732.036253] send success, cmd: 15 00 02 36 10
+[  732.036262] send success, cmd: 05 14 01 29
+[  813.400695] AICWFDBG(LOGDEBUG)	rwnx_rxdataind_aicwf is amsdu pkt pull_len:42 cc 82 1c
+[  813.402579] AICWFDBG(LOGDEBUG)	rwnx_rxdataind_aicwf is amsdu pkt pull_len:42 cc 82 1c
+[  820.779150] AICWFDBG(LOGDEBUG)	rwnx_rxdataind_aicwf is amsdu pkt pull_len:42 cc 82 1c
+[  820.946935] AICWFDBG(LOGDEBUG)	rwnx_rxdataind_aicwf is amsdu pkt pull_len:42 cc 82 1c
+[  827.447368] AICWFDBG(LOGDEBUG)	rwnx_rxdataind_aicwf is amsdu pkt pull_len:42 cc 82 1c
+[  843.571543] AICWFDBG(LOGDEBUG)	rwnx_rxdataind_aicwf is amsdu pkt pull_len:42 cc 82 1c
+[  844.419976] AICWFDBG(LOGDEBUG)	rwnx_rxdataind_aicwf is amsdu pkt pull_len:42 cc 82 1c

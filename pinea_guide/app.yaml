@@ -1,0 +1,19 @@
+id: pinea_guide
+name: PineaGuide
+name[zh]: 松果汪导盲
+version: 1.0.0
+icon: icon.png
+author: PineaCam Hackathon
+desc: Cartoon AI Guide Dog for Visually Impaired on PineaCam (MiniCPM-o 5 + CPM Harness)
+desc[zh]: 卡通萌系AI盲人导盲助手：实时避障、台阶与红绿灯预警、语音问答与紧急联系卡
+files:
+  - app.yaml
+  - main.py
+  - config.py
+  - state.py
+  - tool_server.py
+  - o5_bridge.py
+  - guide_camera_feeder.py
+  - ui_renderer.py
+  - icon.png
+  - assets

@@ -1,0 +1,18 @@
+# Python bytecode / build caches
+__pycache__/
+*.py[cod]
+
+# Runtime data generated on the board (may contain personal settings and webhooks)
+pinea_guide/user_settings.json
+pinea_guide/trip_logs.jsonl
+pinea_guide/o5_guide_config.json
+pinea_guide/o5_guide.log
+pinea_guide/*.tmp
+
+# Local editor / OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*~
