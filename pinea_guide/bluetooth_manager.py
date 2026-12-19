@@ -18,6 +18,8 @@ import time
 from config import APP_DIR
 
 BT_LOG_PATH = APP_DIR / "bluetooth.log"
+# 空闲时核对一次真实连接状态的间隔（耳机自己断开后界面要及时跟着变）
+POLL_INTERVAL = 5.0
 ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")
 DEVICE_RE = re.compile(r"^Device\s+([0-9A-Fa-f:]{17})\s*(.*)$")
 
@@ -321,6 +323,40 @@ class BluetoothManager(threading.Thread):
             pass
         return proc, raw, paired
 
+    def _poll_connection(self) -> None:
+        """用 BlueALSA 的 PCM 列表核对"真正可用"的蓝牙音频连接。
+
+        BlueZ 的 Connected 可能因为 SCO/A2DP 半死而残留，BlueALSA 只有设备真的
+        协商出音频通路时才会列出对应 DEV，更接近用户听到的"连没连上"。
+        """
+        conn_now = self._connected_audio_macs()
+        conn_prev = {d["mac"] for d in self._devices if d.get("connected")}
+        if conn_now == conn_prev:
+            return
+        devices = self._collect_devices()
+        for d in devices:
+            d["connected"] = d["mac"] in conn_now
+        conn = next((d for d in devices if d["connected"]), None)
+        if conn is not None:
+            self._publish(devices, "已连接：" + conn["name"])
+        elif devices:
+            self._publish(devices, "耳机已断开，点设备可重连")
+        else:
+            self._publish([], "未发现设备，点「扫描设备」重新搜索")
+        _log("poll_conn prev=%s now=%s" % (sorted(conn_prev), sorted(conn_now)))
+
+    @staticmethod
+    def _connected_audio_macs() -> set:
+        try:
+            out = subprocess.run(
+                ["bluealsa-aplay", "-L"],
+                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL, text=True, timeout=4,
+            ).stdout or ""
+        except (OSError, subprocess.SubprocessError):
+            return set()
+        return {m.upper() for m in re.findall(r"DEV=([0-9A-Fa-f:]{17})", out)}
+
     def _disconnect(self) -> None:
         mac = self._connected_mac
         if not mac:
@@ -342,10 +378,23 @@ class BluetoothManager(threading.Thread):
         except Exception as exc:
             _log(f"init_failed {type(exc).__name__}: {exc}")
             self.store.update_bluetooth(ready=False, busy="", message="蓝牙初始化失败")
+        next_poll = time.monotonic() + POLL_INTERVAL
         while not self._stop_evt.is_set():
             try:
                 action, arg = self._queue.get(timeout=0.5)
             except queue.Empty:
+                action, arg = None, None
+            # 空闲时定期核对真实连接状态：耳机自己超时断开/关机时，
+            # 界面必须跟着变回"未连接"，否则会一直显示"已连接"。
+            if (action is None and time.monotonic() >= next_poll):
+                next_poll = time.monotonic() + POLL_INTERVAL
+                try:
+                    if not self.store.snapshot().get("bt_busy"):
+                        self._poll_connection()
+                except Exception as exc:
+                    _log(f"poll_failed {type(exc).__name__}: {exc}")
+                continue
+            if action is None:
                 continue
             if action == "stop":
                 break

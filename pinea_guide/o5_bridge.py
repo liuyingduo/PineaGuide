@@ -66,15 +66,21 @@ def build_o5_config() -> Path:
     audio = cfg.setdefault("audio", {})
     audio["echoCancel"] = True
     audio["outputVolume"] = int(settings.get("output_volume", 55))
-    # ---- 自我打断（说一半就停）的针对性抑制 ----
-    # 实测：每轮口播约 1 秒就被 [打断]，hwref 的 ref_active 只有 6%~32%，
-    # reduction 从 14.6dB 掉到 7.1dB，且 mic(-18dBFS) 比 out(-35dBFS) 响 17dB
-    # → 麦克风增益过高 + 播放时麦克风全开，外放回声被 VAD 判成"用户在说话"。
-    # 网络/音频设备均正常（drop=0, xruns=0），所以只能从这里压。
-    audio["inputVolume"] = int(os.environ.get("PINEA_MIC_GAIN", "62"))
-    audio["micGateWhilePlaying"] = True   # 播放期间对麦克风做闸门，牺牲播报中插话换取稳定
+    # ---- 自我打断 / 噪音打断 ----
+    # 根因（2026-12-19 板上 --calibrate 实测）：codec 模拟增益 RX ANA GAIN=54（满档 27dB），
+    # 外放时麦克风削顶（3 秒 2783 个样本 >=32000），线性 AEC 只能消 12~18dB，残余回声
+    # 仍有 -23dBFS，被 O5 当成用户插话 → 每句话 ~1 秒就 [打断]。官方 Harness 同样复现。
+    # 模拟增益降到 30~40 后不再削顶，同一 axfixed AEC 能消 24dB，残余降到 -39dBFS。
+    # 模拟增益在 start() 里用 amixer 设置（见 _set_mic_analog_gain）。
+    # inputVolume 只是软件增益，压它不能解决削顶，反而让用户声音变小，恢复默认 85。
+    audio["inputVolume"] = int(os.environ.get("PINEA_MIC_GAIN", "85"))
+    # nearAgc 会把残余回声和环境底噪一起放大到语音电平，是"稍有噪音就打断"的放大器。
+    audio["nearAgc"] = os.environ.get("PINEA_NEAR_AGC", "0") == "1"
+    audio["micGateWhilePlaying"] = True   # 播放期间对麦克风做闸门
     audio["residualEchoGuard"] = True     # 残余回声保护兜底
     audio["gateTailMs"] = 300             # 闸门尾音留一点，避免吞掉用户紧跟的话
+    # 诊断用：PINEA_ECHO_TRACE=1 时输出每 100ms 的 mic/gate/duck 电平
+    audio["echoTrace"] = os.environ.get("PINEA_ECHO_TRACE", "0") == "1"
 
     video = cfg.setdefault("video", {})
     video["enabled"] = True
@@ -214,6 +220,26 @@ def build_o5_config() -> Path:
     return O5_CONFIG_PATH
 
 
+# codec 麦克风模拟增益（0~54，0.5dB/档）。板子默认 54=满档，外放时会削顶。
+MIC_ANA_GAIN_DEFAULT = 54
+MIC_ANA_GAIN_GUIDE = int(os.environ.get("PINEA_MIC_ANA_GAIN", "36"))
+
+
+def _set_mic_analog_gain(value: int) -> None:
+    value = max(0, min(54, int(value)))
+    for ctl in ("RX LEFT ANA GAIN", "RX RIGHT ANA GAIN"):
+        try:
+            subprocess.run(
+                ["amixer", "-c", "0", "cset", f"name={ctl}", str(value)],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=2,
+            )
+        except Exception:
+            pass
+
+
 class HarnessBridge:
     """管理 o5-harness-rs --headless 生命周期，并实时解析日志驱动卡通表情同步。"""
 
@@ -236,6 +262,8 @@ class HarnessBridge:
             pass
 
         self.store.set_connection("connecting", "正在连接 MiniCPM-o 5...")
+        # 必须在 helper 打开声卡前降模拟增益，避免外放回声削顶导致 AEC 失效
+        _set_mic_analog_gain(MIC_ANA_GAIN_GUIDE)
         cmd = [
             str(O5_BIN),
             "--headless",
@@ -346,6 +374,8 @@ class HarnessBridge:
                 )
             except Exception:
                 pass
+        # 还原系统默认增益，不影响官方 O5 Harness 等其他应用
+        _set_mic_analog_gain(MIC_ANA_GAIN_DEFAULT)
 
         # 等旧日志线程彻底退出，避免 restart 后新旧两个 tail 线程同时消费同一日志。
         thread = self._tail_thread
