@@ -97,3 +97,26 @@ O5 Harness 的 Rust 内核不开放源码，因此这里没有复制其二进制
    ```
 3. 在板子首页点击 **「松果汪导盲」** 即可启动；按实体 `Func` 键或点击屏幕右上角「退出」返回首页。
 4. 同局域网电脑/手机浏览器访问 `http://<板子IP>:8765/`，可查看实时出行预警日志并配置紧急联系人姓名、电话与家属推送 Webhook（也可通过环境变量 `PINEA_SOS_WEBHOOK` 传入，仓库不含任何 Key 或真实隐私信息）。
+
+### 让 O5 的语音走蓝牙耳机（aplay 路由拦截）
+
+O5 Harness 的二进制里把播放设备**硬编码**成板载声卡：
+
+```
+aplay -q -D plughw:0,1 -r -f S16_LE -c1      # 语音播放
+arecord ... plughw:CARD=Audio,DEV=0           # 麦克风采集
+```
+
+配置项与 `--help` 都没有"输出设备"可选，所以**蓝牙耳机连上了也不会有声音**——链路是通的，但声音仍然从板载扬声器出来。
+
+解决办法：在 `aplay` 这一层拦截。[tools/aplay-bt-route.sh](tools/aplay-bt-route.sh) 安装到 `/usr/local/bin/aplay`（PATH 中优先于 `/usr/bin/aplay`），行为是：
+
+- 检测到已连接的 **A2DP** 设备（`bluealsa-aplay -L`）→ 把 `-D plughw:0,1` 换成 `bluealsa:SRV=org.bluealsa,DEV=<MAC>,PROFILE=a2dp`
+- 没有蓝牙或蓝牙播放失败 → 自动回退板载扬声器（`/var/log/aplay-route.log` 有记录）
+- 其它 `aplay` 用法完全透传
+
+```bash
+install -m 755 tools/aplay-bt-route.sh /usr/local/bin/aplay
+```
+
+额外好处：声音走耳机后，房间里不再有外放回声，麦克风也就不会把自己的播报当成"用户插话"，**从物理上消除自我打断**。
