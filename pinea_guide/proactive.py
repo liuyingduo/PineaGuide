@@ -43,7 +43,9 @@ DIFF_THRESHOLD = float(os.environ.get("PINEA_PROACTIVE_DIFF", "18.0"))
 DEBUG_SCORE = os.environ.get("PINEA_PROACTIVE_DEBUG", "") == "1"
 DRY_RUN = os.environ.get("PINEA_PROACTIVE_DRY_RUN", "") == "1"
 VISION_MODEL = os.environ.get("PINEA_VISION_MODEL", "MiniCPM-V-4.7-1B")
-WATCH_INTERVAL = 0.12  # ~7fps，与 PIP 缩略图更新率一致
+# 场景差分采样节拍：约 3.5 次/秒。人手走动/转身的变化在 0.3s 尺度上完全够用，
+# 降到原来的 1/2 可以少抢 CPU（音频实时线程优先）。
+WATCH_INTERVAL = 0.28
 
 ALLOWED_LEVEL = {"safe", "caution", "danger"}
 ALLOWED_CATEGORY = {
@@ -72,6 +74,39 @@ def _log(msg: str) -> None:
             f.write(time.strftime("%Y-%m-%d %H:%M:%S") + " " + msg + "\n")
     except OSError:
         pass
+
+
+_bt_dev_cache = {"ts": 0.0, "dev": ""}
+
+
+def _alert_audio_device() -> str:
+    """告警语音输出设备：已连接蓝牙耳机优先，否则用板载扬声器。
+
+    耳机由 BlueALSA 提供 A2DP PCM；未连接时回退 plughw:0,1，保证不影响原有外放。
+    可用 PINEA_ALERT_AUDIO 环境变量强制指定（例如 plughw:0,1）。
+    """
+    forced = os.environ.get("PINEA_ALERT_AUDIO", "").strip()
+    if forced:
+        return forced
+    now = time.monotonic()
+    if now - _bt_dev_cache["ts"] < 10.0:
+        return _bt_dev_cache["dev"] or "plughw:0,1"
+    dev = ""
+    try:
+        # BlueZ 5.64 的 `devices Connected` 不支持过滤参数，改用 BlueALSA 的 PCM 列表：
+        # 只有设备真正连上并协商出 A2DP/SCO 通路时才会列出对应 DEV。
+        out = subprocess.run(
+            ["bluealsa-aplay", "-L"],
+            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL, text=True, timeout=4,
+        ).stdout or ""
+        m = re.search(r"DEV=([0-9A-Fa-f:]{17}),PROFILE=a2dp", out)
+        if m:
+            dev = "bluealsa:SRV=org.bluealsa,DEV=%s,PROFILE=a2dp" % m.group(1).upper()
+    except Exception:
+        dev = ""
+    _bt_dev_cache["ts"], _bt_dev_cache["dev"] = now, dev
+    return dev or "plughw:0,1"
 
 
 class SceneWatcher(threading.Thread):
@@ -271,12 +306,23 @@ class SceneWatcher(threading.Thread):
                 signer=self._credentials.signer,
             )
             t1 = time.time()
+            device = _alert_audio_device()
             rc = subprocess.run(
-                ["aplay", "-q", "-D", "plughw:0,1", str(TTS_WAV_PATH)],
+                ["aplay", "-q", "-D", device, str(TTS_WAV_PATH)],
                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                 stderr=subprocess.PIPE, timeout=20,
             )
-            _log("tts_done synth=%.2fs play=%.2fs rc=%s" % (t1 - t0, time.time() - t1, rc.returncode))
+            if rc.returncode != 0 and device != "plughw:0,1":
+                # 蓝牙通路异常时回退到板载扬声器，避免提醒丢失。
+                _log("tts_bt_fallback device=%s rc=%s" % (device, rc.returncode))
+                rc = subprocess.run(
+                    ["aplay", "-q", "-D", "plughw:0,1", str(TTS_WAV_PATH)],
+                    stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                    stderr=subprocess.PIPE, timeout=20,
+                )
+                device = "plughw:0,1"
+            _log("tts_done synth=%.2fs play=%.2fs device=%s rc=%s" % (
+                t1 - t0, time.time() - t1, device, rc.returncode))
         except Exception as exc:
             _log("tts_failed %s: %s" % (type(exc).__name__, str(exc)[:240]))
         finally:

@@ -65,7 +65,9 @@ VOLUME_STEP = 10
 RENDER_STATE_PATH = Path("/dev/shm/pinea_guide_state.json")
 RENDER_FRAME_PATH = Path("/dev/shm/pinea_guide_frame.rgb")
 RENDER_LOG_PATH = APP_DIR / "ui_worker.log"
-RENDER_INTERVAL = 0.10
+# 渲染节拍：10 FPS -> 约 7 FPS。Cartoon UI 变化慢，降帧可显著减少 CPU，
+# 给 O5 的音频实时线程（AEC 参考采集）让出算力。
+RENDER_INTERVAL = 0.14
 
 # 默认用户设置（会被 user_settings.json 覆盖）
 DEFAULT_SETTINGS = {

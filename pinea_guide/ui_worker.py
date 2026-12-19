@@ -36,9 +36,11 @@ def main() -> int:
     faulthandler.enable()
     running = True
 
-    # UI 动画让位于实时音频：降低本进程调度优先级，避免和 O5 音频线程争抢 2 核 CPU。
+    # UI 动画让位于实时音频：把渲染进程压到最低优先级。主界面只是辅助显示，
+    # 不能和 O5 的实时音频抢 CPU，否则 AEC 参考采集会滞后
+    # （hwref age_avg 单调上升）导致回声消除失效、出现自我打断。
     try:
-        os.nice(10)
+        os.nice(19)
     except OSError:
         pass
 

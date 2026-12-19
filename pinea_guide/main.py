@@ -157,7 +157,9 @@ def main() -> int:
 
     last_touch_down = False
     last_tap_ts = 0.0
-    loop_interval = 0.05  # 主进程轮询输入/状态的节拍；帧率由 UI 子进程控制为 10 FPS
+    # 主进程轮询输入/状态的节拍。触摸仍够灵敏（约 12 次/秒），
+    # 但比原来省 CPU，避免和 O5 的音频实时线程抢核。
+    loop_interval = 0.08
     applied_volume = store.snapshot()["output_volume"]
     pending_volume = None
     pending_volume_at = 0.0
