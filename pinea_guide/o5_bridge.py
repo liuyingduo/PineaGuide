@@ -66,6 +66,15 @@ def build_o5_config() -> Path:
     audio = cfg.setdefault("audio", {})
     audio["echoCancel"] = True
     audio["outputVolume"] = int(settings.get("output_volume", 55))
+    # ---- 自我打断（说一半就停）的针对性抑制 ----
+    # 实测：每轮口播约 1 秒就被 [打断]，hwref 的 ref_active 只有 6%~32%，
+    # reduction 从 14.6dB 掉到 7.1dB，且 mic(-18dBFS) 比 out(-35dBFS) 响 17dB
+    # → 麦克风增益过高 + 播放时麦克风全开，外放回声被 VAD 判成"用户在说话"。
+    # 网络/音频设备均正常（drop=0, xruns=0），所以只能从这里压。
+    audio["inputVolume"] = int(os.environ.get("PINEA_MIC_GAIN", "62"))
+    audio["micGateWhilePlaying"] = True   # 播放期间对麦克风做闸门，牺牲播报中插话换取稳定
+    audio["residualEchoGuard"] = True     # 残余回声保护兜底
+    audio["gateTailMs"] = 300             # 闸门尾音留一点，避免吞掉用户紧跟的话
 
     video = cfg.setdefault("video", {})
     video["enabled"] = True
