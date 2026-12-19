@@ -63,7 +63,16 @@ class GuideState:
 
     # 屏幕设置页与音量（0 = 静音，100 = 最大）
     settings_open: bool = False
+    settings_tab: str = "sound"  # sound | bluetooth
     output_volume: int = 30
+
+    # 蓝牙耳机设置（后台 BluetoothManager 更新）
+    bt_ready: bool = False
+    bt_busy: str = ""  # "" | scanning | connecting | disconnecting
+    bt_message: str = "正在检查蓝牙适配器…"
+    bt_devices: List[Dict] = field(default_factory=list)
+    bt_connected_mac: str = ""
+    bt_target_mac: str = ""
 
     # 时间戳与统计
     state_updated_at: float = field(default_factory=time.monotonic)
@@ -152,7 +161,14 @@ class StateStore:
                 "sos_notified": s.sos_notified,
                 "show_pip": s.show_pip,
                 "settings_open": s.settings_open,
+                "settings_tab": s.settings_tab,
                 "output_volume": s.output_volume,
+                "bt_ready": s.bt_ready,
+                "bt_busy": s.bt_busy,
+                "bt_message": s.bt_message,
+                "bt_devices": [dict(d) for d in s.bt_devices],
+                "bt_connected_mac": s.bt_connected_mac,
+                "bt_target_mac": s.bt_target_mac,
                 "hazard_count": s.hazard_count,
                 "tool_call_count": s.tool_call_count,
                 "session_id": s.session_id,
@@ -312,6 +328,32 @@ class StateStore:
         with self._lock:
             self._state.settings_open = bool(opened)
             return self._state.settings_open
+
+    def set_settings_tab(self, tab: str) -> str:
+        if tab not in ("sound", "bluetooth"):
+            tab = "sound"
+        with self._lock:
+            self._state.settings_tab = tab
+        return tab
+
+    def update_bluetooth(self, **changes) -> None:
+        """后台蓝牙线程更新展示状态；只接受白名单字段。"""
+        allowed = {
+            "ready": "bt_ready",
+            "busy": "bt_busy",
+            "message": "bt_message",
+            "devices": "bt_devices",
+            "connected_mac": "bt_connected_mac",
+            "target_mac": "bt_target_mac",
+        }
+        with self._lock:
+            for key, val in changes.items():
+                attr = allowed.get(key)
+                if attr is None:
+                    continue
+                if key == "devices":
+                    val = [dict(d) for d in val]
+                setattr(self._state, attr, val)
 
     def record_proactive_event(self, event_type: str, payload: Dict) -> Dict:
         """记录主动巡检事件（场景变化分数、模型结论等），可在网页日志区回看。"""

@@ -21,6 +21,11 @@ from config import (
     BTN_SOS_DISMISS,
     BTN_SETTINGS,
     BTN_SETTINGS_BACK,
+    BTN_SETTINGS_BLUETOOTH,
+    BTN_SETTINGS_SOUND,
+    BTN_BT_SCAN,
+    BTN_BT_DISCONNECT,
+    BTN_BT_DEVICE_ROWS,
     BTN_VOL_DOWN,
     BTN_VOL_UP,
     PIP_HEIGHT,
@@ -323,15 +328,30 @@ class CartoonRenderer:
             r = 18 + i * 13
             d.arc((cx + 2 - r, cy - r, cx + 2 + r, cy + r), start=-48, end=48, fill=color, width=4)
 
+    def _draw_settings_tabs(self, d: ImageDraw.ImageDraw, active: str) -> None:
+        """设置页顶部两个大标签：声音 / 蓝牙耳机。"""
+        for box, label, tab, accent, shadow in (
+            (BTN_SETTINGS_SOUND, "声音", "sound", (255, 231, 151), (222, 187, 101)),
+            (BTN_SETTINGS_BLUETOOTH, "蓝牙耳机", "bluetooth", (157, 225, 248), (104, 182, 216)),
+        ):
+            on = active == tab
+            _draw_cartoon_box(
+                d, box, radius=22, fill=accent if on else (243, 249, 252),
+                shadow=shadow if on else (183, 211, 229), width=3, shadow_offset=3,
+            )
+            cx, cy = (box[0] + box[2]) // 2, (box[1] + box[3]) // 2
+            self._draw_text_bold(d, (cx, cy - 1), label, self.font_26,
+                                 fill=TEXT_DARK if on else TEXT_MUTED, anchor="mm")
+
     def _render_settings(self, snap: Dict, t: float) -> Image.Image:
-        """仅调节声音的设置页：大按钮 ±10%，清晰大号百分比与滑块。"""
+        """设置页：顶部切换「声音」和「蓝牙耳机」，底部统一返回导盲。"""
+        if snap.get("settings_tab", "sound") == "bluetooth":
+            return self._render_bluetooth_settings(snap, t)
         vol = max(0, min(100, int(snap.get("output_volume", 30))))
         img = self.settings_bg.copy()
         d = ImageDraw.Draw(img)
 
-        # 标题胶囊
-        _draw_cartoon_box(d, (190, 12, 450, 64), radius=22, fill=WHITE, shadow=(170, 211, 234), width=3, shadow_offset=3)
-        self._draw_text_bold(d, (SCREEN_W // 2, 38), "声音设置", self.font_30, fill=TEXT_DARK, anchor="mm")
+        self._draw_settings_tabs(d, "sound")
 
         # 左侧：倾听中的松果汪
         bob = int(round(math.sin(t * 3.0) * 3))
@@ -366,6 +386,96 @@ class CartoonRenderer:
         self._draw_text_bold(d, (474, 353), "＋ 大声", self.font_34, fill=TEXT_DARK, anchor="mm")
 
         # 底部返回按钮
+        _draw_cartoon_box(d, BTN_SETTINGS_BACK, radius=24, fill=(194, 245, 212), shadow=(146, 204, 166), width=3, shadow_offset=4)
+        self._draw_text_bold(d, (320, 439), "完成，返回导盲", self.font_26, fill=TEXT_DARK, anchor="mm")
+        return img
+
+    def _render_bluetooth_settings(self, snap: Dict, t: float) -> Image.Image:
+        """蓝牙耳机设置页：后台 BlueZ 配对/连接状态、候选设备列表、扫描与断开。"""
+        img = self.settings_bg.copy()
+        d = ImageDraw.Draw(img)
+        self._draw_settings_tabs(d, "bluetooth")
+
+        busy = str(snap.get("bt_busy", "") or "")
+        devices = list(snap.get("bt_devices") or [])[:4]
+        connected_mac = str(snap.get("bt_connected_mac", "") or "")
+        target_mac = str(snap.get("bt_target_mac", "") or "")
+        msg = str(snap.get("bt_message") or "蓝牙已开启")
+
+        # 顶部状态胶囊
+        _draw_cartoon_box(d, (24, 70, 616, 146), radius=24, fill=WHITE, shadow=(160, 207, 233), width=3, shadow_offset=4)
+        if connected_mac:
+            dot_col = (56, 192, 116)
+        elif busy in ("scanning", "connecting", "disconnecting"):
+            pulse = int(25 * (0.5 + 0.5 * math.sin(t * 7.0)))
+            dot_col = (235, 160 + pulse, 45)
+        elif snap.get("bt_ready"):
+            dot_col = (70, 165, 225)
+        else:
+            dot_col = (224, 96, 88)
+        r = 13 + (int(2 * math.sin(t * 6.0)) if busy == "scanning" else 0)
+        d.ellipse((52 - r, 108 - r, 52 + r, 108 + r), fill=dot_col, outline=WHITE, width=2)
+        font = self.font_24 if len(msg) <= 21 else self.font_20
+        self._draw_text_bold(d, (84, 108), msg, font, fill=TEXT_DARK, anchor="lm")
+
+        if devices:
+            for i, dev in enumerate(devices):
+                box = BTN_BT_DEVICE_ROWS[i]
+                cy = (box[1] + box[3]) // 2
+                mac = str(dev.get("mac", ""))
+                connected = bool(dev.get("connected")) and (not connected_mac or mac == connected_mac)
+                connecting = busy == "connecting" and mac == target_mac
+                if connected:
+                    fill, shadow = (203, 244, 223), (148, 211, 177)
+                elif connecting:
+                    fill, shadow = (255, 237, 176), (225, 198, 112)
+                else:
+                    fill, shadow = WHITE, (183, 211, 229)
+                _draw_cartoon_box(d, box, radius=17, fill=fill, shadow=shadow, width=3, shadow_offset=3)
+                dot_c = ((56, 185, 111) if connected else
+                         ((224, 158, 34) if connecting else ((80, 160, 220) if dev.get("audio_hint") else TEXT_MUTED)))
+                d.ellipse((45, cy - 7, 59, cy + 7), fill=dot_c, outline=OUTLINE, width=2)
+                name = str(dev.get("name") or mac)[:16]
+                self._draw_text_bold(d, (72, cy - 1), name, self.font_24, fill=TEXT_DARK, anchor="lm")
+                if connected:
+                    right_txt, right_col = "已连接", (25, 140, 85)
+                elif connecting:
+                    right_txt, right_col = "连接中…", (186, 115, 15)
+                elif dev.get("paired"):
+                    right_txt, right_col = "已配对", (54, 119, 177)
+                else:
+                    right_txt, right_col = "点按连接", (54, 119, 177)
+                self._draw_text_bold(d, (600, cy - 1), right_txt, self.font_18, fill=right_col, anchor="rm")
+        else:
+            sp = self.sprites.get("pup_listen") or self.sprites.get("pup_happy")
+            if sp is not None:
+                sp_s = sp.resize((158, 158), Image.Resampling.BILINEAR)
+                bob = int(round(math.sin(t * 3.0) * 3))
+                img.paste(sp_s, (241, 156 + bob), sp_s)
+            hint = "请让耳机进入配对模式" if snap.get("bt_ready") else "蓝牙正在初始化，请稍候"
+            self._draw_text_bold(d, (320, 329), hint, self.font_20, fill=TEXT_MUTED, anchor="mm")
+
+        # 底部操作按钮
+        scanning = busy == "scanning"
+        busy_other = busy in ("connecting", "disconnecting")
+        _draw_cartoon_box(
+            d, BTN_BT_SCAN, radius=21,
+            fill=(178, 230, 248) if not (scanning or busy_other) else (218, 235, 243),
+            shadow=(104, 182, 216) if not (scanning or busy_other) else (185, 208, 222),
+            width=3, shadow_offset=4,
+        )
+        self._draw_text_bold(d, (164, 378), "正在扫描…" if scanning else "扫描设备",
+                             self.font_24, fill=TEXT_DARK if not busy_other else TEXT_MUTED, anchor="mm")
+        can_disc = bool(connected_mac) and not busy_other and not scanning
+        _draw_cartoon_box(
+            d, BTN_BT_DISCONNECT, radius=21,
+            fill=(255, 226, 218) if can_disc else (236, 240, 243),
+            shadow=(225, 168, 156) if can_disc else (205, 214, 221),
+            width=3, shadow_offset=4,
+        )
+        self._draw_text_bold(d, (466, 378), "断开连接", self.font_24,
+                             fill=(170, 58, 48) if can_disc else TEXT_MUTED, anchor="mm")
+
         _draw_cartoon_box(d, BTN_SETTINGS_BACK, radius=24, fill=(194, 245, 212), shadow=(146, 204, 166), width=3, shadow_offset=4)
         self._draw_text_bold(d, (320, 439), "完成，返回导盲", self.font_26, fill=TEXT_DARK, anchor="mm")
         return img

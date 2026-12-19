@@ -26,6 +26,11 @@ from config import (  # noqa: E402
     BTN_SOS_DISMISS,
     BTN_SETTINGS,
     BTN_SETTINGS_BACK,
+    BTN_SETTINGS_BLUETOOTH,
+    BTN_SETTINGS_SOUND,
+    BTN_BT_DEVICE_ROWS,
+    BTN_BT_DISCONNECT,
+    BTN_BT_SCAN,
     BTN_VOL_DOWN,
     BTN_VOL_UP,
     BUSY_FILE,
@@ -34,6 +39,7 @@ from config import (  # noqa: E402
     VOLUME_STEP,
 )
 from o5_bridge import HarnessBridge  # noqa: E402
+from bluetooth_manager import BluetoothManager  # noqa: E402
 from proactive import SceneWatcher  # noqa: E402
 from state import StateStore  # noqa: E402
 from tool_server import start_tool_server  # noqa: E402
@@ -128,6 +134,8 @@ def main() -> int:
     ts = touchscreen.TouchScreen()
 
     store = StateStore()
+    bluetooth = BluetoothManager(store)
+    bluetooth.start()
     # Pillow 渲染放在独立单线程子进程，避免与日志/HTTP 线程及 Maix 原生线程并发。
     # 主进程只负责状态、工具、Harness 生命周期与显示，不再在本进程调用 Pillow 绘制。
     ui = RendererClient()
@@ -173,15 +181,36 @@ def main() -> int:
                 elif snap_now["settings_open"]:
                     if _in_box(tx, ty, BTN_SETTINGS_BACK):
                         store.set_settings_open(False)
-                    elif _in_box(tx, ty, BTN_VOL_DOWN):
-                        store.adjust_volume(-VOLUME_STEP, source="touch")
-                    elif _in_box(tx, ty, BTN_VOL_UP):
-                        store.adjust_volume(VOLUME_STEP, source="touch")
+                    elif _in_box(tx, ty, BTN_SETTINGS_SOUND):
+                        store.set_settings_tab("sound")
+                    elif _in_box(tx, ty, BTN_SETTINGS_BLUETOOTH):
+                        if snap_now["settings_tab"] != "bluetooth":
+                            store.set_settings_tab("bluetooth")
+                            if snap_now["bt_ready"] and not snap_now["bt_busy"]:
+                                bluetooth.request_scan()
+                    elif snap_now["settings_tab"] == "sound":
+                        if _in_box(tx, ty, BTN_VOL_DOWN):
+                            store.adjust_volume(-VOLUME_STEP, source="touch")
+                        elif _in_box(tx, ty, BTN_VOL_UP):
+                            store.adjust_volume(VOLUME_STEP, source="touch")
+                    else:
+                        if _in_box(tx, ty, BTN_BT_SCAN):
+                            if snap_now["bt_ready"] and not snap_now["bt_busy"]:
+                                bluetooth.request_scan()
+                        elif _in_box(tx, ty, BTN_BT_DISCONNECT):
+                            if snap_now["bt_connected_mac"] and not snap_now["bt_busy"]:
+                                bluetooth.request_disconnect()
+                        elif not snap_now["bt_busy"]:
+                            for i, box in enumerate(BTN_BT_DEVICE_ROWS):
+                                if i < len(snap_now["bt_devices"]) and _in_box(tx, ty, box):
+                                    bluetooth.request_connect(snap_now["bt_devices"][i]["mac"])
+                                    break
                 else:
                     if _in_box(tx, ty, BTN_EXIT):
                         running = False
                         break
                     elif _in_box(tx, ty, BTN_SETTINGS):
+                        store.set_settings_tab("sound")
                         store.set_settings_open(True)
                     elif _in_box(tx, ty, BTN_MODE):
                         store.switch_mode(source="touch")
@@ -226,6 +255,11 @@ def main() -> int:
         try:
             watcher.stop()
             watcher.join(timeout=2.0)
+        except Exception:
+            pass
+        try:
+            bluetooth.stop()
+            bluetooth.join(timeout=1.5)
         except Exception:
             pass
         bridge.stop()
