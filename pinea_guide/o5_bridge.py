@@ -69,8 +69,8 @@ def build_o5_config() -> Path:
 
     video = cfg.setdefault("video", {})
     video["enabled"] = True
-    video["width"] = 512
-    video["height"] = 384
+    video["width"] = int(os.environ.get("PINEA_VIDEO_WIDTH", "512"))
+    video["height"] = int(os.environ.get("PINEA_VIDEO_HEIGHT", "384"))
     video["fps"] = 15
     video["jpegQuality"] = 60
 

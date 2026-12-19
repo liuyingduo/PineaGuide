@@ -1,0 +1,411 @@
+[    4.601444] aicsdio: aicwf_sdio_reg_init
+[    5.718764] aic_btsdio: btsdio_init
+[    5.736372] aic_btsdio: hci0
+[    5.757915] aic_btsdio: hci0,btsdio_send_frame
+[    5.757935] aic_btsdio: hci0,btsdio_work
+[    5.757937] aic_btsdio: hci0
+[    5.759169] aic_btsdio: skb type 4
+[    5.759218] aic_btsdio: hci0,btsdio_send_frame
+[    5.759233] aic_btsdio: hci0,btsdio_work
+[    5.759235] aic_btsdio: hci0
+[    5.760542] aic_btsdio: skb type 4
+[    5.760591] aic_btsdio: hci0,btsdio_send_frame
+[    5.760606] aic_btsdio: hci0,btsdio_work
+[    5.760608] aic_btsdio: hci0
+[    5.763143] aic_btsdio: skb type 4
+[    5.763199] aic_btsdio: hci0,btsdio_send_frame
+[    5.763215] aic_btsdio: hci0,btsdio_work
+[    5.763217] aic_btsdio: hci0
+[    5.765933] aic_btsdio: skb type 4
+[    5.766043] aic_btsdio: hci0,btsdio_send_frame
+[    5.766059] aic_btsdio: hci0,btsdio_work
+[    5.766061] aic_btsdio: hci0
+[    5.768737] aic_btsdio: skb type 4
+[    5.769402] aic_btsdio: hci0,btsdio_send_frame
+[    5.769424] aic_btsdio: hci0,btsdio_work
+[    5.769426] aic_btsdio: hci0
+[    5.771547] aic_btsdio: skb type 4
+[    5.771603] aic_btsdio: hci0,btsdio_send_frame
+[    5.771618] aic_btsdio: hci0,btsdio_work
+[    5.771620] aic_btsdio: hci0
+[    5.772825] aic_btsdio: skb type 4
+[    5.772873] aic_btsdio: hci0,btsdio_send_frame
+[    5.772887] aic_btsdio: hci0,btsdio_work
+[    5.772888] aic_btsdio: hci0
+[    5.775608] aic_btsdio: skb type 4
+[    5.775661] aic_btsdio: hci0,btsdio_send_frame
+[    5.775677] aic_btsdio: hci0,btsdio_work
+[    5.775679] aic_btsdio: hci0
+[    5.778451] aic_btsdio: skb type 4
+[    5.778502] aic_btsdio: hci0,btsdio_send_frame
+[    5.778517] aic_btsdio: hci0,btsdio_work
+[    5.778519] aic_btsdio: hci0
+[    5.781047] aic_btsdio: skb type 4
+[    5.781103] aic_btsdio: hci0,btsdio_send_frame
+[    5.781118] aic_btsdio: hci0,btsdio_work
+[    5.781120] aic_btsdio: hci0
+[    5.782287] aic_btsdio: skb type 4
+[    5.782336] aic_btsdio: hci0,btsdio_send_frame
+[    5.782348] aic_btsdio: hci0,btsdio_work
+[    5.782350] aic_btsdio: hci0
+[    5.785148] aic_btsdio: skb type 4
+[    5.785200] aic_btsdio: hci0,btsdio_send_frame
+[    5.785216] aic_btsdio: hci0,btsdio_work
+[    5.785218] aic_btsdio: hci0
+[    5.788030] aic_btsdio: skb type 4
+[    5.788116] aic_btsdio: hci0,btsdio_send_frame
+[    5.788230] aic_btsdio: hci0,btsdio_work
+[    5.788232] aic_btsdio: hci0
+[    5.790790] aic_btsdio: skb type 4
+[    5.790847] aic_btsdio: hci0,btsdio_send_frame
+[    5.790863] aic_btsdio: hci0,btsdio_work
+[    5.790865] aic_btsdio: hci0
+[    5.793572] aic_btsdio: skb type 4
+[    5.793626] aic_btsdio: hci0,btsdio_send_frame
+[    5.793642] aic_btsdio: hci0,btsdio_work
+[    5.793644] aic_btsdio: hci0
+[    5.796385] aic_btsdio: skb type 4
+[    5.796439] aic_btsdio: hci0,btsdio_send_frame
+[    5.796455] aic_btsdio: hci0,btsdio_work
+[    5.796456] aic_btsdio: hci0
+[    5.799259] aic_btsdio: skb type 4
+[    5.799308] aic_btsdio: hci0,btsdio_send_frame
+[    5.799324] aic_btsdio: hci0,btsdio_work
+[    5.799326] aic_btsdio: hci0
+[    5.802053] aic_btsdio: skb type 4
+[    5.802108] aic_btsdio: hci0,btsdio_send_frame
+[    5.802123] aic_btsdio: hci0,btsdio_work
+[    5.802125] aic_btsdio: hci0
+[    5.804867] aic_btsdio: skb type 4
+[    5.804922] aic_btsdio: hci0,btsdio_send_frame
+[    5.804937] aic_btsdio: hci0,btsdio_work
+[    5.804939] aic_btsdio: hci0
+[    5.807719] aic_btsdio: skb type 4
+[    5.808581] aic_btsdio: hci0,btsdio_send_frame
+[    5.808615] aic_btsdio: hci0,btsdio_work
+[    5.808617] aic_btsdio: hci0
+[    5.810531] aic_btsdio: skb type 4
+[    5.810586] aic_btsdio: hci0,btsdio_send_frame
+[    5.810602] aic_btsdio: hci0,btsdio_work
+[    5.810604] aic_btsdio: hci0
+[    5.813285] aic_btsdio: skb type 4
+[    5.813337] aic_btsdio: hci0,btsdio_send_frame
+[    5.813353] aic_btsdio: hci0,btsdio_work
+[    5.813355] aic_btsdio: hci0
+[    5.816118] aic_btsdio: skb type 4
+[    5.816173] aic_btsdio: hci0,btsdio_send_frame
+[    5.816190] aic_btsdio: hci0,btsdio_work
+[    5.816192] aic_btsdio: hci0
+[    5.818681] aic_btsdio: skb type 4
+[    5.818736] aic_btsdio: hci0,btsdio_send_frame
+[    5.818752] aic_btsdio: hci0,btsdio_work
+[    5.818754] aic_btsdio: hci0
+[    5.821510] aic_btsdio: skb type 4
+[    5.821563] aic_btsdio: hci0,btsdio_send_frame
+[    5.821579] aic_btsdio: hci0,btsdio_work
+[    5.821581] aic_btsdio: hci0
+[    5.824112] aic_btsdio: skb type 4
+[    5.824168] aic_btsdio: hci0,btsdio_send_frame
+[    5.824185] aic_btsdio: hci0,btsdio_work
+[    5.824187] aic_btsdio: hci0
+[    5.826858] aic_btsdio: skb type 4
+[    5.826910] aic_btsdio: hci0,btsdio_send_frame
+[    5.826926] aic_btsdio: hci0,btsdio_work
+[    5.826928] aic_btsdio: hci0
+[    5.829674] aic_btsdio: skb type 4
+[    5.829723] aic_btsdio: hci0,btsdio_send_frame
+[    5.829738] aic_btsdio: hci0,btsdio_work
+[    5.829740] aic_btsdio: hci0
+[    5.830957] aic_btsdio: skb type 4
+[    5.831014] aic_btsdio: hci0,btsdio_send_frame
+[    5.831032] aic_btsdio: hci0,btsdio_work
+[    5.831034] aic_btsdio: hci0
+[    5.833743] aic_btsdio: skb type 4
+[    5.833799] aic_btsdio: hci0,btsdio_send_frame
+[    5.833817] aic_btsdio: hci0,btsdio_work
+[    5.833819] aic_btsdio: hci0
+[    5.836572] aic_btsdio: skb type 4
+[    5.836628] aic_btsdio: hci0,btsdio_send_frame
+[    5.836646] aic_btsdio: hci0,btsdio_work
+[    5.836648] aic_btsdio: hci0
+[    5.837886] aic_btsdio: skb type 4
+[    5.837938] aic_btsdio: hci0,btsdio_send_frame
+[    5.837958] aic_btsdio: hci0,btsdio_work
+[    5.837966] aic_btsdio: hci0
+[    5.840648] aic_btsdio: skb type 4
+[    5.840717] aic_btsdio: hci0,btsdio_send_frame
+[    5.840732] aic_btsdio: hci0,btsdio_work
+[    5.840734] aic_btsdio: hci0
+[    5.843498] aic_btsdio: skb type 4
+[    5.843544] aic_btsdio: hci0,btsdio_send_frame
+[    5.843560] aic_btsdio: hci0,btsdio_work
+[    5.843562] aic_btsdio: hci0
+[    5.846189] aic_btsdio: skb type 4
+[    5.846240] aic_btsdio: hci0,btsdio_send_frame
+[    5.846256] aic_btsdio: hci0,btsdio_work
+[    5.846258] aic_btsdio: hci0
+[    5.847472] aic_btsdio: skb type 4
+[    5.847526] aic_btsdio: hci0,btsdio_send_frame
+[    5.847542] aic_btsdio: hci0,btsdio_work
+[    5.847544] aic_btsdio: hci0
+[    5.850370] aic_btsdio: skb type 4
+[    7.229663] aic_btsdio: hci0,btsdio_send_frame
+[    7.229684] aic_btsdio: hci0,btsdio_work
+[    7.229686] aic_btsdio: hci0
+[    7.230107] aic_btsdio: skb type 4
+[    7.230159] aic_btsdio: hci0,btsdio_send_frame
+[    7.230170] aic_btsdio: hci0,btsdio_work
+[    7.230172] aic_btsdio: hci0
+[    7.230511] aic_btsdio: skb type 4
+[    7.230547] aic_btsdio: hci0,btsdio_send_frame
+[    7.230561] aic_btsdio: hci0,btsdio_work
+[    7.230563] aic_btsdio: hci0
+[    7.230899] aic_btsdio: skb type 4
+[    7.230934] aic_btsdio: hci0,btsdio_send_frame
+[    7.231056] aic_btsdio: hci0
+[    7.231390] aic_btsdio: hci0,btsdio_work
+[    7.231426] aic_btsdio: skb type 4
+[    7.231475] aic_btsdio: hci0,btsdio_send_frame
+[    7.231490] aic_btsdio: hci0,btsdio_work
+[    7.231492] aic_btsdio: hci0
+[    7.231826] aic_btsdio: skb type 4
+[    7.231863] aic_btsdio: hci0,btsdio_send_frame
+[    7.231877] aic_btsdio: hci0,btsdio_work
+[    7.231878] aic_btsdio: hci0
+[    7.232203] aic_btsdio: skb type 4
+[    7.232232] aic_btsdio: hci0,btsdio_send_frame
+[    7.232245] aic_btsdio: hci0,btsdio_work
+[    7.232247] aic_btsdio: hci0
+[    7.232571] aic_btsdio: skb type 4
+[    7.232600] aic_btsdio: hci0,btsdio_send_frame
+[    7.232612] aic_btsdio: hci0,btsdio_work
+[    7.232614] aic_btsdio: hci0
+[    7.232957] aic_btsdio: skb type 4
+[    7.232985] aic_btsdio: hci0,btsdio_send_frame
+[    7.233032] aic_btsdio: hci0,btsdio_work
+[    7.233034] aic_btsdio: hci0
+[    7.233373] aic_btsdio: skb type 4
+[    7.233428] aic_btsdio: hci0,btsdio_send_frame
+[    7.233437] aic_btsdio: hci0,btsdio_work
+[    7.233439] aic_btsdio: hci0
+[    7.233795] aic_btsdio: skb type 4
+[    7.234272] aic_btsdio: hci0,btsdio_send_frame
+[    7.234294] aic_btsdio: hci0,btsdio_work
+[    7.234296] aic_btsdio: hci0
+[    7.234711] aic_btsdio: skb type 4
+[    7.235716] aic_btsdio: hci0,btsdio_send_frame
+[    7.235741] aic_btsdio: hci0,btsdio_work
+[    7.235743] aic_btsdio: hci0
+[    7.236144] aic_btsdio: skb type 4
+[    7.236172] aic_btsdio: hci0,btsdio_send_frame
+[    7.236187] aic_btsdio: hci0,btsdio_work
+[    7.236189] aic_btsdio: hci0
+[    7.236533] aic_btsdio: skb type 4
+[    7.236579] aic_btsdio: hci0,btsdio_send_frame
+[    7.236592] aic_btsdio: hci0,btsdio_work
+[    7.236594] aic_btsdio: hci0
+[    7.236950] aic_btsdio: skb type 4
+[    7.683974] aic_btsdio: hci0,btsdio_send_frame
+[    7.684003] aic_btsdio: hci0,btsdio_work
+[    7.684005] aic_btsdio: hci0
+[    7.684480] aic_btsdio: skb type 4
+[    7.684529] aic_btsdio: hci0,btsdio_send_frame
+[    7.684545] aic_btsdio: hci0,btsdio_work
+[    7.684547] aic_btsdio: hci0
+[    7.684908] aic_btsdio: skb type 4
+[  430.975679] aic_btsdio: hci0,btsdio_flush
+[  430.975691] aic_btsdio: hci0,btsdio_close
+[  431.373130] aic_btsdio: hci0
+[  431.379931] aic_btsdio: hci0,btsdio_send_frame
+[  431.379953] aic_btsdio: hci0,btsdio_work
+[  431.379955] aic_btsdio: hci0
+[  431.381185] aic_btsdio: skb type 4
+[  431.381247] aic_btsdio: hci0,btsdio_send_frame
+[  431.381321] aic_btsdio: hci0,btsdio_work
+[  431.381323] aic_btsdio: hci0
+[  431.381689] aic_btsdio: skb type 4
+[  431.381724] aic_btsdio: hci0,btsdio_send_frame
+[  431.381734] aic_btsdio: hci0,btsdio_work
+[  431.381737] aic_btsdio: hci0
+[  431.382077] aic_btsdio: skb type 4
+[  431.382108] aic_btsdio: hci0,btsdio_send_frame
+[  431.382118] aic_btsdio: hci0,btsdio_work
+[  431.382120] aic_btsdio: hci0
+[  431.382460] aic_btsdio: skb type 4
+[  431.382545] aic_btsdio: hci0,btsdio_send_frame
+[  431.382562] aic_btsdio: hci0,btsdio_work
+[  431.382564] aic_btsdio: hci0
+[  431.382921] aic_btsdio: skb type 4
+[  431.382963] aic_btsdio: hci0,btsdio_send_frame
+[  431.382972] aic_btsdio: hci0,btsdio_work
+[  431.382974] aic_btsdio: hci0
+[  431.383315] aic_btsdio: skb type 4
+[  431.383358] aic_btsdio: hci0,btsdio_send_frame
+[  431.383374] aic_btsdio: hci0,btsdio_work
+[  431.383376] aic_btsdio: hci0
+[  431.383721] aic_btsdio: skb type 4
+[  431.384646] aic_btsdio: hci0,btsdio_send_frame
+[  431.385623] aic_btsdio: hci0,btsdio_work
+[  431.385630] aic_btsdio: hci0
+[  431.386039] aic_btsdio: skb type 4
+[  431.386116] aic_btsdio: hci0,btsdio_send_frame
+[  431.386400] aic_btsdio: hci0
+[  431.386846] aic_btsdio: skb type 4
+[  431.387164] aic_btsdio: hci0,btsdio_work
+[  431.387540] aic_btsdio: hci0,btsdio_send_frame
+[  431.387563] aic_btsdio: hci0,btsdio_work
+[  431.387565] aic_btsdio: hci0
+[  431.387974] aic_btsdio: skb type 4
+[  431.388016] aic_btsdio: hci0,btsdio_send_frame
+[  431.388025] aic_btsdio: hci0,btsdio_work
+[  431.388027] aic_btsdio: hci0
+[  431.388367] aic_btsdio: skb type 4
+[  431.388748] aic_btsdio: hci0,btsdio_send_frame
+[  431.388763] aic_btsdio: hci0,btsdio_work
+[  431.388765] aic_btsdio: hci0
+[  431.389155] aic_btsdio: skb type 4
+[  431.389639] aic_btsdio: hci0,btsdio_send_frame
+[  431.389658] aic_btsdio: hci0,btsdio_work
+[  431.389660] aic_btsdio: hci0
+[  431.390055] aic_btsdio: skb type 4
+[  431.390115] aic_btsdio: hci0,btsdio_send_frame
+[  431.390126] aic_btsdio: hci0,btsdio_work
+[  431.390128] aic_btsdio: hci0
+[  431.390473] aic_btsdio: skb type 4
+[  431.391300] aic_btsdio: hci0,btsdio_send_frame
+[  431.391322] aic_btsdio: hci0,btsdio_work
+[  431.391324] aic_btsdio: hci0
+[  431.391737] aic_btsdio: skb type 4
+[  431.391781] aic_btsdio: hci0,btsdio_send_frame
+[  431.391791] aic_btsdio: hci0,btsdio_work
+[  431.391793] aic_btsdio: hci0
+[  431.392131] aic_btsdio: skb type 4
+[  431.392168] aic_btsdio: hci0,btsdio_send_frame
+[  431.392178] aic_btsdio: hci0,btsdio_work
+[  431.392180] aic_btsdio: hci0
+[  431.392518] aic_btsdio: skb type 4
+[  431.392561] aic_btsdio: hci0,btsdio_send_frame
+[  431.392571] aic_btsdio: hci0,btsdio_work
+[  431.392573] aic_btsdio: hci0
+[  431.392903] aic_btsdio: skb type 4
+[  431.392935] aic_btsdio: hci0,btsdio_send_frame
+[  431.392945] aic_btsdio: hci0,btsdio_work
+[  431.392947] aic_btsdio: hci0
+[  431.393278] aic_btsdio: skb type 4
+[  431.393314] aic_btsdio: hci0,btsdio_send_frame
+[  431.393323] aic_btsdio: hci0,btsdio_work
+[  431.393325] aic_btsdio: hci0
+[  431.393666] aic_btsdio: skb type 4
+[  431.393737] aic_btsdio: hci0,btsdio_send_frame
+[  431.393746] aic_btsdio: hci0,btsdio_work
+[  431.393748] aic_btsdio: hci0
+[  431.394087] aic_btsdio: skb type 4
+[  431.394123] aic_btsdio: hci0,btsdio_send_frame
+[  431.394133] aic_btsdio: hci0,btsdio_work
+[  431.394135] aic_btsdio: hci0
+[  431.394463] aic_btsdio: skb type 4
+[  431.394493] aic_btsdio: hci0,btsdio_send_frame
+[  431.394503] aic_btsdio: hci0,btsdio_work
+[  431.394505] aic_btsdio: hci0
+[  431.394894] aic_btsdio: skb type 4
+[  431.394919] aic_btsdio: hci0,btsdio_send_frame
+[  431.394928] aic_btsdio: hci0,btsdio_work
+[  431.394930] aic_btsdio: hci0
+[  431.395246] aic_btsdio: skb type 4
+[  431.395273] aic_btsdio: hci0,btsdio_send_frame
+[  431.395286] aic_btsdio: hci0,btsdio_work
+[  431.395294] aic_btsdio: hci0
+[  431.395611] aic_btsdio: skb type 4
+[  431.395635] aic_btsdio: hci0,btsdio_send_frame
+[  431.395643] aic_btsdio: hci0,btsdio_work
+[  431.395645] aic_btsdio: hci0
+[  431.395953] aic_btsdio: skb type 4
+[  431.395984] aic_btsdio: hci0,btsdio_send_frame
+[  431.395995] aic_btsdio: hci0,btsdio_work
+[  431.395997] aic_btsdio: hci0
+[  431.396325] aic_btsdio: skb type 4
+[  431.396348] aic_btsdio: hci0,btsdio_send_frame
+[  431.396356] aic_btsdio: hci0,btsdio_work
+[  431.396358] aic_btsdio: hci0
+[  431.396667] aic_btsdio: skb type 4
+[  431.396694] aic_btsdio: hci0,btsdio_send_frame
+[  431.396702] aic_btsdio: hci0,btsdio_work
+[  431.396704] aic_btsdio: hci0
+[  431.397018] aic_btsdio: skb type 4
+[  431.397043] aic_btsdio: hci0,btsdio_send_frame
+[  431.397051] aic_btsdio: hci0,btsdio_work
+[  431.397053] aic_btsdio: hci0
+[  431.397363] aic_btsdio: skb type 4
+[  431.397391] aic_btsdio: hci0,btsdio_send_frame
+[  431.397398] aic_btsdio: hci0,btsdio_work
+[  431.397400] aic_btsdio: hci0
+[  431.397718] aic_btsdio: skb type 4
+[  431.397747] aic_btsdio: hci0,btsdio_send_frame
+[  431.397755] aic_btsdio: hci0,btsdio_work
+[  431.397757] aic_btsdio: hci0
+[  431.398115] aic_btsdio: skb type 4
+[  431.398149] aic_btsdio: hci0,btsdio_send_frame
+[  431.398156] aic_btsdio: hci0,btsdio_work
+[  431.398158] aic_btsdio: hci0
+[  431.398526] aic_btsdio: skb type 4
+[  431.398584] aic_btsdio: hci0,btsdio_send_frame
+[  431.398594] aic_btsdio: hci0,btsdio_work
+[  431.398596] aic_btsdio: hci0
+[  431.398949] aic_btsdio: skb type 4
+[  431.398988] aic_btsdio: hci0,btsdio_send_frame
+[  431.398996] aic_btsdio: hci0,btsdio_work
+[  431.398998] aic_btsdio: hci0
+[  431.399328] aic_btsdio: skb type 4
+[  431.399369] aic_btsdio: hci0,btsdio_send_frame
+[  431.399378] aic_btsdio: hci0,btsdio_work
+[  431.399380] aic_btsdio: hci0
+[  431.399713] aic_btsdio: skb type 4
+[  431.399755] aic_btsdio: hci0,btsdio_send_frame
+[  431.399763] aic_btsdio: hci0,btsdio_work
+[  431.399765] aic_btsdio: hci0
+[  431.400105] aic_btsdio: skb type 4
+[  431.400150] aic_btsdio: hci0,btsdio_send_frame
+[  431.400159] aic_btsdio: hci0,btsdio_work
+[  431.400161] aic_btsdio: hci0
+[  431.400507] aic_btsdio: skb type 4
+[  431.400631] aic_btsdio: hci0,btsdio_send_frame
+[  431.400641] aic_btsdio: hci0,btsdio_work
+[  431.400643] aic_btsdio: hci0
+[  431.401000] aic_btsdio: skb type 4
+[  431.401049] aic_btsdio: hci0,btsdio_send_frame
+[  431.401059] aic_btsdio: hci0,btsdio_work
+[  431.401061] aic_btsdio: hci0
+[  431.401423] aic_btsdio: skb type 4
+[  431.401771] aic_btsdio: hci0,btsdio_send_frame
+[  431.401794] aic_btsdio: hci0,btsdio_work
+[  431.401796] aic_btsdio: hci0
+[  431.402214] aic_btsdio: skb type 4
+[  431.402918] aic_btsdio: hci0,btsdio_send_frame
+[  431.402938] aic_btsdio: hci0,btsdio_work
+[  431.402941] aic_btsdio: hci0
+[  431.403408] aic_btsdio: skb type 4
+[  431.405184] aic_btsdio: hci0,btsdio_send_frame
+[  431.405488] aic_btsdio: hci0,btsdio_work
+[  431.405492] aic_btsdio: hci0
+[  431.405898] aic_btsdio: skb type 4
+[  431.405955] aic_btsdio: hci0,btsdio_send_frame
+[  431.405966] aic_btsdio: hci0,btsdio_work
+[  431.405968] aic_btsdio: hci0
+[  431.406330] aic_btsdio: skb type 4
+[  431.965166] aic_btsdio: hci0,btsdio_send_frame
+[  431.965205] aic_btsdio: hci0,btsdio_work
+[  431.965207] aic_btsdio: hci0
+[  431.965608] aic_btsdio: skb type 4
+[  431.965656] aic_btsdio: hci0,btsdio_send_frame
+[  431.965671] aic_btsdio: hci0,btsdio_work
+[  431.965673] aic_btsdio: hci0
+[  431.966017] aic_btsdio: skb type 4
+[  468.990671] aic_btsdio: hci0,btsdio_send_frame
+[  468.990695] aic_btsdio: hci0,btsdio_work
+[  468.990697] aic_btsdio: hci0
+[  468.991171] aic_btsdio: skb type 4
+[  477.003163] aic_btsdio: hci0,btsdio_send_frame
+[  477.003186] aic_btsdio: hci0,btsdio_work
+[  477.003188] aic_btsdio: hci0
+[  477.003637] aic_btsdio: skb type 4
+[  477.003720] aic_btsdio: skb type 4

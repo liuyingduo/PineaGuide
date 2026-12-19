@@ -1,0 +1,70 @@
+[    2.092293] systemd-journald[1183]: Received client request to flush runtime journal.
+[    5.530199] ieee80211 phy0: 
+[    5.530199] *******************************************************
+[    5.530199] ** CAUTION: USING PERMISSIVE CUSTOM REGULATORY RULES **
+[    5.530199] *******************************************************
+[    5.815733] [HYN][enter]hyn_ts_init
+[    5.818755] [HYN][enter]hyn_ts_probe
+[    5.818789] [HYN][enter]hyn_parse_dt
+[    5.818852] [HYN][enter]hyn_power_source_ctrl
+[    5.824739] [HYN][enter]cst7xx_init
+[    6.599677] [HYN][enter]hyn_input_dev_init
+[    6.635507] [HYN][enter]hyn_proximity_int
+[ 1317.483386] Unable to handle kernel paging request at virtual address 0004000000000010
+[ 1317.483418] Mem abort info:
+[ 1317.483426]   ESR = 0x96000004
+[ 1317.483435]   Exception class = DABT (current EL), IL = 32 bits
+[ 1317.483446]   SET = 0, FnV = 0
+[ 1317.483454]   EA = 0, S1PTW = 0
+[ 1317.483462] Data abort info:
+[ 1317.483470]   ISV = 0, ISS = 0x00000004
+[ 1317.483478]   CM = 0, WnR = 0
+[ 1317.483487] [0004000000000010] address between user and kernel address ranges
+[ 1317.483502] Internal error: Oops: 96000004 [#1] PREEMPT SMP
+[ 1317.483514] Modules linked in: ax_avs(O) ax_ive(O) ax_ddr_dfs ax_audio(O) ax_mipi_switch(O) ax_proton(O) ax_mipi_rx(O) ax_vdec(O) ax_jenc(O) ax_venc(O) ax_fb(O) ax_vo(O) ax_tdp(O) ax_gdc(O) ax_vpp(O) ax_ivps(O) ax_npu(O) ax_base(O) ax_pool(O) ax_cmm(O) ax_sys(O) rtc_pcf8563 cw2015_battery hynitron_touch aic8800_fdrv aic8800_bsp
+[ 1317.483590] Process systemctl (pid: 6867, stack limit = 0x00000000d7523cf5)
+[ 1317.483606] CPU: 1 PID: 6867 Comm: systemctl Tainted: G           O      4.19.125 #1
+[ 1317.483619] Hardware name: MaixCAM2 (DT)
+[ 1317.483630] pstate: 20000005 (nzCv daif -PAN -UAO)
+[ 1317.483652] pc : rb_next+0x1c/0x50
+[ 1317.483668] lr : vma_interval_tree_remove+0x24c/0x2e8
+[ 1317.483679] sp : ffff0000094dbc50
+[ 1317.483688] x29: ffff0000094dbc50 x28: ffff80001e378c00 
+[ 1317.483701] x27: 0000000000000000 x26: 0000000000000000 
+[ 1317.483714] x25: 0000000000000000 x24: 0000000000000000 
+[ 1317.483726] x23: ffff0000094dbd48 x22: 0004000000000000 
+[ 1317.483739] x21: ffff80001cca3a68 x20: ffff80001cca3a10 
+[ 1317.483752] x19: 0000000000000000 x18: 0000000000000000 
+[ 1317.483765] x17: 0000000000000000 x16: 00000000fffffffe 
+[ 1317.483778] x15: 0000000000000000 x14: 0000000000000000 
+[ 1317.483790] x13: 0000000000000000 x12: 0000000000000000 
+[ 1317.483803] x11: 0000000000000000 x10: 0000000000000000 
+[ 1317.483816] x9 : dead000000000100 x8 : 0000800016e9c000 
+[ 1317.483829] x7 : ffff0000094dbba0 x6 : 0000800016e9c000 
+[ 1317.483842] x5 : 0000ffffd21b0000 x4 : ffff80001c603480 
+[ 1317.483855] x3 : ffff80001cca3a10 x2 : ffff80001cca3a68 
+[ 1317.483867] x1 : 0004000000000000 x0 : 0004000000000000 
+[ 1317.483881] Call trace:
+[ 1317.483891]  rb_next+0x1c/0x50
+[ 1317.483904]  __remove_shared_vm_struct.isra.0+0x48/0x50
+[ 1317.483917]  unlink_file_vma+0x3c/0x58
+[ 1317.483928]  free_pgtables+0x44/0x130
+[ 1317.483939]  exit_mmap+0xa0/0x128
+[ 1317.483952]  mmput+0x50/0xf0
+[ 1317.483964]  do_exit+0x27c/0x930
+[ 1317.483975]  do_group_exit+0x34/0x98
+[ 1317.483987]  __arm64_sys_exit_group+0x14/0x18
+[ 1317.484000]  el0_svc_handler+0x6c/0xd8
+[ 1317.484012]  el0_svc+0x8/0xc
+[ 1317.484024] Code: 540001e0 f9400441 b4000141 aa0103e0 (f9400821) 
+[ 1317.484043] ---[ end trace e962189f9eef05e6 ]---
+[ 1317.507447] Kernel panic - not syncing: Fatal exception
+[ 1317.507478] SMP: stopping secondary CPUs
+[ 1317.507564] Starting crashdump kernel...
+[ 1317.507581] kernel panic time : 2026-12-19 2:49:14
+[ 1320.682055] Kernel Offset: disabled
+[ 1320.682089] CPU features: 0x0,00002000
+[ 1320.682099] Memory Limit: 512 MB
+[ 1320.705515] Rebooting in 5 seconds..
+[ 1325.825424] SMP: stopping secondary CPUs
+[ 1326.902461] SMP: failed to stop secondary CPUs 0-1

@@ -1,0 +1,286 @@
+2026-06-05T23:40:33+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-06-05T23:40:34+0800 maixcam2-943c bluetoothd[2466]: Bluetooth daemon 5.64
+2026-06-05T23:40:34+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-06-05T23:40:34+0800 maixcam2-943c bluetoothd[2466]: Starting SDP server
+2026-06-05T23:40:34+0800 maixcam2-943c bluetoothd[2466]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-06-05T23:40:34+0800 maixcam2-943c bluetoothd[2466]: Bluetooth management interface 1.14 initialized
+2026-06-05T23:40:34+0800 maixcam2-943c bluetoothd[2466]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot aad521bfbc92459b996c3de41c291704 --
+2026-11-21T14:00:41+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-11-21T14:00:42+0800 maixcam2-943c bluetoothd[2549]: Bluetooth daemon 5.64
+2026-11-21T14:00:42+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-11-21T14:00:42+0800 maixcam2-943c bluetoothd[2549]: Starting SDP server
+2026-11-21T14:00:42+0800 maixcam2-943c bluetoothd[2549]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-11-21T14:00:42+0800 maixcam2-943c bluetoothd[2549]: Bluetooth management interface 1.14 initialized
+2026-11-21T14:00:42+0800 maixcam2-943c bluetoothd[2549]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot b8947921464949b690e286ebc58f83bc --
+2026-12-10T10:26:00+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+-- Boot 9891bbe0a785468c8287392e99e4a19e --
+2026-12-10T10:26:01+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+-- Boot b47485fd30094679a21cc8d35adddde7 --
+2026-12-10T10:26:01+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+-- Boot 9891bbe0a785468c8287392e99e4a19e --
+2026-12-10T10:26:01+0800 maixcam2-943c bluetoothd[2490]: Bluetooth daemon 5.64
+2026-12-10T10:26:01+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-10T10:26:01+0800 maixcam2-943c bluetoothd[2490]: Starting SDP server
+2026-12-10T10:26:01+0800 maixcam2-943c bluetoothd[2490]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-10T10:26:01+0800 maixcam2-943c bluetoothd[2490]: Bluetooth management interface 1.14 initialized
+2026-12-10T10:26:01+0800 maixcam2-943c bluetoothd[2490]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot b47485fd30094679a21cc8d35adddde7 --
+2026-12-10T10:26:02+0800 maixcam2-943c bluetoothd[2488]: Bluetooth daemon 5.64
+2026-12-10T10:26:02+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-10T10:26:02+0800 maixcam2-943c bluetoothd[2488]: Starting SDP server
+2026-12-10T10:26:02+0800 maixcam2-943c bluetoothd[2488]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-10T10:26:02+0800 maixcam2-943c bluetoothd[2488]: Bluetooth management interface 1.14 initialized
+2026-12-10T10:26:02+0800 maixcam2-943c bluetoothd[2488]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot b8947921464949b690e286ebc58f83bc --
+2026-12-10T10:26:04+0800 maixcam2-943c bluetoothd[2348]: Bluetooth daemon 5.64
+2026-12-10T10:26:04+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-10T10:26:04+0800 maixcam2-943c bluetoothd[2348]: Starting SDP server
+2026-12-10T10:26:04+0800 maixcam2-943c bluetoothd[2348]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-10T10:26:04+0800 maixcam2-943c bluetoothd[2348]: Bluetooth management interface 1.14 initialized
+2026-12-10T10:26:04+0800 maixcam2-943c bluetoothd[2348]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot 9891bbe0a785468c8287392e99e4a19e --
+2026-12-18T09:37:42+0800 maixcam2-943c bluetoothd[2490]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+2026-12-18T09:37:50+0800 maixcam2-943c bluetoothd[2490]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+2026-12-18T09:37:55+0800 maixcam2-943c bluetoothd[2490]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot 6b4b5793753c4e93be9b5e531af65db0 --
+2026-12-18T09:39:26+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-18T09:39:26+0800 maixcam2-943c bluetoothd[2500]: Bluetooth daemon 5.64
+2026-12-18T09:39:26+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-18T09:39:26+0800 maixcam2-943c bluetoothd[2500]: Starting SDP server
+2026-12-18T09:39:26+0800 maixcam2-943c bluetoothd[2500]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-18T09:39:26+0800 maixcam2-943c bluetoothd[2500]: Bluetooth management interface 1.14 initialized
+2026-12-18T09:39:26+0800 maixcam2-943c bluetoothd[2500]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot de78d28ff96b4e34b1c95863e4aaa9a0 --
+2026-12-18T09:43:51+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-18T09:43:52+0800 maixcam2-943c bluetoothd[2579]: Bluetooth daemon 5.64
+2026-12-18T09:43:52+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-18T09:43:52+0800 maixcam2-943c bluetoothd[2579]: Starting SDP server
+2026-12-18T09:43:52+0800 maixcam2-943c bluetoothd[2579]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-18T09:43:52+0800 maixcam2-943c bluetoothd[2579]: Bluetooth management interface 1.14 initialized
+2026-12-18T09:43:52+0800 maixcam2-943c bluetoothd[2579]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot 3faebd27ba1d4bb896909a0fc96090aa --
+2026-12-18T10:21:10+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-18T10:21:10+0800 maixcam2-943c bluetoothd[2610]: Bluetooth daemon 5.64
+2026-12-18T10:21:10+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-18T10:21:10+0800 maixcam2-943c bluetoothd[2610]: Starting SDP server
+2026-12-18T10:21:10+0800 maixcam2-943c bluetoothd[2610]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-18T10:21:10+0800 maixcam2-943c bluetoothd[2610]: Bluetooth management interface 1.14 initialized
+2026-12-18T10:21:10+0800 maixcam2-943c bluetoothd[2610]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+2026-12-18T11:19:54+0800 maixcam2-943c bluetoothd[2610]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot 48f289f29d3d4d018ff73b9debfde047 --
+2026-12-18T11:35:43+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-18T11:35:44+0800 maixcam2-943c bluetoothd[2533]: Bluetooth daemon 5.64
+2026-12-18T11:35:44+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-18T11:35:44+0800 maixcam2-943c bluetoothd[2533]: Starting SDP server
+2026-12-18T11:35:44+0800 maixcam2-943c bluetoothd[2533]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-18T11:35:44+0800 maixcam2-943c bluetoothd[2533]: Bluetooth management interface 1.14 initialized
+2026-12-18T11:35:44+0800 maixcam2-943c bluetoothd[2533]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot 5e57000c985d44fe860e8b5118815d15 --
+2026-12-18T15:30:38+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-18T15:30:39+0800 maixcam2-943c bluetoothd[2680]: Bluetooth daemon 5.64
+2026-12-18T15:30:39+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-18T15:30:39+0800 maixcam2-943c bluetoothd[2680]: Starting SDP server
+2026-12-18T15:30:39+0800 maixcam2-943c bluetoothd[2680]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-18T15:30:39+0800 maixcam2-943c bluetoothd[2680]: Bluetooth management interface 1.14 initialized
+2026-12-18T15:30:39+0800 maixcam2-943c bluetoothd[2680]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot 334b07a5f7274ed49d3cf34c0ca4bade --
+2026-12-18T15:41:13+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-18T15:41:13+0800 maixcam2-943c bluetoothd[2536]: Bluetooth daemon 5.64
+2026-12-18T15:41:13+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-18T15:41:13+0800 maixcam2-943c bluetoothd[2536]: Starting SDP server
+2026-12-18T15:41:13+0800 maixcam2-943c bluetoothd[2536]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-18T15:41:13+0800 maixcam2-943c bluetoothd[2536]: Bluetooth management interface 1.14 initialized
+2026-12-18T15:41:13+0800 maixcam2-943c bluetoothd[2536]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot 12f4f8286f1b4e2cab246ca68e4fe511 --
+2026-12-18T15:51:18+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-18T15:51:19+0800 maixcam2-943c bluetoothd[2521]: Bluetooth daemon 5.64
+2026-12-18T15:51:19+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-18T15:51:19+0800 maixcam2-943c bluetoothd[2521]: Starting SDP server
+2026-12-18T15:51:19+0800 maixcam2-943c bluetoothd[2521]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-18T15:51:19+0800 maixcam2-943c bluetoothd[2521]: Bluetooth management interface 1.14 initialized
+2026-12-18T15:51:19+0800 maixcam2-943c bluetoothd[2521]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot a9dc045123cd4ae7a68aaa66f98ba9e1 --
+2026-12-18T16:41:56+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-18T16:41:56+0800 maixcam2-943c bluetoothd[2511]: Bluetooth daemon 5.64
+2026-12-18T16:41:56+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-18T16:41:56+0800 maixcam2-943c bluetoothd[2511]: Starting SDP server
+2026-12-18T16:41:56+0800 maixcam2-943c bluetoothd[2511]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-18T16:41:56+0800 maixcam2-943c bluetoothd[2511]: Bluetooth management interface 1.14 initialized
+2026-12-18T16:41:56+0800 maixcam2-943c bluetoothd[2511]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot da12ec7477e2429ea80b1a9d1e1e5345 --
+2026-12-18T16:46:20+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-18T16:46:21+0800 maixcam2-943c bluetoothd[2502]: Bluetooth daemon 5.64
+2026-12-18T16:46:21+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-18T16:46:21+0800 maixcam2-943c bluetoothd[2502]: Starting SDP server
+2026-12-18T16:46:21+0800 maixcam2-943c bluetoothd[2502]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-18T16:46:21+0800 maixcam2-943c bluetoothd[2502]: Bluetooth management interface 1.14 initialized
+2026-12-18T16:46:21+0800 maixcam2-943c bluetoothd[2502]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot 2e1325de1b9943899edc641a361ec7d1 --
+2026-12-18T16:48:31+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-18T16:48:31+0800 maixcam2-943c bluetoothd[2516]: Bluetooth daemon 5.64
+2026-12-18T16:48:31+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-18T16:48:31+0800 maixcam2-943c bluetoothd[2516]: Starting SDP server
+2026-12-18T16:48:31+0800 maixcam2-943c bluetoothd[2516]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-18T16:48:31+0800 maixcam2-943c bluetoothd[2516]: Bluetooth management interface 1.14 initialized
+2026-12-18T16:48:31+0800 maixcam2-943c bluetoothd[2516]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot f00919590a8849c8950c412a68cd5d4f --
+2026-12-18T16:55:36+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-18T16:55:36+0800 maixcam2-943c bluetoothd[2572]: Bluetooth daemon 5.64
+2026-12-18T16:55:36+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-18T16:55:36+0800 maixcam2-943c bluetoothd[2572]: Starting SDP server
+2026-12-18T16:55:36+0800 maixcam2-943c bluetoothd[2572]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-18T16:55:36+0800 maixcam2-943c bluetoothd[2572]: Bluetooth management interface 1.14 initialized
+2026-12-18T16:55:36+0800 maixcam2-943c bluetoothd[2572]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+2026-12-18T18:27:39+0800 maixcam2-943c systemd[1]: Stopping Bluetooth service...
+2026-12-18T18:27:39+0800 maixcam2-943c bluetoothd[2572]: Terminating
+2026-12-18T18:27:39+0800 maixcam2-943c bluetoothd[2572]: Stopping SDP server
+2026-12-18T18:27:39+0800 maixcam2-943c bluetoothd[2572]: Exit
+2026-12-18T18:27:39+0800 maixcam2-943c systemd[1]: bluetooth.service: Deactivated successfully.
+2026-12-18T18:27:39+0800 maixcam2-943c systemd[1]: Stopped Bluetooth service.
+-- Boot 327b83187646481d8c08c8fe8a975c1f --
+2026-12-18T18:27:43+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-18T18:27:44+0800 maixcam2-943c bluetoothd[2543]: Bluetooth daemon 5.64
+2026-12-18T18:27:44+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-18T18:27:44+0800 maixcam2-943c bluetoothd[2543]: Starting SDP server
+2026-12-18T18:27:44+0800 maixcam2-943c bluetoothd[2543]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-18T18:27:44+0800 maixcam2-943c bluetoothd[2543]: Bluetooth management interface 1.14 initialized
+2026-12-18T18:27:44+0800 maixcam2-943c bluetoothd[2543]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot d9e97f187cd84de59587ef370d873d63 --
+2026-12-18T18:30:01+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-18T18:30:01+0800 maixcam2-943c bluetoothd[2515]: Bluetooth daemon 5.64
+2026-12-18T18:30:01+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-18T18:30:01+0800 maixcam2-943c bluetoothd[2515]: Starting SDP server
+2026-12-18T18:30:01+0800 maixcam2-943c bluetoothd[2515]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-18T18:30:01+0800 maixcam2-943c bluetoothd[2515]: Bluetooth management interface 1.14 initialized
+2026-12-18T18:30:01+0800 maixcam2-943c bluetoothd[2515]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot a546270e41db4ad59e94c925d3f9ac5e --
+2026-12-18T18:39:55+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-18T18:39:56+0800 maixcam2-943c bluetoothd[2672]: Bluetooth daemon 5.64
+2026-12-18T18:39:56+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-18T18:39:56+0800 maixcam2-943c bluetoothd[2672]: Starting SDP server
+2026-12-18T18:39:56+0800 maixcam2-943c bluetoothd[2672]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-18T18:39:56+0800 maixcam2-943c bluetoothd[2672]: Bluetooth management interface 1.14 initialized
+2026-12-18T18:39:56+0800 maixcam2-943c bluetoothd[2672]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+2026-12-18T18:49:20+0800 maixcam2-943c bluetoothd[2672]: Terminating
+2026-12-18T18:49:20+0800 maixcam2-943c systemd[1]: Stopping Bluetooth service...
+2026-12-18T18:49:20+0800 maixcam2-943c bluetoothd[2672]: Stopping SDP server
+2026-12-18T18:49:20+0800 maixcam2-943c bluetoothd[2672]: Exit
+2026-12-18T18:49:20+0800 maixcam2-943c systemd[1]: bluetooth.service: Deactivated successfully.
+2026-12-18T18:49:20+0800 maixcam2-943c systemd[1]: Stopped Bluetooth service.
+-- Boot 4d8c1e3912154058822a7c532232e1b7 --
+2026-12-18T18:49:24+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-18T18:49:24+0800 maixcam2-943c bluetoothd[2556]: Bluetooth daemon 5.64
+2026-12-18T18:49:24+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-18T18:49:24+0800 maixcam2-943c bluetoothd[2556]: Starting SDP server
+2026-12-18T18:49:24+0800 maixcam2-943c bluetoothd[2556]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-18T18:49:24+0800 maixcam2-943c bluetoothd[2556]: Bluetooth management interface 1.14 initialized
+2026-12-18T18:49:24+0800 maixcam2-943c bluetoothd[2556]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot 5b6221b384fc477f980664019f815113 --
+2026-12-18T18:51:41+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-18T18:51:42+0800 maixcam2-943c bluetoothd[2559]: Bluetooth daemon 5.64
+2026-12-18T18:51:42+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-18T18:51:42+0800 maixcam2-943c bluetoothd[2559]: Starting SDP server
+2026-12-18T18:51:42+0800 maixcam2-943c bluetoothd[2559]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-18T18:51:42+0800 maixcam2-943c bluetoothd[2559]: Bluetooth management interface 1.14 initialized
+2026-12-18T18:51:42+0800 maixcam2-943c bluetoothd[2559]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+2026-12-18T19:01:31+0800 maixcam2-943c bluetoothd[2559]: Terminating
+2026-12-18T19:01:31+0800 maixcam2-943c bluetoothd[2559]: Stopping SDP server
+2026-12-18T19:01:31+0800 maixcam2-943c bluetoothd[2559]: Exit
+2026-12-18T19:01:31+0800 maixcam2-943c systemd[1]: Stopping Bluetooth service...
+2026-12-18T19:01:31+0800 maixcam2-943c systemd[1]: bluetooth.service: Deactivated successfully.
+2026-12-18T19:01:31+0800 maixcam2-943c systemd[1]: Stopped Bluetooth service.
+-- Boot ffa936464f5c4affb49cab03c9d356df --
+2026-12-18T19:01:35+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-18T19:01:35+0800 maixcam2-943c bluetoothd[2512]: Bluetooth daemon 5.64
+2026-12-18T19:01:35+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-18T19:01:35+0800 maixcam2-943c bluetoothd[2512]: Starting SDP server
+2026-12-18T19:01:35+0800 maixcam2-943c bluetoothd[2512]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-18T19:01:35+0800 maixcam2-943c bluetoothd[2512]: Bluetooth management interface 1.14 initialized
+2026-12-18T19:01:35+0800 maixcam2-943c bluetoothd[2512]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot ca7f20bce23f4dcabbf89121b2f9bae1 --
+2026-12-18T19:21:23+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-18T19:21:24+0800 maixcam2-943c bluetoothd[2510]: Bluetooth daemon 5.64
+2026-12-18T19:21:24+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-18T19:21:24+0800 maixcam2-943c bluetoothd[2510]: Starting SDP server
+2026-12-18T19:21:24+0800 maixcam2-943c bluetoothd[2510]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-18T19:21:24+0800 maixcam2-943c bluetoothd[2510]: Bluetooth management interface 1.14 initialized
+2026-12-18T19:21:24+0800 maixcam2-943c bluetoothd[2510]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot 99ed6f6151c8425bb78d556c16894eb6 --
+2026-12-18T21:09:11+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-18T21:09:11+0800 maixcam2-943c bluetoothd[2490]: Bluetooth daemon 5.64
+2026-12-18T21:09:11+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-18T21:09:11+0800 maixcam2-943c bluetoothd[2490]: Starting SDP server
+2026-12-18T21:09:11+0800 maixcam2-943c bluetoothd[2490]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-18T21:09:11+0800 maixcam2-943c bluetoothd[2490]: Bluetooth management interface 1.14 initialized
+2026-12-18T21:09:11+0800 maixcam2-943c bluetoothd[2490]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot 4545b739c0744ddd9644c1061ed1c532 --
+2026-12-19T09:48:10+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-19T09:48:11+0800 maixcam2-943c bluetoothd[2539]: Bluetooth daemon 5.64
+2026-12-19T09:48:11+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-19T09:48:11+0800 maixcam2-943c bluetoothd[2539]: Starting SDP server
+2026-12-19T09:48:11+0800 maixcam2-943c bluetoothd[2539]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-19T09:48:11+0800 maixcam2-943c bluetoothd[2539]: Bluetooth management interface 1.14 initialized
+2026-12-19T09:48:11+0800 maixcam2-943c bluetoothd[2539]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot 808e72db6a05475bbde52af3b34310b4 --
+2026-12-19T09:56:18+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-19T09:56:19+0800 maixcam2-943c bluetoothd[2545]: Bluetooth daemon 5.64
+2026-12-19T09:56:19+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-19T09:56:19+0800 maixcam2-943c bluetoothd[2545]: Starting SDP server
+2026-12-19T09:56:19+0800 maixcam2-943c bluetoothd[2545]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-19T09:56:19+0800 maixcam2-943c bluetoothd[2545]: Bluetooth management interface 1.14 initialized
+2026-12-19T09:56:19+0800 maixcam2-943c bluetoothd[2545]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot 1ed0f07aecd943b59956a64eb47b3669 --
+2026-12-19T10:08:38+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-19T10:08:39+0800 maixcam2-943c bluetoothd[2656]: Bluetooth daemon 5.64
+2026-12-19T10:08:39+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-19T10:08:39+0800 maixcam2-943c bluetoothd[2656]: Starting SDP server
+2026-12-19T10:08:39+0800 maixcam2-943c bluetoothd[2656]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-19T10:08:39+0800 maixcam2-943c bluetoothd[2656]: Bluetooth management interface 1.14 initialized
+2026-12-19T10:08:39+0800 maixcam2-943c bluetoothd[2656]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot 9c6888f54969454da01f6d1150cc31b5 --
+2026-12-19T10:23:35+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-19T10:23:36+0800 maixcam2-943c bluetoothd[2510]: Bluetooth daemon 5.64
+2026-12-19T10:23:36+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-19T10:23:36+0800 maixcam2-943c bluetoothd[2510]: Starting SDP server
+2026-12-19T10:23:36+0800 maixcam2-943c bluetoothd[2510]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-19T10:23:36+0800 maixcam2-943c bluetoothd[2510]: Bluetooth management interface 1.14 initialized
+2026-12-19T10:23:36+0800 maixcam2-943c bluetoothd[2510]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot d1891a3d19ea48f0b9e7af1fd388e5cb --
+2026-12-19T10:24:41+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-19T10:24:41+0800 maixcam2-943c bluetoothd[2543]: Bluetooth daemon 5.64
+2026-12-19T10:24:41+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-19T10:24:41+0800 maixcam2-943c bluetoothd[2543]: Starting SDP server
+2026-12-19T10:24:41+0800 maixcam2-943c bluetoothd[2543]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-19T10:24:41+0800 maixcam2-943c bluetoothd[2543]: Bluetooth management interface 1.14 initialized
+2026-12-19T10:24:41+0800 maixcam2-943c bluetoothd[2543]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot dd44927a744d4674b022af7a88bfed14 --
+2026-12-19T10:26:42+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-19T10:26:42+0800 maixcam2-943c bluetoothd[2496]: Bluetooth daemon 5.64
+2026-12-19T10:26:42+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-19T10:26:42+0800 maixcam2-943c bluetoothd[2496]: Starting SDP server
+2026-12-19T10:26:42+0800 maixcam2-943c bluetoothd[2496]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-19T10:26:42+0800 maixcam2-943c bluetoothd[2496]: Bluetooth management interface 1.14 initialized
+2026-12-19T10:26:42+0800 maixcam2-943c bluetoothd[2496]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+-- Boot 8a7bc4331578449e9e99bfdeab81307b --
+2026-12-19T10:44:29+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-19T10:44:29+0800 maixcam2-943c bluetoothd[2510]: Bluetooth daemon 5.64
+2026-12-19T10:44:29+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-19T10:44:29+0800 maixcam2-943c bluetoothd[2510]: Starting SDP server
+2026-12-19T10:44:29+0800 maixcam2-943c bluetoothd[2510]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-19T10:44:29+0800 maixcam2-943c bluetoothd[2510]: Bluetooth management interface 1.14 initialized
+2026-12-19T10:44:29+0800 maixcam2-943c bluetoothd[2510]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)
+2026-12-19T10:56:39+0800 maixcam2-943c bluetoothd[2510]: Terminating
+2026-12-19T10:56:39+0800 maixcam2-943c bluetoothd[2510]: Stopping SDP server
+2026-12-19T10:56:39+0800 maixcam2-943c systemd[1]: Stopping Bluetooth service...
+2026-12-19T10:56:39+0800 maixcam2-943c bluetoothd[2510]: Exit
+2026-12-19T10:56:39+0800 maixcam2-943c systemd[1]: bluetooth.service: Deactivated successfully.
+2026-12-19T10:56:39+0800 maixcam2-943c systemd[1]: Stopped Bluetooth service.
+2026-12-19T10:56:39+0800 maixcam2-943c systemd[1]: Starting Bluetooth service...
+2026-12-19T10:56:39+0800 maixcam2-943c bluetoothd[4335]: Bluetooth daemon 5.64
+2026-12-19T10:56:39+0800 maixcam2-943c systemd[1]: Started Bluetooth service.
+2026-12-19T10:56:39+0800 maixcam2-943c bluetoothd[4335]: Starting SDP server
+2026-12-19T10:56:39+0800 maixcam2-943c bluetoothd[4335]: src/rfkill.c:rfkill_init() Failed to open RFKILL control device
+2026-12-19T10:56:39+0800 maixcam2-943c bluetoothd[4335]: Bluetooth management interface 1.14 initialized
+2026-12-19T10:56:39+0800 maixcam2-943c bluetoothd[4335]: src/adapter.c:reset_adv_monitors_complete() Failed to reset Adv Monitors: Unknown Command (0x01)

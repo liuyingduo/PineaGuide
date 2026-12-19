@@ -49,6 +49,31 @@
 
 > 🐞 **板载蓝牙会整机重启的已知问题**：松果CAM 的 WiFi+蓝牙组合芯片（AICWF，驱动 `aic_btsdio`）在内核 4.19 下存在 BLE 后台扫描的 use-after-free（`bg_scan_update → __hci_update_background_scan → kfree`，内核 `Kernel panic - not syncing: Fatal exception`）；`bluetoothd` 启动即报 `reset Adv Monitors: Unknown Command (0x01)`。反复 `bluetoothctl scan on`（尤其纯电池 `Discharging` 供电时）会高频触发它，导致几分钟内整机掉电重启。**规避办法**：把 `/etc/bluetooth/main.conf` 里 `ControllerMode` 设为 `bredr`（关闭 BLE，重启 `bluetooth.service`）。经典蓝牙耳机（A2DP/HFP）走 BR/EDR 不需要 BLE，配对/连接不受影响；若以后需要 BLE（如手机 App 直连），改回 `dual` 即可（原始配置已备份为 `main.conf.bak.*`）。
 
+### 摄像头起不来的两个坑（已修复，含排查过程）
+
+症状：`open ax_isp fail: No such file or directory` / `RuntimeError: vi init failed`，或分辨率一超过 320×240 就在 `VI::add_channel` 段错误。
+
+**坑 1：开机加载 `ax_vpp.ko` 偶发失败，ISP 驱动级联挂掉**
+
+```
+insmod: ERROR: could not insert module /soc/ko/ax_vpp.ko: Invalid module format
+insmod: ERROR: could not insert module /soc/ko/ax_gdc.ko: Unknown symbol in module
+insmod: ERROR: could not insert module /soc/ko/ax_proton.ko: Unknown symbol in module   ← ISP/VIN 核心
+```
+
+`ax_proton` 加载失败就没有 `/dev/ax_proton`，摄像头彻底打不开。驱动由 `/etc/rc.local` → `/soc/scripts/auto_load_all_drv.sh` 加载，模块文件本身没坏（`modinfo` 的 vermagic 与内核 4.19.125 一致，事后手工 `insmod` 能成功），属于开机瞬间读文件/供电不稳导致的偶发失败。
+修复：[`tools/fix_ax_drivers.sh`](tools/fix_ax_drivers.sh) + 开机服务 `axdrv-retry.service`，在 rc.local 之后按 `ax_vpp → ax_gdc → ax_proton → ax_mipi_switch → ax_avs` 顺序补齐并重试，日志写到 `/var/log/axdrv_retry.log`。
+
+**坑 2：运行时库链接指向旧库，导致高分辨率必崩**
+
+`/maixapp/maixcam_lib.version` 记录运行时是 **1.2.5**，但 `/usr/lib/libmaixcam_lib.so` 却被指到了旧库 `libmaixcam_lib_bak.so`（2026-11-21）。旧库在当前内核下只有 320×240 能开，其它分辨率（连 160×120）全部在 `maix::middleware::maixcam2::VI::add_channel` SIGSEGV（gdb 栈定位；官方自带 `feeder_camera.py` 同样崩，与松果汪代码无关）。切到 `libmaixcam_lib.so.1.2.5` 后 512×384 / 640×480 立刻正常。
+
+> ⚠️ 关键坑：`libmaixcam_lib_bak.so` 与 `libmaixcam_lib.so.1.2.5` 的 **SONAME 相同**，只要 `_bak` 还在 `/usr/lib`，任何 `ldconfig`（装包、开机都会跑）都会把符号链接改回 `_bak`——这也是最初误判"换库无效"的原因。必须把 `_bak` 移出 ld 搜索路径。
+
+修复：[`tools/fix_camera_runtime.sh`](tools/fix_camera_runtime.sh)，把旧库移到 `/root/maix_lib_backup/`，链接指向 `libmaixcam_lib.so.1.2.5` 后 `ldconfig`，并做一次 512×384 出帧自检。
+
+摄像头分辨率保持出厂的 **512×384@15**（送 O5）+ 640×480 预览；传感器为 OS04D10（原生 2560×1440@30）。
+
 ## 主动巡检（场景变化 → 云端确认 → 自动提示）
 
 O5 Harness 的 Rust 内核不开放源码，因此这里没有复制其二进制，而是查看其行为并用板端官方签名代码直接调用 MAP 的模型 API：

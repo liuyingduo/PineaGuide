@@ -1,0 +1,36 @@
+=== uname ===
+Linux maixcam2-943c 4.19.125 #1 SMP PREEMPT Sat Jan 31 18:35:54 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+=== os-release ===
+PRETTY_NAME="Ubuntu 22.04 LTS"
+VERSION_ID="22.04"
+VERSION="22.04 (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+=== proc/version ===
+Linux version 4.19.125 (sipeed@sipeed-desktop) (gcc version 9.2.1 20191025 (GNU Toolchain for the A-profile Architecture 9.2-2019.12 (arm-9.10))) #1 SMP PREEMPT Sat Jan 31 18:35:54 CST 2026
+=== bt mgmt info ===
+Index list with 1 item
+hci0:	Primary controller
+	addr CC:82:7B:33:80:E9 version 13 manufacturer 2875 class 0x000000
+	supported settings: powered connectable fast-connectable discoverable bondable link-security ssp br/edr hs le advertising secure-conn debug-keys privacy static-addr phy-configuration 
+	current settings: powered ssp br/edr secure-conn 
+	name maixcam2-943c
+	short name 
+=== bt modules ===
+aic8800_fdrv          532480  0
+aic8800_bsp            94208  1 aic8800_fdrv
+=== main.conf ControllerMode ===
+51:ControllerMode = bredr
+=== firmware files ===
+=== bluetooth chip id ===
+[    4.601419] AICWFDBG(LOGDEBUG)	aicwf_sdio_probe:1
+[    4.601444] aicsdio: aicwf_sdio_reg_init
+[    4.612864] aicwf_prealloc_init enter
+[    4.627904] AICWFDBG(LOGTRACE)	>>> rwnx_platform_init()
+[    4.627910] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_init()
+[    4.627925] AICWFDBG(LOGINFO)	rwnx_cfg80211_init sizeof(struct rwnx_hw):18256 
+[    4.627958] AICWFDBG(LOGTRACE)	>>> rwnx_init_aic()
+[    4.627962] AICWFDBG(LOGTRACE)	>>> rwnx_cmd_mgr_init()
+[    4.661585] AICWFDBG(LOGINFO)	FDRV chip_id=c7, chip_sub_id=2!!
+[    5.649710] AICWFDBG(LOGINFO)	fw_log_init: ffff80001cf50000, ffff80001cf52800
+[    5.718764] aic_btsdio: btsdio_init
+[    9.597585] AICWFDBG(LOGINFO)	reord_init_sta:cc:82:7b:33:80:e8

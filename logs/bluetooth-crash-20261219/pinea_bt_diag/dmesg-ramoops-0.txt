@@ -1,0 +1,1794 @@
+Panic#2 Part1
+<6>[    0.365371] [drm] drm bind done
+<6>[    0.371045] loop: module loaded
+<6>[    0.371711] dw_spi_mmio_probe: dws->max_freq:208000000
+<6>[    0.371771] dw_spi_mmio_probe: get_spi_id :1
+<4>[    0.371883] spi_master (null): DMA mask not set
+<4>[    0.372174] dw_spi_setup: rx_sample_dly_ns=0x0, chip->rx_sample_dly=0x0
+<6>[    0.372615] dw_spi_mmio_probe: dws->max_freq:208000000
+<6>[    0.372671] dw_spi_mmio_probe: get_spi_id :2
+<4>[    0.372780] spi_master (null): DMA mask not set
+<4>[    0.373021] dw_spi_setup: rx_sample_dly_ns=0x0, chip->rx_sample_dly=0x0
+<4>[    0.373306] dw_spi_setup: rx_sample_dly_ns=0x0, chip->rx_sample_dly=0x0
+<6>[    0.374322] libphy: Fixed MDIO Bus: probed
+<6>[    0.374832] tun: Universal TUN/TAP device driver, 1.6
+<6>[    0.375460] stmmaceth 104c0000.ethernet: probe axera emac
+<6>[    0.375593] stmmaceth 104c0000.ethernet: phy-rst-gpio not configure
+<6>[    0.375629] stmmaceth 104c0000.ethernet: emac bus clock: 312MHz
+<6>[    0.375676] stmmaceth 104c0000.ethernet: PTP rate: 50MHz
+<6>[    0.375709] stmmaceth 104c0000.ethernet: reset axera emac...
+<6>[    0.380735] stmmaceth 104c0000.ethernet: EMAC: select Inner RMII interface, value:0x00000000
+<6>[    0.380949] stmmaceth 104c0000.ethernet: User ID: 0x10, Synopsys ID: 0x52
+<6>[    0.380978] stmmaceth 104c0000.ethernet: 	DWMAC4/5
+<6>[    0.380992] stmmaceth 104c0000.ethernet: DMA HW capability register supported
+<6>[    0.381007] stmmaceth 104c0000.ethernet: RX Checksum Offload Engine supported
+<6>[    0.381021] stmmaceth 104c0000.ethernet: TX Checksum insertion supported
+<6>[    0.381035] stmmaceth 104c0000.ethernet: Wake-Up On Lan supported
+<6>[    0.381077] stmmaceth 104c0000.ethernet: TSO supported
+<6>[    0.381091] stmmaceth 104c0000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+<6>[    0.381117] stmmaceth 104c0000.ethernet (unnamed net_device) (uninitialized): device MAC address c2:c7:b0:e3:21:de
+<6>[    0.381148] stmmaceth 104c0000.ethernet: Enabling HW TC (entries=256, max_off=256)
+<6>[    0.381164] stmmaceth 104c0000.ethernet: USO feature enabled
+<6>[    0.381176] stmmaceth 104c0000.ethernet: TSO feature enabled
+<6>[    0.381383] libphy: stmmac: probed
+<6>[    0.382664] axera dwc3 soc:axera_dwc3: axera usb probe
+<6>[    0.383231] dwc3 8000000.dwc3: dr_mode is 3 (1-host 2-device 3-otg)
+<6>[    0.383278] dwc3 8000000.dwc3: EP NUM:16
+<6>[    0.383440] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+<6>[    0.383944] usbcore: registered new interface driver usb-storage
+<6>[    0.384344] i2c /dev entries driver
+<6>[    0.385070] usbcore: registered new interface driver uvcvideo
+<6>[    0.385099] USB Video Class driver (1.1.1)
+<6>[    0.387725] ax_wdt:ax_wdt_drv_probe:467: 4840000.watchdog probe done!
+<6>[    0.388259] ax_wdt:ax_wdt_drv_probe:467: 6040000.watchdog probe done!
+<6>[    0.388489] Bluetooth: HCI UART driver ver 2.3
+<6>[    0.388520] Bluetooth: HCI UART protocol H4 registered
+<6>[    0.388532] Bluetooth: HCI UART protocol BCSP registered
+<6>[    0.388570] Bluetooth: HCI UART protocol LL registered
+<6>[    0.388605] Bluetooth: HCI UART protocol Three-wire (H5) registered
+<6>[    0.388739] Bluetooth: HCI UART protocol Intel registered
+<6>[    0.388852] Bluetooth: HCI UART protocol Broadcom registered
+<6>[    0.389555] sdhci: Secure Digital Host Controller Interface driver
+<6>[    0.389582] sdhci: Copyright(c) Pierre Ossman
+<6>[    0.389623] sdhci-pltfm: SDHCI platform and OF driver helper
+<6>[    0.390431] sdhci-axera 1b40000.sdhc: axera sdhci probe
+<6>[    0.390659] set emmc clk to 200M
+<6>[    0.390834] ledtrig-cpu: registered to indicate activity on CPUs
+<4>[    0.391112] [CE - I][cipher_probe][318]: enter
+<4>[    0.391112] 
+<4>[    0.391319] [CE - I][eip130_firmware_load][286]: firmware had OK 2
+<4>[    0.391319] 
+<6>[    0.403048] usbcore: registered new interface driver usbhid
+<6>[    0.403077] usbhid: USB HID core driver
+<6>[    0.405061] optee: probing for conduit method from DT.
+<4>[    0.405094] optee: api uid mismatch
+<4>[    0.405942] es7243l_modinit enter
+<6>[    0.406573] config pin_sd_misc to 0x100100
+<6>[    0.406693] designware-i2s 6050000.i2s_mst: dma will be default 256k
+<6>[    0.406946] config pin_sd_misc to 0x100100
+<6>[    0.407013] designware-i2s 6051000.i2s_slv: dma will be default 256k
+<4>[    0.407573] designware-actt 23f2000.audio_codec: No cache used with register defaults set!
+<6>[    0.408627] IPVS: Registered protocols ()
+<6>[    0.408805] IPVS: Connection hash table configured (size=4096, memory=64Kbytes)
+<6>[    0.408954] IPVS: ipvs loaded.
+<6>[    0.409599] NET: Registered protocol family 10
+<6>[    0.420282] Segment Routing with IPv6
+<6>[    0.420372] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+<6>[    0.420929] NET: Registered protocol family 17
+<5>[    0.421008] Bridge firewalling registered
+<6>[    0.421096] Bluetooth: RFCOMM TTY layer initialized
+<6>[    0.421117] Bluetooth: RFCOMM socket layer initialized
+<6>[    0.421147] Bluetooth: RFCOMM ver 1.11
+<6>[    0.421169] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+<6>[    0.421181] Bluetooth: BNEP filters: protocol multicast
+<6>[    0.421195] Bluetooth: BNEP socket layer initialized
+<6>[    0.421206] Bluetooth: HIDP (Human Interface Emulation) ver 1.2
+<6>[    0.421220] Bluetooth: HIDP socket layer initialized
+<6>[    0.421487] NET: Registered protocol family 41
+<5>[    0.421581] Key type dns_resolver registered
+<6>[    0.422119] registered taskstats version 1
+<5>[    0.422143] Loading compiled-in X.509 certificates
+<6>[    0.422462] pstore: Using compression: deflate
+<6>[    0.431673] i2c_designware 4850000.i2c: running with gpio recovery mode! scl,sda
+<6>[    0.431940] i2c i2c-0: using pinctrl states for GPIO recovery
+<6>[    0.432261] mmc0: SDHCI controller on 1b40000.sdhc [1b40000.sdhc] using ADMA 64-bit
+<6>[    0.432288] sdhci_cdns_read_phy_reg: phy lock successful
+<6>[    0.432378] sdhci-axera 104e0000.sdhc: axera sdhci probe
+<6>[    0.432396] i2c_designware 4851000.i2c: running with gpio recovery mode! scl,sda
+<3>[    0.432592] card detect gpio is not request in polling mode.
+<6>[    0.432639] i2c i2c-1: using pinctrl states for GPIO recovery
+<6>[    0.432661] disable sd clk
+<6>[    0.432683] enable sd clk
+<6>[    0.432697] set sd clk to 200M
+<6>[    0.433188] dwc3 8000000.dwc3: dr_mode is 3 (1-host 2-device 3-otg)
+<6>[    0.433236] dwc3 8000000.dwc3: EP NUM:16
+<6>[    0.434302] asoc-simple-card sound: 23f2000.audio_codec <-> 6051000.i2s_slv mapping ok
+<6>[    0.434545] asoc-simple-card sound: 23f2000.audio_codec <-> 6050000.i2s_mst mapping ok
+<6>[    0.435674] dwc3 8000000.dwc3: axera usb gadget init
+<6>[    0.436698] input: gpio_keys as /devices/platform/gpio_keys/input/input0
+<6>[    0.436932] hctosys: unable to open rtc device (rtc0)
+<4>[    0.437320] es8311_init enter
+<5>[    0.437434] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+<6>[    0.437586] ALSA device list:
+<6>[    0.437598]   #0: Axera Audio
+<6>[    0.474617] mmc1: SDHCI controller on 104e0000.sdhc [104e0000.sdhc] using ADMA 64-bit
+<6>[    0.474653] sdhci_cdns_read_phy_reg: phy lock successful
+<6>[    0.474788] sdhci-axera 104d0000.sdhc: axera sdhci probe
+<3>[    0.475016] card detect gpio is not request in polling mode.
+<6>[    0.475091] disable sdio clk
+<6>[    0.475133] enable sdio clk
+<6>[    0.475145] set sdio clk to 200M
+<6>[    0.514621] mmc2: SDHCI controller on 104d0000.sdhc [104d0000.sdhc] using ADMA 64-bit
+<4>[    0.514654] axera sdio config
+<6>[    0.514689] sdhci-axera 104d0000.sdhc: can't get sdio voltage switch gpio
+<6>[    0.514703] sdhci_cdns_read_phy_reg: phy lock successful
+<6>[    0.517255] Freeing unused kernel memory: 5248K
+<6>[    0.517373] Run /init as init process
+<6>[    0.519504] 104e0000.sdhc voltage switch to 1.8V
+<6>[    0.748346] hw tuning success, val: 0xc
+<6>[    0.748395] mmc1: new ultra high speed SDR104 SDXC card at address 0001
+<6>[    0.749255] mmcblk1: mmc1:0001 SD 58.2 GiB 
+<6>[    0.760532]  mmcblk1: p1 p2
+<5>[    0.902568] random: fast init done
+<6>[    1.005393] EXT4-fs (mmcblk1p2): recovery complete
+<6>[    1.006416] EXT4-fs (mmcblk1p2): mounted filesystem with ordered data mode. Opts: (null)
+<30>[    1.300305] systemd[1]: System time before build time, advancing clock.
+<3>[    1.305701] cgroup: cgroup2: unknown option "memory_recursiveprot"
+<30>[    1.323750] systemd[1]: systemd 249.11-0ubuntu3.21 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY -P11KIT -QRENCODE +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+<30>[    1.324196] systemd[1]: Detected architecture arm64.
+<30>[    1.326872] systemd[1]: Hostname set to <maixcam2-943c>.
+<28>[    1.642584] systemd[1]: Configuration file /etc/systemd/system/wifi.service is marked executable. Please remove executable permission bits. Proceeding anyway.
+<28>[    1.644039] systemd[1]: Configuration file /etc/systemd/system/usb.service is marked executable. Please remove executable permission bits. Proceeding anyway.
+<28>[    1.651392] systemd[1]: Configuration file /etc/systemd/system/udhcpc.service is marked executable. Please remove executable permission bits. Proceeding anyway.
+<28>[    1.690852] systemd[1]: Configuration file /etc/systemd/system/rtc-time-sync.service is marked executable. Please remove executable permission bits. Proceeding anyway.
+<28>[    1.705519] systemd[1]: Configuration file /etc/systemd/system/maixvision-server.service is marked executable. Please remove executable permission bits. Proceeding anyway.
+<28>[    1.707166] systemd[1]: Configuration file /etc/systemd/system/launcher.service is marked executable. Please remove executable permission bits. Proceeding anyway.
+<28>[    1.727627] systemd[1]: Configuration file /etc/systemd/system/avahi-monitor.service is marked executable. Please remove executable permission bits. Proceeding anyway.
+<5>[    1.765851] random: systemd: uninitialized urandom read (16 bytes read)
+<30>[    1.769385] systemd[1]: Queued start job for default target Graphical Interface.
+<5>[    1.770747] random: systemd: uninitialized urandom read (16 bytes read)
+<30>[    1.771925] systemd[1]: Created slice Slice /system/getty.
+<5>[    1.772566] random: systemd: uninitialized urandom read (16 bytes read)
+<30>[    1.773591] systemd[1]: Created slice Slice /system/modprobe.
+<30>[    1.774349] systemd[1]: Created slice User and Session Slice.
+<30>[    1.775139] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+<30>[    1.775890] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+<30>[    1.776397] systemd[1]: Condition check resulted in Arbitrary Executable File Formats File System Automount Point being skipped.
+<30>[    1.776620] systemd[1]: Reached target Local Encrypted Volumes.
+<30>[    1.777089] systemd[1]: Reached target Remote File Systems.
+<30>[    1.777317] systemd[1]: Reached target Slice Units.
+<30>[    1.777621] systemd[1]: Reached target Swaps.
+<30>[    1.777875] systemd[1]: Reached target Local Verity Protected Volumes.
+<30>[    1.778624] systemd[1]: Listening on Syslog Socket.
+<30>[    1.779517] systemd[1]: Listening on fsck to fsckd communication Socket.
+<30>[    1.781156] systemd[1]: Listening on initctl Compatibility Named Pipe.
+<30>[    1.794516] systemd[1]: Condition check resulted in Journal Audit Socket being skipped.
+<30>[    1.795300] systemd[1]: Listening on Journal Socket (/dev/log).
+<30>[    1.796135] systemd[1]: Listening on Journal Socket.
+<30>[    1.797805] systemd[1]: Listening on udev Control Socket.
+<30>[    1.798564] systemd[1]: Listening on udev Kernel Socket.
+<30>[    1.800936] systemd[1]: Mounting Huge Pages File System...
+<30>[    1.801714] systemd[1]: Condition check resulted in POSIX Message Queue File System being skipped.
+<30>[    1.804174] systemd[1]: Mounting Kernel Debug File System...
+<30>[    1.805081] systemd[1]: Condition check resulted in Kernel Trace File System being skipped.
+<28>[    1.806095] systemd[1]: systemd-journald.service: unit configures an IP firewall, but the local system does not support BPF/cgroup firewalling.
+<28>[    1.806147] systemd[1]: (This warning is only shown for the first unit using IP firewalling.)
+<30>[    1.808294] systemd[1]: Starting Journal Service...
+<30>[    1.809312] systemd[1]: Condition check resulted in Create List of Static Device Nodes being skipped.
+<30>[    1.812542] systemd[1]: Starting Load Kernel Module configfs...
+<30>[    1.817231] systemd[1]: Starting Load Kernel Module drm...
+<30>[    1.827786] systemd[1]: Starting Load Kernel Module efi_pstore...
+<30>[    1.842897] systemd[1]: Starting Load Kernel Module fuse...
+<30>[    1.848032] systemd[1]: Started Nameserver information manager.
+<30>[    1.862999] systemd[1]: Reached target Preparation for Network.
+<30>[    1.863696] systemd[1]: Condition check resulted in File System Check on Root Device being skipped.
+<30>[    1.872113] systemd[1]: Starting Load Kernel Modules...
+<30>[    1.876253] systemd[1]: Starting Remount Root and Kernel File Systems...
+<30>[    1.883973] systemd[1]: Starting Coldplug All udev Devices...
+<30>[    1.897038] systemd[1]: Mounted Huge Pages File System.
+<30>[    1.904077] systemd[1]: Mounted Kernel Debug File System.
+<30>[    1.905837] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+<30>[    1.912555] systemd[1]: Finished Load Kernel Module configfs.
+<30>[    1.915225] systemd[1]: modprobe@drm.service: Deactivated successfully.
+<30>[    1.915843] systemd[1]: Finished Load Kernel Module drm.
+<30>[    1.917942] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+<30>[    1.918578] systemd[1]: Finished Load Kernel Module efi_pstore.
+<30>[    1.922567] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+<30>[    1.923213] systemd[1]: Finished Load Kernel Module fuse.
+<30>[    1.927715] systemd[1]: Condition check resulted in FUSE Control File System being skipped.
+<30>[    1.945106] systemd[1]: Mounting Kernel Configuration File System...
+<6>[    1.978248] EXT4-fs (mmcblk1p2): re-mounted. Opts: errors=remount-ro
+<30>[    1.979033] systemd[1]: Finished Load Kernel Modules.
+<30>[    1.998068] systemd[1]: Finished Remount Root and Kernel File Systems.
+<30>[    1.998879] systemd[1]: Mounted Kernel Configuration File System.
+<30>[    2.005486] systemd[1]: Starting Platform Persistent Storage Archival...
+<30>[    2.017129] systemd[1]: Starting Load/Save Random Seed...
+<30>[    2.020722] systemd[1]: Starting Apply Kernel Variables...
+<30>[    2.024401] systemd[1]: Starting Create System Users...
+<30>[    2.030257] systemd[1]: Started Journal Service.
+<46>[    2.092293] systemd-journald[1183]: Received client request to flush runtime journal.
+<44>[    2.105246] systemd-journald[1183]: File /var/log/journal/c852c1b9d82e4887aa17815954703251/system.journal corrupted or uncleanly shut down, renaming and replacing.
+<4>[    3.208622] FAT-fs (mmcblk1p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+<4>[    3.619393] aicbsp_init
+<4>[    3.619399] RELEASE_DATE:2025_0926_91c9dae5
+<4>[    3.619401] aicbsp_resv_mem_init 
+<4>[    3.860365] using random self ethernet address
+<4>[    3.863069] using random host ethernet address
+<4>[    3.933333] using random self ethernet address
+<4>[    3.933340] using random host ethernet address
+<6>[    4.047716] stmmaceth 104c0000.ethernet: axera_reset_phy
+<6>[    4.047794] stmmaceth 104c0000.ethernet: ephy bgs=0x1, trim=0x7, ephy0_reg=0x110021d1
+<4>[    4.067828] AICWFDBG(LOGTRACE)	>>> rwnx_mod_init()
+<4>[    4.067834] AICWFDBG(LOGINFO)	rwnx v6.4.3.0 - - 241c091M (master)
+<4>[    4.067837] AICWFDBG(LOGINFO)	RELEASE_DATE:2025_0926_91c9dae5 
+<4>[    4.067839] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array Enter 
+<4>[    4.067847] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[0]:(____ptrval____) 
+<4>[    4.067850] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[1]:(____ptrval____) 
+<4>[    4.067852] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[2]:(____ptrval____) 
+<4>[    4.067855] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[3]:(____ptrval____) 
+<4>[    4.067857] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[4]:(____ptrval____) 
+<4>[    4.067860] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[5]:(____ptrval____) 
+<4>[    4.067862] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[6]:(____ptrval____) 
+<4>[    4.067865] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[7]:(____ptrval____) 
+<4>[    4.067867] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[8]:(____ptrval____) 
+<4>[    4.067870] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[9]:(____ptrval____) 
+<4>[    4.067873] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[10]:(____ptrval____) 
+<4>[    4.067876] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[11]:(____ptrval____) 
+<4>[    4.067878] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[12]:(____ptrval____) 
+<4>[    4.067880] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[13]:(____ptrval____) 
+<4>[    4.067883] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[14]:(____ptrval____) 
+<4>[    4.067885] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[15]:(____ptrval____) 
+<4>[    4.067888] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[16]:(____ptrval____) 
+<4>[    4.067891] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[17]:(____ptrval____) 
+<4>[    4.067893] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[18]:(____ptrval____) 
+<4>[    4.067896] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[19]:(____ptrval____) 
+<4>[    4.067898] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[20]:(____ptrval____) 
+<4>[    4.067901] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[21]:(____ptrval____) 
+<4>[    4.067903] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[22]:(____ptrval____) 
+<4>[    4.067906] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[23]:(____ptrval____) 
+<4>[    4.067908] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[24]:(____ptrval____) 
+<4>[    4.067911] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[25]:(____ptrval____) 
+<4>[    4.067913] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[26]:(____ptrval____) 
+<4>[    4.067915] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[27]:(____ptrval____) 
+<4>[    4.067918] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[28]:(____ptrval____) 
+<4>[    4.067920] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[29]:(____ptrval____) 
+<4>[    4.067923] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[30]:(____ptrval____) 
+<4>[    4.067925] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[31]:(____ptrval____) 
+<4>[    4.067928] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[32]:(____ptrval____) 
+<4>[    4.067930] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[33]:(____ptrval____) 
+<4>[    4.067933] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[34]:(____ptrval____) 
+<4>[    4.067935] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[35]:(____ptrval____) 
+<4>[    4.067938] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[36]:(____ptrval____) 
+<4>[    4.067940] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[37]:(____ptrval____) 
+<4>[    4.067943] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[38]:(____ptrval____) 
+<4>[    4.067945] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array cmd_queue[39]:(____ptrval____) 
+<4>[    4.067947] AICWFDBG(LOGTRACE)	rwnx_init_cmd_array Exit 
+<4>[    4.067951] aicbsp: aicbsp_set_subsys, subsys: AIC_WIFI, state to: 1
+<4>[    4.067954] aicbsp: aicbsp_set_subsys, power state change to 1 dure to AIC_WIFI
+<4>[    4.067956] aicbsp: aicbsp_platform_power_on
+<6>[    4.194780] libphy: PHY soft reset success
+<6>[    4.194788] ax_ephy_config_init
+<6>[    4.197760] AX620E Fast Ethernet stmmac-0:01: attached PHY driver [AX620E Fast Ethernet] (mii_bus:phy_addr=stmmac-0:01, irq=POLL)
+<6>[    4.218793] stmmaceth 104c0000.ethernet eth0: No Safety Features support found
+<6>[    4.218817] stmmaceth 104c0000.ethernet eth0: IEEE 1588-2008 Advanced Timestamp supported
+<6>[    4.222534] stmmaceth 104c0000.ethernet eth0: registered PTP clock
+<6>[    4.222967] IPv6: ADDRCONF(NETDEV_UP): eth0: link is not ready
+<6>[    4.223520] usb0: HOST MAC 1a:63:c9:9d:5a:64
+<6>[    4.223798] usb0: MAC 9a:05:ba:f0:61:f3
+<6>[    4.224293] usb1: HOST MAC 16:31:90:ef:04:6a
+<6>[    4.224325] usb1: MAC 02:77:ce:75:42:2f
+<6>[    4.311199] mmc2: new high speed SDIO card at address 390b
+<4>[    4.347137] aicbsp: aicbsp_sdio_probe:1 vid:0xC8A1  did:0x0082
+<4>[    4.347202] aicbsp: aicbsp_sdio_probe:2 vid:0xC8A1  did:0x0182
+<4>[    4.347206] aicbsp: aicbsp_sdio_probe after replace:1
+<4>[    4.347210] AICWFDBG(LOGINFO)	aicwf_sdio_chipmatch USE AIC8800D80
+<4>[    4.347214] aicbsp: aicbsp_get_feature, set FEATURE_SDIO_CLOCK 150 MHz
+<4>[    4.347216] aicbsp: aicwf_sdio_reg_init
+<4>[    4.364832] AICWFDBG(LOGINFO)	IS_CHIP_ID_H 
+<4>[    4.364844] AICWFDBG(LOGINFO)	aicbsp: aicbsp_driver_fw_init, chip rev: 7
+<4>[    4.364850] rwnx_load_firmware :firmware path = /opt/firmware/aic8800/fw_patch_table_8800d80_u02.bin  
+<4>[    4.366989] file md5:54b15ce88b3b9ba14bf961e6f90839fc
+<4>[    4.367068] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack head_t->len:6 base_len:4 
+<4>[    4.367071] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack memcpy_len:5 
+<4>[    4.367074] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack adid_addrinf:1e7e9c addr_adid:201940 
+<4>[    4.367077] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack id:0 addr:20b43c 
+<4>[    4.367079] rwnx_plat_bin_fw_upload_android
+<4>[    4.367085] rwnx_load_firmware :firmware path = /opt/firmware/aic8800/fw_adid_8800d80_u02.bin  
+<4>[    4.367720] file md5:f546881a81b960d89a672578eb45a809
+<4>[    4.368483] rwnx_plat_bin_fw_upload_android
+<4>[    4.368493] rwnx_load_firmware :firmware path = /opt/firmware/aic8800/fw_patch_8800d80_u02.bin  
+<4>[    4.370071] file md5:f5400db1d64e0150c3232eb53e7f78b6
+<4>[    4.385482] AICWFDBG(LOGDEBUG)	aicbt_ext_patch_data_load ext_patch_file_name:fw_patch_8800d80_u02_ext0.bin ext_patch_id:0 ext_patch_addr:20b43c 
+<4>[    4.385488] rwnx_plat_bin_fw_upload_android
+<4>[    4.385493] rwnx_load_firmware :firmware path = /opt/firmware/aic8800/fw_patch_8800d80_u02_ext0.bin  
+<4>[    4.389114] file md5:6fcbe60f7bcf7bc39bdf6e9c3fb7f1d8
+<4>[    4.413604] aicbt_patch_table_load bt btmode[3]:5 
+<4>[    4.413613] aicbt_patch_table_load bt uart_baud[3]:1500000 
+<4>[    4.413615] aicbt_patch_table_load bt uart_flowctrl[3]:1 
+<4>[    4.413618] aicbt_patch_table_load bt lpm_enable[3]:0 
+<4>[    4.413620] aicbt_patch_table_load bt tx_pwr[3]:28463 
+<4>[    4.423508] aicbsp: bt patch version: - Aug 01 2025 11:05:26 - git a26f071
+<4>[    4.423568] rwnx_plat_bin_fw_upload_android
+<4>[    4.423573] rwnx_load_firmware :firmware path = /opt/firmware/aic8800/fmacfwbt_8800d80_h_u02.bin  
+<4>[    4.431459] file md5:ac57336faa5a96a0862d29d25a0bdf21
+<6>[    4.500300] IPv6: ADDRCONF(NETDEV_UP): usb1: link is not ready
+<4>[    4.521343] rd_version_val=06090101
+<4>[    4.547906] AICWFDBG(LOGDEBUG)	aicwf_sdio_probe:1
+<4>[    4.547913] AICWFDBG(LOGDEBUG)	Class=7
+<4>[    4.547915] AICWFDBG(LOGDEBUG)	sdio vendor ID: 0xc8a1
+<4>[    4.547918] AICWFDBG(LOGDEBUG)	sdio device ID: 0x0082
+<4>[    4.547920] AICWFDBG(LOGDEBUG)	Function#: 1
+<4>[    4.547923] AICWFDBG(LOGINFO)	aicwf_sdio_chipmatch USE AIC8800D80
+<4>[    4.547927] aicbsp: aicbsp_get_feature, set FEATURE_SDIO_CLOCK 150 MHz
+<4>[    4.547929] aicsdio: aicwf_sdio_reg_init
+<4>[    4.554519] AICWFDBG(LOGINFO)	sdio ready
+<4>[    4.554528] aicwf_prealloc_init enter
+<4>[    4.556352] pre alloc rxbuff list len: 30
+<4>[    4.556569] aicbsp: aicbsp_resv_mem_alloc_skb, alloc resv_mem_txdata succuss, id: 0, size: 98304
+<4>[    4.558729] AICWFDBG(LOGINFO)	sdio_bustx_thread the policy of current thread is:1
+<4>[    4.558738] AICWFDBG(LOGINFO)	sdio_bustx_thread the rt_priority of current thread is:1
+<4>[    4.558742] AICWFDBG(LOGINFO)	sdio_bustx_thread the current pid is:2013
+<4>[    4.563944] AICWFDBG(LOGINFO)	sdio_busrx_thread the policy of current thread is:1
+<4>[    4.563959] AICWFDBG(LOGINFO)	sdio_busrx_thread the rt_priority of current thread is:1
+<4>[    4.563962] AICWFDBG(LOGINFO)	sdio_busrx_thread the current pid is:2014
+<4>[    4.564000] AICWFDBG(LOGTRACE)	>>> rwnx_platform_init()
+<4>[    4.564003] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_init()
+<4>[    4.564008] aicbsp: aicbsp_get_feature, set FEATURE_SDIO_CLOCK 150 MHz
+<4>[    4.564015] AICWFDBG(LOGINFO)	rwnx_cfg80211_init sizeof(struct rwnx_hw):18256 
+<4>[    4.564047] AICWFDBG(LOGTRACE)	>>> rwnx_init_aic()
+<4>[    4.564051] AICWFDBG(LOGTRACE)	>>> rwnx_cmd_mgr_init()
+<4>[    4.577883] tcp_ack_init 
+<4>[    4.577896] AICWFDBG(LOGINFO)	aicwf_prealloc_txq_alloc size is diff will to be kzalloc 
+<4>[    4.577912] AICWFDBG(LOGINFO)	aicwf_prealloc_txq_alloc txq kzalloc successful 
+<6>[    4.582133] configfs-gadget gadget: high-speed config #1: c
+<4>[    4.582341] AICWFDBG(LOGTRACE)	>>> rwnx_send_dbg_mem_read_req()
+<4>[    4.582349] AICWFDBG(LOGTRACE)	rwnx_send_msg (1025)DBG_MEM_READ_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    4.582358] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:(____ptrval____) 
+<4>[    4.582587] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x401 
+<4>[    4.582604] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:(____ptrval____) 
+<4>[    4.582608] AICWFDBG(LOGTRACE)	>>> rwnx_send_dbg_mem_read_req()
+<4>[    4.582613] AICWFDBG(LOGTRACE)	rwnx_send_msg (1025)DBG_MEM_READ_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    4.582616] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:(____ptrval____) 
+<4>[    4.582838] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x401 
+<4>[    4.582851] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:(____ptrval____) 
+<4>[    4.582854] AICWFDBG(LOGINFO)	FDRV chip_id=c7, chip_sub_id=2!!
+<4>[    4.582858] AICWFDBG(LOGTRACE)	>>> rwnx_platform_on()
+<4>[    4.582861] AICWFDBG(LOGINFO)	userconfig file path:aic_userconfig_8800d80.txt 
+<4>[    4.582863] AICWFDBG(LOGINFO)	### Load file aic_userconfig_8800d80.txt
+<4>[    4.582869] AICWFDBG(LOGINFO)	rwnx_load_firmware :firmware path = /opt/firmware/aic8800/aic_userconfig_8800d80.txt  
+<4>[    4.583942] AICWFDBG(LOGINFO)	file md5:4c1619f2ad65562412588a297dfbc86f
+<4>[    4.583950] AICWFDBG(LOGINFO)	### Load file done: aic_userconfig_8800d80.txt, size=2724
+<4>[    4.583954] AICWFDBG(LOGINFO)	rwnx_plat_userconfig_parsing3: AIC USERCONFIG 2022/0803/1707
+<4>[    4.583957] AICWFDBG(LOGINFO)	rwnx_plat_userconfig_parsing3: txpwr_lvl
+<4>[    4.583960] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=enable value=1
+<4>[    4.583964] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_1m_2g4 value=18
+<4>[    4.583968] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_2m_2g4 value=18
+<4>[    4.583971] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_5m5_2g4 value=18
+<4>[    4.583975] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_11m_2g4 value=18
+<4>[    4.583978] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_6m_2g4 value=18
+<4>[    4.583982] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_9m_2g4 value=18
+<4>[    4.583985] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_12m_2g4 value=18
+<4>[    4.583989] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_18m_2g4 value=18
+<4>[    4.583993] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_24m_2g4 value=16
+<4>[    4.583997] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_36m_2g4 value=16
+<4>[    4.584000] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_48m_2g4 value=15
+<4>[    4.584004] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_54m_2g4 value=15
+<4>[    4.584008] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs0_2g4 value=18
+<4>[    4.584012] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs1_2g4 value=18
+<4>[    4.584016] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs2_2g4 value=18
+<4>[    4.584021] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs3_2g4 value=18
+<4>[    4.584025] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs4_2g4 value=16
+<4>[    4.584029] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs5_2g4 value=16
+<4>[    4.584033] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs6_2g4 value=15
+<4>[    4.584038] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs7_2g4 value=15
+<4>[    4.584043] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs8_2g4 value=14
+<4>[    4.584047] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs9_2g4 value=14
+<4>[    4.584052] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs0_2g4 value=18
+<4>[    4.584056] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs1_2g4 value=18
+<4>[    4.584061] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs2_2g4 value=18
+<4>[    4.584066] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs3_2g4 value=18
+<4>[    4.584070] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs4_2g4 value=16
+<4>[    4.584075] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs5_2g4 value=16
+<4>[    4.584080] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs6_2g4 value=15
+<4>[    4.584084] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs7_2g4 value=15
+<4>[    4.584090] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs8_2g4 value=14
+<4>[    4.584095] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs9_2g4 value=14
+<4>[    4.584100] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs10_2g4 value=13
+<4>[    4.584105] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs11_2g4 value=13
+<4>[    4.584110] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11a_6m_5g value=18
+<4>[    4.584116] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11a_9m_5g value=18
+<4>[    4.584122] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11a_12m_5g value=18
+<4>[    4.584128] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11a_18m_5g value=18
+<4>[    4.584133] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11a_24m_5g value=16
+<4>[    4.584139] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11a_36m_5g value=16
+<4>[    4.584144] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11a_48m_5g value=15
+<4>[    4.584150] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11a_54m_5g value=15
+<4>[    4.584156] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs0_5g value=18
+<4>[    4.584162] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs1_5g value=18
+<4>[    4.584169] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs2_5g value=18
+<4>[    4.584175] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs3_5g value=18
+<4>[    4.584181] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs4_5g value=16
+<4>[    4.584188] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs5_5g value=16
+<4>[    4.584194] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs6_5g value=15
+<4>[    4.584201] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs7_5g value=15
+<4>[    4.584208] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs8_5g value=14
+<4>[    4.584214] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs9_5g value=14
+<4>[    4.584221] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs0_5g value=18
+<4>[    4.584228] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs1_5g value=18
+<4>[    4.584234] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs2_5g value=18
+<4>[    4.584241] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs3_5g value=18
+<4>[    4.584248] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs4_5g value=16
+<4>[    4.584256] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs5_5g value=16
+<4>[    4.584263] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs6_5g value=14
+<4>[    4.584270] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs7_5g value=14
+<4>[    4.584277] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs8_5g value=13
+<4>[    4.584284] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs9_5g value=13
+<4>[    4.584291] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs10_5g value=12
+<4>[    4.584299] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs11_5g value=12
+<4>[    4.584306] AICWFDBG(LOGINFO)	rwnx_plat_userconfig_parsing3: txpwr_lvl_adj
+<4>[    4.584309] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_enable value=0
+<4>[    4.584315] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_2g4_chan_1_4 value=0
+<4>[    4.584321] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_2g4_chan_5_9 value=0
+<4>[    4.584327] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_2g4_chan_10_13 value=0
+<4>[    4.584333] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_5g_chan_42 value=0
+<4>[    4.584339] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_5g_chan_58 value=0
+<4>[    4.584345] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_5g_chan_106 value=0
+<4>[    4.584352] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_5g_chan_122 value=0
+<4>[    4.584359] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_5g_chan_138 value=0
+<4>[    4.584365] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_5g_chan_155 value=0
+<4>[    4.584372] AICWFDBG(LOGINFO)	rwnx_plat_userconfig_parsing3: txpwr_loss
+<4>[    4.584375] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=loss_enable_2g4 value=0
+<4>[    4.584380] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=loss_value_2g4 value=2
+<4>[    4.584385] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=loss_enable_5g value=0
+<4>[    4.584391] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=loss_value_5g value=5
+<4>[    4.584396] AICWFDBG(LOGINFO)	rwnx_plat_userconfig_parsing3: txpwr_ofst
+<4>[    4.584399] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_enable value=0
+<4>[    4.584404] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_2g4_11b_chan_1_4 value=0
+<4>[    4.584410] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_2g4_11b_chan_5_9 value=0
+<4>[    4.584417] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_2g4_11b_chan_10_13 value=0
+<4>[    4.584423] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_2g4_ofdm_highrate_chan_1_4 value=0
+<4>[    4.584429] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_2g4_ofdm_highrate_chan_5_9 value=0
+<4>[    4.584436] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_2g4_ofdm_highrate_chan_10_13 value=0
+<4>[    4.584442] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_2g4_ofdm_lowrate_chan_1_4 value=0
+<4>[    4.584448] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_2g4_ofdm_lowrate_chan_5_9 value=0
+<4>[    4.584455] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_2g4_ofdm_lowrate_chan_10_13 value=0
+<4>[    4.584461] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_lowrate_chan_42 value=0
+<4>[    4.584468] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_lowrate_chan_58 value=0
+<4>[    4.584474] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_lowrate_chan_106 value=0
+<4>[    4.584481] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_lowrate_chan_122 value=0
+<4>[    4.584487] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_lowrate_chan_138 value=0
+<4>[    4.584494] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_lowrate_chan_155 value=0
+<4>[    4.584500] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_highrate_chan_42 value=0
+<4>[    4.584507] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_highrate_chan_58 value=0
+<4>[    4.584514] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_highrate_chan_106 value=0
+<4>[    4.584521] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_highrate_chan_122 value=0
+<4>[    4.584528] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_highrate_chan_138 value=0
+<4>[    4.584535] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_highrate_chan_155 value=0
+<4>[    4.584542] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_midrate_chan_42 value=0
+<4>[    4.584550] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_midrate_chan_58 value=0
+<4>[    4.584557] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_midrate_chan_106 value=0
+<4>[    4.584564] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_midrate_chan_122 value=0
+<4>[    4.584572] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_midrate_chan_138 value=0
+<4>[    4.584579] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_midrate_chan_155 value=0
+<4>[    4.584586] AICWFDBG(LOGINFO)	rwnx_plat_userconfig_parsing3: xtal cap
+<4>[    4.584589] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=xtal_enable value=0
+<4>[    4.584707] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=xtal_cap value=24
+<4>[    4.584713] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=xtal_cap_fine value=31
+<4>[    4.584720] AICWFDBG(LOGINFO)	userconfig download complete
+<4>[    4.584720] 
+<4>[    4.584733] AICWFDBG(LOGTRACE)	rwnx_send_msg (124)MM_SET_STACK_START_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    4.584741] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:(____ptrval____) 
+<4>[    4.585126] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x7c 
+<4>[    4.585146] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:(____ptrval____) 
+<4>[    4.585151] AICWFDBG(LOGINFO)	is 5g support = 1, vendor_info = 0x00
+<4>[    4.585156] AICWFDBG(LOGTRACE)	rwnx_send_msg (129)MM_GET_FW_VERSION_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    4.585160] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:(____ptrval____) 
+<4>[    4.585330] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x81 
+<4>[    4.585342] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:(____ptrval____) 
+<4>[    4.585345] AICWFDBG(LOGINFO)	Firmware Version: la Aug 14 2025 17:17:05 - g934268ae
+<4>[    4.585349] AICWFDBG(LOGTRACE)	>>> rwnx_send_txpwr_lvl_v3_req()
+<4>[    4.585353] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:enable:1
+<4>[    4.585356] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_1m_2g4:18
+<4>[    4.585359] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_2m_2g4:18
+<4>[    4.585361] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_5m5_2g4:18
+<4>[    4.585364] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_11m_2g4:18
+<4>[    4.585366] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_6m_2g4:18
+<4>[    4.585368] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_9m_2g4:18
+<4>[    4.585371] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_12m_2g4:18
+<4>[    4.585373] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_18m_2g4:18
+<4>[    4.585376] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_24m_2g4:16
+<4>[    4.585378] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_36m_2g4:16
+<4>[    4.585381] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_48m_2g4:15
+<4>[    4.585383] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_54m_2g4:15
+<4>[    4.585385] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs0_2g4:18
+<4>[    4.585388] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs1_2g4:18
+<4>[    4.585390] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs2_2g4:18
+<4>[    4.585393] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs3_2g4:18
+<4>[    4.585395] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs4_2g4:16
+<4>[    4.585398] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs5_2g4:16
+<4>[    4.585400] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs6_2g4:15
+<4>[    4.585402] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs7_2g4:15
+<4>[    4.585405] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs8_2g4:14
+<4>[    4.585407] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs9_2g4:14
+<4>[    4.585410] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs0_2g4:18
+<4>[    4.585412] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs1_2g4:18
+<4>[    4.585414] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs2_2g4:18
+<4>[    4.585417] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs3_2g4:18
+<4>[    4.585419] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs4_2g4:16
+<4>[    4.585421] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs5_2g4:16
+<4>[    4.585423] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs6_2g4:15
+<4>[    4.585426] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs7_2g4:15
+<4>[    4.585428] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs8_2g4:14
+<4>[    4.585430] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs9_2g4:14
+<4>[    4.585433] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs10_2g4:13
+<4>[    4.585435] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs11_2g4:13
+<4>[    4.585437] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_1m_5g:-128
+<4>[    4.585440] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_2m_5g:-128
+<4>[    4.585442] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_5m5_5g:-128
+<4>[    4.585445] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_11m_5g:-128
+<4>[    4.585447] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_6m_5g:18
+<4>[    4.585449] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_9m_5g:18
+<4>[    4.585452] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_12m_5g:18
+<4>[    4.585454] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_18m_5g:18
+<4>[    4.585456] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_24m_5g:16
+<4>[    4.585459] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_36m_5g:16
+<4>[    4.585461] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_48m_5g:15
+<4>[    4.585463] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_54m_5g:15
+<4>[    4.585465] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs0_5g:18
+<4>[    4.585468] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs1_5g:18
+<4>[    4.585470] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs2_5g:18
+<4>[    4.585472] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs3_5g:18
+<4>[    4.585474] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs4_5g:16
+<4>[    4.585477] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs5_5g:16
+<4>[    4.585479] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs6_5g:15
+<4>[    4.585481] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs7_5g:15
+<4>[    4.585484] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs8_5g:14
+<4>[    4.585486] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs9_5g:14
+<4>[    4.585488] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs0_5g:18
+<4>[    4.585491] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs1_5g:18
+<4>[    4.585493] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs2_5g:18
+<4>[    4.585495] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs3_5g:18
+<4>[    4.585498] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs4_5g:16
+<4>[    4.585500] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs5_5g:16
+<4>[    4.585502] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs6_5g:14
+<4>[    4.585504] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs7_5g:14
+<4>[    4.585507] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs8_5g:13
+<4>[    4.585509] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs9_5g:13
+<4>[    4.585511] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs10_5g:12
+<4>[    4.585514] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs11_5g:12
+<4>[    4.585518] AICWFDBG(LOGDEBUG)	get_userconfig_txpwr_loss:loss_enable_2g4: 0, val_2g4: 2, loss_enable_5g: 0, val_5g: 5
+<4>[    4.585520] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:enable:1
+<4>[    4.585523] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_1m_2g4:18
+<4>[    4.585525] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_2m_2g4:18
+<4>[    4.585528] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_5m5_2g4:18
+<4>[    4.585530] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_11m_2g4:18
+<4>[    4.585532] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_6m_2g4:18
+<4>[    4.585535] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_9m_2g4:18
+<4>[    4.585537] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_12m_2g4:18
+<4>[    4.585539] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_18m_2g4:18
+<4>[    4.585541] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_24m_2g4:16
+<4>[    4.585544] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_36m_2g4:16
+<4>[    4.585546] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_48m_2g4:15
+<4>[    4.585548] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_54m_2g4:15
+<4>[    4.585550] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs0_2g4:18
+<4>[    4.585553] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs1_2g4:18
+<4>[    4.585555] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs2_2g4:18
+<4>[    4.585557] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs3_2g4:18
+<4>[    4.585560] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs4_2g4:16
+<4>[    4.585562] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs5_2g4:16
+<4>[    4.585564] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs6_2g4:15
+<4>[    4.585567] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs7_2g4:15
+<4>[    4.585569] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs8_2g4:14
+<4>[    4.585571] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs9_2g4:14
+<4>[    4.585574] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs0_2g4:18
+<4>[    4.585576] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs1_2g4:18
+<4>[    4.585578] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs2_2g4:18
+<4>[    4.585581] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs3_2g4:18
+<4>[    4.585583] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs4_2g4:16
+<4>[    4.585585] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs5_2g4:16
+<4>[    4.585587] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs6_2g4:15
+<4>[    4.585590] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs7_2g4:15
+<4>[    4.585592] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs8_2g4:14
+<4>[    4.585594] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs9_2g4:14
+<4>[    4.585596] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs10_2g4:13
+<4>[    4.585599] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs11_2g4:13
+<4>[    4.585601] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_1m_5g:-128
+<4>[    4.585603] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_2m_5g:-128
+<4>[    4.585606] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_5m5_5g:-128
+<4>[    4.585608] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_11m_5g:-128
+<4>[    4.585610] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_6m_5g:18
+<4>[    4.585613] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_9m_5g:18
+<4>[    4.585615] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_12m_5g:18
+<4>[    4.585617] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_18m_5g:18
+<4>[    4.585619] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_24m_5g:16
+<4>[    4.585622] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_36m_5g:16
+<4>[    4.585624] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_48m_5g:15
+<4>[    4.585626] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_54m_5g:15
+<4>[    4.585628] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs0_5g:18
+<4>[    4.585631] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs1_5g:18
+<4>[    4.585633] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs2_5g:18
+<4>[    4.585636] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs3_5g:18
+<4>[    4.585638] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs4_5g:16
+<4>[    4.585640] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs5_5g:16
+<4>[    4.585642] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs6_5g:15
+<4>[    4.585645] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs7_5g:15
+<4>[    4.585647] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs8_5g:14
+<4>[    4.585649] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs9_5g:14
+<4>[    4.585651] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs0_5g:18
+<4>[    4.585654] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs1_5g:18
+<4>[    4.585656] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs2_5g:18
+<4>[    4.585658] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs3_5g:18
+<4>[    4.585660] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs4_5g:16
+<4>[    4.585662] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs5_5g:16
+<4>[    4.585665] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs6_5g:14
+<4>[    4.585667] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs7_5g:14
+<4>[    4.585669] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs8_5g:13
+<4>[    4.585672] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs9_5g:13
+<4>[    4.585674] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs10_5g:12
+<4>[    4.585676] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs11_5g:12
+<4>[    4.585681] AICWFDBG(LOGTRACE)	rwnx_send_msg (120)MM_SET_TXPWR_IDX_LVL_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    4.585686] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:(____ptrval____) 
+<4>[    4.585914] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x78 
+<4>[    4.585935] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:(____ptrval____) 
+<4>[    4.585939] AICWFDBG(LOGTRACE)	>>> rwnx_send_txpwr_ofst2x_req()
+<4>[    4.585944] AICWFDBG(LOGINFO)	get_userconfig_txpwr_ofst2x_in_fdrv:enable      :0
+<4>[    4.585946] AICWFDBG(LOGINFO)	pwrofst2x 2.4g: [0]:11b, [1]:ofdm_highrate, [2]:ofdm_lowrate
+<4>[    4.585946]   chan=	1-4	5-9	10-13
+<4>[    4.585948] AICWFDBG(LOGINFO)	
+<4>[    4.585948]   [0] =
+<4>[    4.585950] AICWFDBG(LOGINFO)		0
+<4>[    4.585952] AICWFDBG(LOGINFO)		0
+<4>[    4.585954] AICWFDBG(LOGINFO)		0
+<4>[    4.585955] AICWFDBG(LOGINFO)	
+<4>[    4.585955]   [1] =
+<4>[    4.585957] AICWFDBG(LOGINFO)		0
+<4>[    4.585959] AICWFDBG(LOGINFO)		0
+<4>[    4.585960] AICWFDBG(LOGINFO)		0
+<4>[    4.585962] AICWFDBG(LOGINFO)	
+<4>[    4.585962]   [2] =
+<4>[    4.585964] AICWFDBG(LOGINFO)		0
+<4>[    4.585966] AICWFDBG(LOGINFO)		0
+<4>[    4.585967] AICWFDBG(LOGINFO)		0
+<4>[    4.585969] AICWFDBG(LOGINFO)	
+<4>[    4.585969] pwrofst2x 5g: [0]:ofdm_lowrate, [1]:ofdm_highrate, [2]:ofdm_midrate
+<4>[    4.585969]   chan=	36-50	51-64	98-114	115-130	131-146	147-166
+<4>[    4.585971] AICWFDBG(LOGINFO)	
+<4>[    4.585971]   [0] =
+<4>[    4.585973] AICWFDBG(LOGINFO)		0
+<4>[    4.585975] AICWFDBG(LOGINFO)		0
+<4>[    4.585976] AICWFDBG(LOGINFO)		0
+<4>[    4.585978] AICWFDBG(LOGINFO)		0
+<4>[    4.585980] AICWFDBG(LOGINFO)		0
+<4>[    4.585981] AICWFDBG(LOGINFO)		0
+<4>[    4.585983] AICWFDBG(LOGINFO)	
+<4>[    4.585983]   [1] =
+<4>[    4.585985] AICWFDBG(LOGINFO)		0
+<4>[    4.585987] AICWFDBG(LOGINFO)		0
+<4>[    4.585988] AICWFDBG(LOGINFO)		0
+<4>[    4.585990] AICWFDBG(LOGINFO)		0
+<4>[    4.585992] AICWFDBG(LOGINFO)		0
+<4>[    4.585993] AICWFDBG(LOGINFO)		0
+<4>[    4.585995] AICWFDBG(LOGINFO)	
+<4>[    4.585995]   [2] =
+<4>[    4.585997] AICWFDBG(LOGINFO)		0
+<4>[    4.585998] AICWFDBG(LOGINFO)		0
+<4>[    4.586000] AICWFDBG(LOGINFO)		0
+<4>[    4.586002] AICWFDBG(LOGINFO)		0
+<4>[    4.586003] AICWFDBG(LOGINFO)		0
+<4>[    4.586005] AICWFDBG(LOGINFO)		0
+<4>[    4.586007] AICWFDBG(LOGINFO)	
+<4>[    4.586009] AICWFDBG(LOGINFO)	rwnx_send_txpwr_ofst2x_req:Do not use txpwr_ofst2x
+<4>[    4.586011] AICWFDBG(LOGTRACE)	>>> rwnx_msg_free()
+<4>[    4.586014] AICWFDBG(LOGTRACE)	>>> rwnx_send_txpwr_lvl_adj_req()
+<4>[    4.586017] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:enable:0
+<4>[    4.586020] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_2g4_chan_1_4:0
+<4>[    4.586022] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_2g4_chan_5_9:0
+<4>[    4.586024] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_2g4_chan_10_13:0
+<4>[    4.586028] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_5g_chan_42:0
+<4>[    4.586030] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_5g_chan_58:0
+<4>[    4.586032] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_5g_chan_106:0
+<4>[    4.586035] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_5g_chan_122:0
+<4>[    4.586037] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_5g_chan_138:0
+<4>[    4.586039] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_5g_chan_155:0
+<4>[    4.586041] AICWFDBG(LOGTRACE)	>>> rwnx_msg_free()
+<4>[    4.586044] AICWFDBG(LOGTRACE)	>>> rwnx_send_rf_calib_req()
+<4>[    4.586047] AICWFDBG(LOGINFO)	get_userconfig_xtal_cap:enable       :0
+<4>[    4.586049] AICWFDBG(LOGINFO)	get_userconfig_xtal_cap:xtal_cap     :0
+<4>[    4.586051] AICWFDBG(LOGINFO)	get_userconfig_xtal_cap:xtal_cap_fine:0
+<4>[    4.586057] AICWFDBG(LOGTRACE)	rwnx_send_msg (106)MM_SET_RF_CALIB_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    4.586061] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:(____ptrval____) 
+<6>[    4.604069] IPv6: ADDRCONF(NETDEV_CHANGE): usb1: link becomes ready
+<5>[    4.736678] random: crng init done
+<5>[    4.736689] random: 7 urandom warning(s) missed due to ratelimiting
+<4>[    5.527341] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x6a 
+<4>[    5.527371] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.527377] AICWFDBG(LOGTRACE)	>>> rwnx_send_get_macaddr_req()
+<4>[    5.527383] AICWFDBG(LOGTRACE)	rwnx_send_msg (116)MM_GET_MAC_ADDR_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.527388] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.527785] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x74 
+<4>[    5.527814] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.527821] AICWFDBG(LOGINFO)	get macaddr: cc:82:7b:33:80:e8
+<4>[    5.527824] AICWFDBG(LOGTRACE)	>>> rwnx_send_reset()
+<4>[    5.527829] AICWFDBG(LOGTRACE)	rwnx_send_msg (1)MM_RESET_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.527833] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.528869] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1 
+<4>[    5.528932] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.528938] AICWFDBG(LOGTRACE)	>>> rwnx_send_version_req()
+<4>[    5.528943] AICWFDBG(LOGTRACE)	rwnx_send_msg (5)MM_VERSION_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.528948] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.529174] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x5 
+<4>[    5.529197] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.529200] AICWFDBG(LOGTRACE)	>>> rwnx_set_vers()
+<4>[    5.529216] AICWFDBG(LOGINFO)	DFS: radar st = 0
+<4>[    5.529220] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_config_req()
+<6>[    5.529231] ieee80211 phy0: HT supp 1, VHT supp 1, HE supp 1
+<4>[    5.529237] AICWFDBG(LOGTRACE)	rwnx_send_msg (5121)ME_CONFIG_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.529241] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.529480] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1401 
+<4>[    5.529498] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.529663] rwnx_reg_notifier Enter
+<4>[    5.529666] AICWFDBG(LOGINFO)	rwnx_reg_notifier
+<4>[    5.529669] AICWFDBG(LOGINFO)	rwnx_radar_set_domain 
+<4>[    5.529673] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_chan_config_req()
+<4>[    5.529680] AICWFDBG(LOGTRACE)	rwnx_send_msg (5123)ME_CHAN_CONFIG_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.529686] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.529991] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1403 
+<4>[    5.530027] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.530137] AICWFDBG(LOGINFO)	getRegdomainFromRwnxDB set ccode:00 
+<4>[    5.530158] AICWFDBG(LOGINFO)	rwnx_get_countrycode_channels support channel:1 2 3 4 5 6 7 8 9 10 11 12 13 14 36 40 44 48 52 56 60 64 100 104 108 112 116 120 124 128 132 136 140 144 149 153 157 161 165 
+<3>[    5.530199] ieee80211 phy0: 
+<3>[    5.530199] *******************************************************
+<3>[    5.530199] ** CAUTION: USING PERMISSIVE CUSTOM REGULATORY RULES **
+<3>[    5.530199] *******************************************************
+<4>[    5.530260] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_chan_config_req()
+<4>[    5.530268] AICWFDBG(LOGTRACE)	rwnx_send_msg (5123)ME_CHAN_CONFIG_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.530274] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.530508] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1403 
+<4>[    5.530529] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.530533] AICWFDBG(LOGTRACE)	>>> rwnx_dbgfs_register()
+<4>[    5.530613] AICWFDBG(LOGINFO)	fw_log_init: ffff800019920000, ffff800019922800
+<4>[    5.530646] AICWFDBG(LOGINFO)	rwnx_interface_add: wlan%d, 2, 10
+<4>[    5.530741] AICWFDBG(LOGINFO)	interface add:cc 82 7b 33 80 e8
+<4>[    5.593842] get_txpwr_max:txpwr_max:18 
+<4>[    5.594038] AICWFDBG(LOGINFO)	New interface create wlan0 
+<4>[    5.594042] aic_btsdio: btsdio_init
+<4>[    5.632931] aic_btsdio: hci0
+<4>[    5.633485] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.633503] aic_btsdio: hci0,btsdio_work
+<4>[    5.633505] aic_btsdio: hci0
+<4>[    5.633515] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.633524] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.633843] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.633958] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.634941] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.634954] aic_btsdio: skb type 4
+<4>[    5.636287] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.636306] aic_btsdio: hci0,btsdio_work
+<4>[    5.636308] aic_btsdio: hci0
+<4>[    5.636320] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.636329] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.636643] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.636664] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.637261] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.637274] aic_btsdio: skb type 4
+<4>[    5.637634] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.637655] aic_btsdio: hci0,btsdio_work
+<4>[    5.637657] aic_btsdio: hci0
+<4>[    5.637669] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.637678] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.637986] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.638009] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.640050] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.640062] aic_btsdio: skb type 4
+<4>[    5.644168] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.644191] aic_btsdio: hci0,btsdio_work
+<4>[    5.644193] aic_btsdio: hci0
+<4>[    5.644206] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.644215] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.644518] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.644538] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.645399] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.645413] aic_btsdio: skb type 4
+<4>[    5.645543] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.645558] aic_btsdio: hci0,btsdio_work
+<4>[    5.645560] aic_btsdio: hci0
+<4>[    5.645569] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.645577] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.645865] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.645888] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.648225] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.648238] aic_btsdio: skb type 4
+<4>[    5.648291] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.648306] aic_btsdio: hci0,btsdio_work
+<4>[    5.648308] aic_btsdio: hci0
+<4>[    5.648316] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.648323] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.648605] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.648624] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.651000] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.651014] aic_btsdio: skb type 4
+<4>[    5.651061] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.651076] aic_btsdio: hci0,btsdio_work
+<4>[    5.651078] aic_btsdio: hci0
+<4>[    5.651086] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.651094] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.651351] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.651370] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.653606] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.653629] aic_btsdio: skb type 4
+<4>[    5.653685] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.653702] aic_btsdio: hci0,btsdio_work
+<4>[    5.653704] aic_btsdio: hci0
+<4>[    5.653713] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.653721] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.653985] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.654125] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.656420] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.656435] aic_btsdio: skb type 4
+<4>[    5.656863] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.656883] aic_btsdio: hci0,btsdio_work
+<4>[    5.656885] aic_btsdio: hci0
+<4>[    5.656898] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.656907] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.657218] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.657240] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.659238] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.659252] aic_btsdio: skb type 4
+<4>[    5.660121] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.660148] aic_btsdio: hci0,btsdio_work
+<4>[    5.660150] aic_btsdio: hci0
+<4>[    5.660167] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.660179] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.660512] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.660536] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.662020] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.662033] aic_btsdio: skb type 4
+<4>[    5.662087] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.662103] aic_btsdio: hci0,btsdio_work
+<4>[    5.662105] aic_btsdio: hci0
+<4>[    5.662114] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.662122] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.662422] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.662630] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.664846] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.664860] aic_btsdio: skb type 4
+<4>[    5.665543] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.665563] aic_btsdio: hci0,btsdio_work
+<4>[    5.665565] aic_btsdio: hci0
+<4>[    5.665577] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.665586] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.665958] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.667585] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.667625] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.667633] aic_btsdio: skb type 4
+<4>[    5.668363] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.668382] aic_btsdio: hci0,btsdio_work
+<4>[    5.668384] aic_btsdio: hci0
+<4>[    5.668396] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.668405] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.668734] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.668756] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.670393] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.670404] aic_btsdio: skb type 4
+<4>[    5.671082] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.671105] aic_btsdio: hci0,btsdio_work
+<4>[    5.671107] aic_btsdio: hci0
+<4>[    5.671120] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.671129] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.671464] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.671484] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.673191] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.673205] aic_btsdio: skb type 4
+<4>[    5.673263] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.673281] aic_btsdio: hci0,btsdio_work
+<4>[    5.673283] aic_btsdio: hci0
+<4>[    5.673291] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.673299] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.673608] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.673998] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.675943] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.675956] aic_btsdio: skb type 4
+<4>[    5.676017] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.676034] aic_btsdio: hci0,btsdio_work
+<4>[    5.676036] aic_btsdio: hci0
+<4>[    5.676045] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.676053] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.676313] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.676483] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.678737] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.678750] aic_btsdio: skb type 4
+<4>[    5.678806] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.678823] aic_btsdio: hci0,btsdio_work
+<4>[    5.678824] aic_btsdio: hci0
+<4>[    5.678834] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.678842] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.679109] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.679127] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.681606] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.681617] aic_btsdio: skb type 4
+<4>[    5.681661] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.681677] aic_btsdio: hci0,btsdio_work
+<4>[    5.681679] aic_btsdio: hci0
+<4>[    5.681687] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.681694] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.681960] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.681978] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.684286] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.684299] aic_btsdio: skb type 4
+<4>[    5.684353] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.684370] aic_btsdio: hci0,btsdio_work
+<4>[    5.684372] aic_btsdio: hci0
+<4>[    5.684381] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.684389] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.684756] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.684775] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.686932] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.686947] aic_btsdio: skb type 4
+<4>[    5.686993] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.687009] aic_btsdio: hci0,btsdio_work
+<4>[    5.687011] aic_btsdio: hci0
+<4>[    5.687020] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.687028] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.687293] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.687312] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.689737] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.689751] aic_btsdio: skb type 4
+<4>[    5.689863] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.689880] aic_btsdio: hci0,btsdio_work
+<4>[    5.689882] aic_btsdio: hci0
+<4>[    5.689891] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.689899] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.690182] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.690202] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.692493] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.692508] aic_btsdio: skb type 4
+<4>[    5.692559] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.692575] aic_btsdio: hci0,btsdio_work
+<4>[    5.692577] aic_btsdio: hci0
+<4>[    5.692586] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.692594] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.692845] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.692863] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.695340] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.695353] aic_btsdio: skb type 4
+<4>[    5.695413] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.695430] aic_btsdio: hci0,btsdio_work
+<4>[    5.695432] aic_btsdio: hci0
+<4>[    5.695442] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.695449] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.695735] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.695753] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.698119] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.698132] aic_btsdio: skb type 4
+<4>[    5.698190] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.698207] aic_btsdio: hci0,btsdio_work
+<4>[    5.698209] aic_btsdio: hci0
+<4>[    5.698217] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.698224] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.698487] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.698501] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.700896] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.700910] aic_btsdio: skb type 4
+<4>[    5.700967] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.700984] aic_btsdio: hci0,btsdio_work
+<4>[    5.700986] aic_btsdio: hci0
+<4>[    5.700996] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.701004] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.701278] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.701299] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.703781] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.703794] aic_btsdio: skb type 4
+<4>[    5.703850] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.703868] aic_btsdio: hci0,btsdio_work
+<4>[    5.703870] aic_btsdio: hci0
+<4>[    5.703878] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.703886] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.704179] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.704198] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.705030] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.705044] aic_btsdio: skb type 4
+<4>[    5.705460] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.705481] aic_btsdio: hci0,btsdio_work
+<4>[    5.705483] aic_btsdio: hci0
+<4>[    5.705495] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.705504] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.705814] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.705835] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.707847] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.707861] aic_btsdio: skb type 4
+<4>[    5.707915] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.707931] aic_btsdio: hci0,btsdio_work
+<4>[    5.707932] aic_btsdio: hci0
+<4>[    5.707941] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.707949] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.708199] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.708215] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.710661] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.710674] aic_btsdio: skb type 4
+<4>[    5.710728] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.710745] aic_btsdio: hci0,btsdio_work
+<4>[    5.710747] aic_btsdio: hci0
+<4>[    5.710756] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.710764] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.711031] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.711050] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.713210] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.713223] aic_btsdio: skb type 4
+<4>[    5.713274] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.713289] aic_btsdio: hci0,btsdio_work
+<4>[    5.713291] aic_btsdio: hci0
+<4>[    5.713300] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.713308] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.713558] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.713576] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.714502] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.714514] aic_btsdio: skb type 4
+<4>[    5.714564] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.714580] aic_btsdio: hci0,btsdio_work
+<4>[    5.714582] aic_btsdio: hci0
+<4>[    5.714590] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.714656] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.714932] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.715136] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.715854] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.715866] aic_btsdio: skb type 4
+<4>[    5.715920] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.715936] aic_btsdio: hci0,btsdio_work
+<4>[    5.715938] aic_btsdio: hci0
+<4>[    5.715947] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.715955] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.716294] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.716349] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.718639] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.718653] aic_btsdio: skb type 4
+<4>[    5.718708] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.718726] aic_btsdio: hci0,btsdio_work
+<4>[    5.718728] aic_btsdio: hci0
+<4>[    5.718737] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.718744] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.719026] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.719046] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.721411] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.721425] aic_btsdio: skb type 4
+<4>[    5.721498] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.721598] aic_btsdio: hci0,btsdio_work
+<4>[    5.721600] aic_btsdio: hci0
+<4>[    5.721611] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.721619] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.721901] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.722056] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.724184] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.724197] aic_btsdio: skb type 4
+<4>[    5.724248] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.724410] aic_btsdio: hci0,btsdio_work
+<4>[    5.724413] aic_btsdio: hci0
+<4>[    5.724423] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.724431] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.724774] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.724958] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.726954] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.726968] aic_btsdio: skb type 4
+<4>[    5.727088] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.727105] aic_btsdio: hci0,btsdio_work
+<4>[    5.727107] aic_btsdio: hci0
+<4>[    5.727117] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.727125] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.727398] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.727494] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.729814] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.729828] aic_btsdio: skb type 4
+<4>[    5.729887] aic_btsdio: hci0,btsdio_send_frame
+<4>[    5.729906] aic_btsdio: hci0,btsdio_work
+<4>[    5.729908] aic_btsdio: hci0
+<4>[    5.729917] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    5.729924] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    5.730231] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    5.730254] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    5.732603] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    5.732615] aic_btsdio: skb type 4
+<3>[    5.815733] [HYN][enter]hyn_ts_init
+<3>[    5.818755] [HYN][enter]hyn_ts_probe
+<6>[    5.818783] [HYN]== Hynitron V2.11 20250217 ==
+<3>[    5.818789] [HYN][enter]hyn_parse_dt
+<6>[    5.818800] [HYN]vdd_ana not config
+<6>[    5.818802] [HYN]vdd_i2c not config
+<6>[    5.818826] [HYN]reset_gpio:55 irq_gpio:44
+<6>[    5.818832] [HYN]pinctrl not config or can't find "ts-active" "ts_suspend"
+<6>[    5.818838] [HYN]dts x_res = 480,y_res = 640,touch-number = 5 swap_xy = 0 reversex = 1 reversey = 1
+<6>[    5.818841] [HYN]key not config
+<3>[    5.818852] [HYN][enter]hyn_power_source_ctrl
+<3>[    5.824739] [HYN][enter]cst7xx_init
+<4>[    6.130474] get_txpwr_max:txpwr_max:18 
+<4>[    6.130533] get_txpwr_max:txpwr_max:18 
+<4>[    6.130949] get_txpwr_max:txpwr_max:18 
+<4>[    6.130985] get_txpwr_max:txpwr_max:18 
+<4>[    6.132352] get_txpwr_max:txpwr_max:18 
+<4>[    6.132448] AICWFDBG(LOGTRACE)	>>> rwnx_open()
+<4>[    6.132452] AICWFDBG(LOGTRACE)	>>> rwnx_send_start()
+<4>[    6.132459] AICWFDBG(LOGTRACE)	rwnx_send_msg (3)MM_START_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    6.132467] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    6.133288] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x3 
+<4>[    6.133318] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    6.133323] AICWFDBG(LOGTRACE)	>>> rwnx_send_coex_req()
+<4>[    6.133329] AICWFDBG(LOGTRACE)	rwnx_send_msg (102)MM_SET_COEX_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    6.133333] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    6.133525] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x66 
+<4>[    6.133539] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    6.133543] AICWFDBG(LOGDEBUG)	rwnx_open rwnx_vif->drv_flags:4
+<4>[    6.133546] AICWFDBG(LOGTRACE)	>>> rwnx_send_add_if()
+<4>[    6.133551] AICWFDBG(LOGTRACE)	rwnx_send_msg (7)MM_ADD_IF_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    6.133555] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    6.133748] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x7 
+<4>[    6.133762] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    6.133765] AICWFDBG(LOGDEBUG)	rwnx_open sta create vif in rwnx_hw->vif_table[0] 
+<4>[    6.133768] AICWFDBG(LOGINFO)	monitor xmit: netif_carrier_on
+<6>[    6.145278] IPv6: ADDRCONF(NETDEV_UP): wlan0: link is not ready
+<4>[    6.382341] rwnx_virtual_interface_add: 10, p2p-dev-wlan0
+<4>[    6.382352] rwnx_virtual_interface_add, ifname=p2p-dev-wlan0, wdev=000000006dc8aa60, vif_idx=1
+<4>[    6.382359] p2p dev addr=cc 82 7b 33 80 e9
+<4>[    6.382370] get_txpwr_max:txpwr_max:18 
+<4>[    6.382376] get_txpwr_max:txpwr_max:18 
+<4>[    6.474781] get_txpwr_max:txpwr_max:18 
+<4>[    6.475237] get_txpwr_max:txpwr_max:18 
+<4>[    6.475285] get_txpwr_max:txpwr_max:18 
+<4>[    6.475354] get_txpwr_max:txpwr_max:18 
+<4>[    6.476181] get_txpwr_max:txpwr_max:18 
+<4>[    6.476315] get_txpwr_max:txpwr_max:18 
+<4>[    6.476355] P2P interface started
+<4>[    6.500064] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_scan()
+<4>[    6.500071] AICWFDBG(LOGTRACE)	>>> rwnx_send_scanu_req()
+<4>[    6.500083] AICWFDBG(LOGTRACE)	rwnx_send_msg (4104)SCANU_VENDOR_IE_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    6.500093] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    6.500364] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1008 
+<4>[    6.500387] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    6.500393] AICWFDBG(LOGDEBUG)	scan channel:1(2412) 
+<4>[    6.500395] AICWFDBG(LOGDEBUG)	scan channel:2(2417) 
+<4>[    6.500398] AICWFDBG(LOGDEBUG)	scan channel:3(2422) 
+<4>[    6.500400] AICWFDBG(LOGDEBUG)	scan channel:4(2427) 
+<4>[    6.500402] AICWFDBG(LOGDEBUG)	scan channel:5(2432) 
+<4>[    6.500405] AICWFDBG(LOGDEBUG)	scan channel:6(2437) 
+<4>[    6.500407] AICWFDBG(LOGDEBUG)	scan channel:7(2442) 
+<4>[    6.500410] AICWFDBG(LOGDEBUG)	scan channel:8(2447) 
+<4>[    6.500412] AICWFDBG(LOGDEBUG)	scan channel:9(2452) 
+<4>[    6.500414] AICWFDBG(LOGDEBUG)	scan channel:10(2457) 
+<4>[    6.500417] AICWFDBG(LOGDEBUG)	scan channel:11(2462) 
+<4>[    6.500419] AICWFDBG(LOGDEBUG)	scan channel:12(2467) 
+<4>[    6.500421] AICWFDBG(LOGDEBUG)	scan channel:13(2472) 
+<4>[    6.500424] AICWFDBG(LOGDEBUG)	scan channel:14(2484) 
+<4>[    6.500426] AICWFDBG(LOGDEBUG)	scan channel:36(5180) 
+<4>[    6.500428] AICWFDBG(LOGDEBUG)	scan channel:40(5200) 
+<4>[    6.500430] AICWFDBG(LOGDEBUG)	scan channel:44(5220) 
+<4>[    6.500433] AICWFDBG(LOGDEBUG)	scan channel:48(5240) 
+<4>[    6.500435] AICWFDBG(LOGDEBUG)	scan channel:52(5260) 
+<4>[    6.500438] AICWFDBG(LOGDEBUG)	scan channel:56(5280) 
+<4>[    6.500440] AICWFDBG(LOGDEBUG)	scan channel:60(5300) 
+<4>[    6.500442] AICWFDBG(LOGDEBUG)	scan channel:64(5320) 
+<4>[    6.500445] AICWFDBG(LOGDEBUG)	scan channel:100(5500) 
+<4>[    6.500447] AICWFDBG(LOGDEBUG)	scan channel:104(5520) 
+<4>[    6.500449] AICWFDBG(LOGDEBUG)	scan channel:108(5540) 
+<4>[    6.500451] AICWFDBG(LOGDEBUG)	scan channel:112(5560) 
+<4>[    6.500454] AICWFDBG(LOGDEBUG)	scan channel:116(5580) 
+<4>[    6.500456] AICWFDBG(LOGDEBUG)	scan channel:120(5600) 
+<4>[    6.500458] AICWFDBG(LOGDEBUG)	scan channel:124(5620) 
+<4>[    6.500460] AICWFDBG(LOGDEBUG)	scan channel:128(5640) 
+<4>[    6.500462] AICWFDBG(LOGDEBUG)	scan channel:132(5660) 
+<4>[    6.500465] AICWFDBG(LOGDEBUG)	scan channel:136(5680) 
+<4>[    6.500467] AICWFDBG(LOGDEBUG)	scan channel:140(5700) 
+<4>[    6.500469] AICWFDBG(LOGDEBUG)	scan channel:144(5720) 
+<4>[    6.500472] AICWFDBG(LOGDEBUG)	scan channel:149(5745) 
+<4>[    6.500474] AICWFDBG(LOGDEBUG)	scan channel:153(5765) 
+<4>[    6.500476] AICWFDBG(LOGDEBUG)	scan channel:157(5785) 
+<4>[    6.500478] AICWFDBG(LOGDEBUG)	scan channel:161(5805) 
+<4>[    6.500481] AICWFDBG(LOGDEBUG)	scan channel:165(5825) 
+<4>[    6.500485] AICWFDBG(LOGTRACE)	rwnx_send_msg (4105)SCANU_START_CFM_ADDTIONAL reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    6.500490] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    6.500683] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1009 
+<4>[    6.500700] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    6.555827] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<6>[    6.587785] [HYN]IC_info fw_project_id:0000 ictype:0013 fw_ver:11 checksum:0xcdc2
+<6>[    6.587900] [HYN]Bin_info fw_project_id:0000 ictype:0013 fw_ver:10 checksum:0x40b
+<4>[    6.590865] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<3>[    6.599677] [HYN][enter]hyn_input_dev_init
+<6>[    6.599898] input: hyn_ts as /devices/platform/soc/4851000.i2c/i2c-1/1-006a/input/input1
+<4>[    6.625865] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<6>[    6.635057] [HYN]fb_notif_register
+<6>[    6.635094] [HYN]sys_node creat success ,GKI version is [disable]
+<6>[    6.635477] [HYN]hyn_tool_dev register sucess
+<6>[    6.635504] [HYN]apk node creat success
+<3>[    6.635507] [HYN][enter]hyn_proximity_int
+<4>[    6.637212] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[    6.660914] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    6.677045] cw2015 1-0062: No monitored battery, some properties will be missing
+<4>[    6.695916] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<6>[    6.715322] rtc-pcf8563 1-0051: rtc core: registered rtc-pcf8563 as rtc0
+<4>[    6.750949] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    6.757979] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[    6.767165] ax_sys: loading out-of-tree module taints kernel.
+<4>[    6.785960] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    6.820994] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    6.856022] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    6.891060] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    6.927118] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[    6.946055] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    6.981067] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.036106] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.071165] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.126200] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.128793] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[    7.161214] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.216217] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.218313] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[    7.251277] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.286268] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.321303] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.338388] aic_btsdio: hci0,btsdio_send_frame
+<4>[    7.338411] aic_btsdio: hci0,btsdio_work
+<4>[    7.338413] aic_btsdio: hci0
+<4>[    7.338425] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    7.338434] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    7.338753] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    7.338799] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    7.338830] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    7.338838] aic_btsdio: skb type 4
+<4>[    7.338893] aic_btsdio: hci0,btsdio_send_frame
+<4>[    7.338913] aic_btsdio: hci0,btsdio_work
+<4>[    7.338915] aic_btsdio: hci0
+<4>[    7.338923] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    7.338929] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    7.339180] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    7.339196] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    7.339255] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    7.339261] aic_btsdio: skb type 4
+<4>[    7.339298] aic_btsdio: hci0,btsdio_send_frame
+<4>[    7.339312] aic_btsdio: hci0,btsdio_work
+<4>[    7.339314] aic_btsdio: hci0
+<4>[    7.339321] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    7.339326] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    7.339570] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    7.339586] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    7.339644] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    7.339650] aic_btsdio: skb type 4
+<4>[    7.339686] aic_btsdio: hci0,btsdio_send_frame
+<4>[    7.339701] aic_btsdio: hci0,btsdio_work
+<4>[    7.339703] aic_btsdio: hci0
+<4>[    7.339710] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    7.339715] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    7.339960] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    7.339976] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    7.340034] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    7.340039] aic_btsdio: skb type 4
+<4>[    7.340079] aic_btsdio: hci0,btsdio_send_frame
+<4>[    7.340094] aic_btsdio: hci0,btsdio_work
+<4>[    7.340096] aic_btsdio: hci0
+<4>[    7.340103] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    7.340108] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    7.340358] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    7.340374] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    7.340436] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    7.340442] aic_btsdio: skb type 4
+<4>[    7.340477] aic_btsdio: hci0,btsdio_send_frame
+<4>[    7.340490] aic_btsdio: hci0,btsdio_work
+<4>[    7.340492] aic_btsdio: hci0
+<4>[    7.340498] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    7.340504] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    7.340751] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    7.340796] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    7.340832] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    7.340838] aic_btsdio: skb type 4
+<4>[    7.340872] aic_btsdio: hci0,btsdio_send_frame
+<4>[    7.340887] aic_btsdio: hci0,btsdio_work
+<4>[    7.340889] aic_btsdio: hci0
+<4>[    7.340896] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    7.340901] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    7.341146] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    7.341163] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    7.341220] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    7.341226] aic_btsdio: skb type 4
+<4>[    7.341264] aic_btsdio: hci0,btsdio_send_frame
+<4>[    7.341278] aic_btsdio: hci0,btsdio_work
+<4>[    7.341280] aic_btsdio: hci0
+<4>[    7.341287] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    7.341292] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    7.341534] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    7.341550] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    7.341630] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    7.341637] aic_btsdio: skb type 4
+<4>[    7.341682] aic_btsdio: hci0,btsdio_send_frame
+<4>[    7.341737] aic_btsdio: hci0,btsdio_work
+<4>[    7.341739] aic_btsdio: hci0
+<4>[    7.341746] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    7.341751] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    7.342021] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    7.342038] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    7.342094] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    7.342099] aic_btsdio: skb type 4
+<4>[    7.342310] aic_btsdio: hci0,btsdio_send_frame
+<4>[    7.342328] aic_btsdio: hci0,btsdio_work
+<4>[    7.342330] aic_btsdio: hci0
+<4>[    7.342340] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    7.342347] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    7.342636] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    7.342655] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    7.342720] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    7.342726] aic_btsdio: skb type 4
+<4>[    7.343153] aic_btsdio: hci0,btsdio_send_frame
+<4>[    7.343175] aic_btsdio: hci0,btsdio_work
+<4>[    7.343177] aic_btsdio: hci0
+<4>[    7.343189] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    7.343198] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    7.343497] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    7.343515] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    7.343573] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    7.343579] aic_btsdio: skb type 4
+<4>[    7.344488] aic_btsdio: hci0,btsdio_send_frame
+<4>[    7.344513] aic_btsdio: hci0,btsdio_work
+<4>[    7.344515] aic_btsdio: hci0
+<4>[    7.344526] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    7.344536] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    7.344875] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    7.344891] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    7.344957] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    7.344962] aic_btsdio: skb type 4
+<4>[    7.344995] aic_btsdio: hci0,btsdio_send_frame
+<4>[    7.345009] aic_btsdio: hci0,btsdio_work
+<4>[    7.345011] aic_btsdio: hci0
+<4>[    7.345018] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    7.345023] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    7.345260] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    7.345296] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    7.345338] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    7.345344] aic_btsdio: skb type 4
+<4>[    7.345389] aic_btsdio: hci0,btsdio_send_frame
+<4>[    7.345658] aic_btsdio: hci0,btsdio_work
+<4>[    7.345662] aic_btsdio: hci0
+<4>[    7.345671] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    7.345679] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    7.345992] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    7.346017] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    7.346067] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    7.346074] aic_btsdio: skb type 4
+<4>[    7.356306] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.391331] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.426371] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.461359] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<6>[    7.464523] [drm] register display0 done
+<6>[    7.485455] [drm] vfb0 is_cursor:0 screen_base = 0xffff00000f000000, smem_start = 0x6002c000 xres:480 yres:640
+<6>[    7.485761] [drm] ax_vfb_register done, ret = 0
+<6>[    7.486752] [drm] vfb2 is_cursor:1 screen_base = 0xffff00000ecf0000, smem_start = 0x60284000 xres:64 yres:64
+<6>[    7.487049] [drm] ax_vfb_register done, ret = 0
+<4>[    7.496396] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.531432] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.566436] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.601445] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.636459] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.671508] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.706532] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.741542] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.764099] aic_btsdio: hci0,btsdio_send_frame
+<4>[    7.764124] aic_btsdio: hci0,btsdio_work
+<4>[    7.764126] aic_btsdio: hci0
+<4>[    7.764139] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    7.764149] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    7.764460] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    7.764479] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    7.764532] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    7.764536] aic_btsdio: skb type 4
+<4>[    7.764582] aic_btsdio: hci0,btsdio_send_frame
+<4>[    7.764663] aic_btsdio: hci0,btsdio_work
+<4>[    7.764671] aic_btsdio: hci0
+<4>[    7.764682] AICWFDBG(LOGTRACE)	rwnx_send_msg (3089)unknown reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    7.764689] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    7.764961] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc11 
+<4>[    7.764979] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    7.765033] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0xc12 
+<4>[    7.765040] aic_btsdio: skb type 4
+<4>[    7.776532] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.811580] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.846586] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.901617] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    7.956873] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    8.011692] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    8.046711] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    8.046726] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1001 
+<4>[    8.046729] AICWFDBG(LOGTRACE)	>>> rwnx_rx_scanu_start_cfm()
+<4>[    8.054513] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_connect()
+<4>[    8.054527] AICWFDBG(LOGDEBUG)	rwnx_set_conn_state drv_conn_state:00000000e77cf03f RWNX_DRV_STATUS_DISCONNECTED --> RWNX_DRV_STATUS_CONNECTING 
+<4>[    8.054530] AICWFDBG(LOGTRACE)	>>> rwnx_send_sm_connect_req()
+<4>[    8.054538] rwnx_send_sm_connect_req drv_vif_index:0 connect to TP-LINK_FB28(12) channel:2437 auth_type:0
+<4>[    8.054544] AICWFDBG(LOGTRACE)	rwnx_send_msg (6145)SM_CONNECT_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    8.054550] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    8.055007] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1801 
+<4>[    8.056752] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    8.073767] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[    8.073779] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[    8.402417] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[    8.438985] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1802 
+<4>[    8.438994] AICWFDBG(LOGTRACE)	>>> rwnx_rx_sm_connect_ind()
+<4>[    8.438997] AICWFDBG(LOGINFO)	rwnx_rx_sm_connect_ind ind->status_code:0 
+<4>[    8.439017] AICWFDBG(LOGINFO)	rwnx_rx_sm_connect_ind ind->roamed:0 ind->status_code:0 rwnx_vif->drv_conn_state:2
+<4>[    8.439039] AICWFDBG(LOGDEBUG)	rwnx_set_conn_state drv_conn_state:00000000e77cf03f RWNX_DRV_STATUS_CONNECTING --> RWNX_DRV_STATUS_CONNECTED 
+<4>[    8.439042] AICWFDBG(LOGINFO)	rwnx_rx_sm_connect_ind cfg80211_connect_result pass, rwnx_vif->drv_conn_state:3
+<4>[    8.443992] AICWFDBG(LOGINFO)	need cfm ethertype:    8e88,user_idx=1, skb=00000000380c477e
+<4>[    8.446173] AICWFDBG(LOGINFO)	sdio_host_tx_cfm_handler:used_idx=0, 0x00000000605f79cf, status=9
+<4>[    8.457264] AICWFDBG(LOGINFO)	need cfm ethertype:    8e88,user_idx=2, skb=00000000e0f0a6ad
+<4>[    8.457480] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_add_key()
+<4>[    8.457486] AICWFDBG(LOGTRACE)	>>> rwnx_send_key_add()
+<4>[    8.457493] AICWFDBG(LOGTRACE)	rwnx_send_key_add: sta_idx:0 key_idx:0 inst_nbr:0 cipher:2 key_len:16
+<7>[    8.457501] key: 00000000: 11 96 e0 e5 1e e5 2b 58 cd 9c 5d c5 b2 b1 b4 6d  ......+X..]....m
+<4>[    8.457507] AICWFDBG(LOGTRACE)	rwnx_send_msg (37)MM_KEY_ADD_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    8.457515] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    8.459695] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x25 
+<4>[    8.459729] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[    8.460156] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_add_key()
+<4>[    8.460161] AICWFDBG(LOGTRACE)	>>> rwnx_send_key_add()
+<4>[    8.460170] AICWFDBG(LOGTRACE)	rwnx_send_key_add: sta_idx:255 key_idx:2 inst_nbr:0 cipher:2 key_len:16
+<7>[    8.460178] key: 00000000: f1 bc 11 e4 13 d4 27 d1 6b 0e 64 26 8f f1 6e b0  ......'.k.d&..n.
+<4>[    8.460183] AICWFDBG(LOGTRACE)	rwnx_send_msg (37)MM_KEY_ADD_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    8.460191] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    8.460449] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x25 
+<4>[    8.460530] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<6>[    8.460772] IPv6: ADDRCONF(NETDEV_CHANGE): wlan0: link becomes ready
+<4>[    8.461297] AICWFDBG(LOGINFO)	sdio_host_tx_cfm_handler:used_idx=1, 0x00000000605f79cf, status=9
+<4>[    8.463044] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_set_control_port_req()
+<4>[    8.463059] AICWFDBG(LOGTRACE)	rwnx_send_msg (5125)ME_SET_CONTROL_PORT_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    8.463068] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    8.463323] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1405 
+<4>[    8.463343] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<6>[    8.672399] [drm] mode: 0:"480x640@59" 59 24750 480 510 558 588 640 670 680 710 0x40 0x4
+<6>[    8.672409] [drm] adj_mode: 0:"480x640@59" 59 24750 480 510 558 588 640 670 680 710 0x40 0x5
+<6>[    8.672414] [drm] cdns_dsi_mode2cfg nlanes = 2, dsi_hss_hsa_hse_hbp = 234 dsi_htotal:1764
+<6>[    8.672419] [drm] cdns_dsi_get_dphy_cfg dpi_htotal: 588, dpi_bpp: 24, dpi_hz: 24750000, dsi_htotal = 1764, dsi_nlanes = 2
+<6>[    8.672421] [drm] cdns_dsi_mode2cfg dsi_hfp_ext = 0
+<6>[    8.672425] [drm] cdns_dsi_mode2cfg dsi hfp = 84, hsa = 130, hbp = 78, hact = 1440, htotal = 1764
+<6>[    8.672427] [drm] ax_mipi_drm_mode_valid done
+<6>[    8.672433] [drm] ax_dsi_encoder_mode_set bpp = 24, nlanes = 2, lane_bps = 297000000
+<6>[    8.672480] panel_simple_prepare pull reset pin
+<6>[    8.672618] [drm] dsi_dphy_config enter, lanes = 2, lane_bps = 297000000
+<6>[    8.672662] [drm] dsi_dphy_config expected_lane_bps = 297000000, actual_lane_bps = 297000000
+<6>[    8.672826] [drm] cdns_dsi_mode2cfg nlanes = 2, dsi_hss_hsa_hse_hbp = 234 dsi_htotal:1764
+<6>[    8.672830] [drm] cdns_dsi_get_dphy_cfg dpi_htotal: 588, dpi_bpp: 24, dpi_hz: 24750000, dsi_htotal = 1764, dsi_nlanes = 2
+<6>[    8.672832] [drm] cdns_dsi_mode2cfg dsi_hfp_ext = 0
+<6>[    8.672835] [drm] cdns_dsi_mode2cfg dsi hfp = 84, hsa = 130, hbp = 78, hact = 1440, htotal = 1764
+<6>[    8.672842] [drm] cdns_dsi_bridge_enable lane_bps = 297000000, tx_byte_period = 26
+<7>[    8.672960] send success, cmd: 39 3c 06 ff 77 01 00 00 13
+<7>[    8.735321] send success, cmd: 15 00 02 ef 08
+<7>[    8.735335] send success, cmd: 39 00 06 ff 77 01 00 00 10
+<7>[    8.735344] send success, cmd: 39 00 03 c0 4f 00
+<7>[    8.735353] send success, cmd: 39 00 03 c1 10 0c
+<7>[    8.735361] send success, cmd: 39 00 03 c2 01 14
+<7>[    8.735376] send success, cmd: 15 00 02 cc 10
+<7>[    8.735414] send success, cmd: 39 00 11 b0 00 0b 13 0d 10 07 02 08 07 1f 04 11
+<7>[    8.735416] send success, cmd: 0f 28 2f 1f
+<7>[    8.735452] send success, cmd: 39 00 11 b1 00 0c 13 0c 10 05 02 08 08 1e 05 13
+<7>[    8.735454] send success, cmd: 11 27 30 1f
+<7>[    8.735471] send success, cmd: 39 00 06 ff 77 01 00 00 11
+<7>[    8.735480] send success, cmd: 15 00 02 b0 4d
+<7>[    8.735488] send success, cmd: 15 00 02 b1 6a
+<7>[    8.735497] send success, cmd: 15 00 02 b2 87
+<7>[    8.735505] send success, cmd: 15 00 02 b3 80
+<7>[    8.735513] send success, cmd: 15 00 02 b5 45
+<7>[    8.735521] send success, cmd: 15 00 02 b7 85
+<7>[    8.735530] send success, cmd: 15 00 02 b8 20
+<7>[    8.735538] send success, cmd: 15 00 02 c1 78
+<7>[    8.735546] send success, cmd: 15 00 02 c2 78
+<7>[    8.735555] send success, cmd: 15 64 02 d0 88
+<4>[    8.765841] AICWFDBG(LOGINFO)	paired=fac04, should=fac04
+<4>[    8.765849] AICWFDBG(LOGTRACE)	>>> rwnx_send_arpoffload_en_req()
+<4>[    8.765858] AICWFDBG(LOGTRACE)	rwnx_send_msg (98)MM_SET_ARPOFFLOAD_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[    8.765865] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[    8.765915] AICWFDBG(LOGTRACE)	>>> cmd_mgr_task_process()
+<4>[    8.766140] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x62 
+<4>[    8.766160] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<7>[    8.838406] send success, cmd: 39 00 04 e0 00 00 02
+<7>[    8.838421] send success, cmd: 39 00 0c e1 04 b0 06 b0 05 b0 07 b0 00 44 44
+<7>[    8.838453] send success, cmd: 39 00 0d e2 20 20 44 44 96 a0 00 00 96 a0 00 00
+<7>[    8.838468] send success, cmd: 39 00 05 e3 00 00 22 22
+<7>[    8.838477] send success, cmd: 39 00 03 e4 44 44
+<7>[    8.838522] send success, cmd: 39 00 11 e5 0c 90 b0 a0 0e 92 b0 a0 08 8c b0 a0
+<7>[    8.838525] send success, cmd: 0a 8e b0 a0
+<7>[    8.838540] send success, cmd: 39 00 05 e6 00 00 22 22
+<7>[    8.838549] send success, cmd: 39 00 03 e7 44 44
+<7>[    8.838595] send success, cmd: 39 00 11 e8 0d 91 b0 a0 0f 93 b0 a0 09 8d b0 a0
+<7>[    8.838597] send success, cmd: 0b 8f b0 a0
+<7>[    8.838606] send success, cmd: 39 00 03 e9 36 00
+<7>[    8.838629] send success, cmd: 39 00 08 eb 00 00 e4 e4 44 88 40
+<7>[    8.838673] send success, cmd: 39 00 11 ed f1 b2 ac 0f 67 45 ff ff ff ff 54 76
+<7>[    8.838675] send success, cmd: f0 ca 2b 1f
+<7>[    8.838692] send success, cmd: 39 00 07 ef 10 0d 04 08 3f 1f
+<7>[    8.838714] send success, cmd: 39 00 06 ff 77 01 00 00 13
+<7>[    8.838727] send success, cmd: 39 00 03 e8 00 0e
+<7>[    8.838750] send success, cmd: 39 00 06 ff 77 01 00 00 00
+<7>[    8.838759] send success, cmd: 05 78 01 11
+<7>[    8.961625] send success, cmd: 39 00 06 ff 77 01 00 00 13
+<7>[    8.961639] send success, cmd: 39 0a 04 11 e8 00 0c
+<4>[    8.969740] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x140b 
+<4>[    8.969748] AICWFDBG(LOGTRACE)	>>> rwnx_rx_me_tx_credits_update_ind()
+<7>[    8.971709] send success, cmd: 39 00 03 e8 00 00
+<7>[    8.971721] send success, cmd: 39 00 06 ff 77 01 00 00 00
+<7>[    8.971730] send success, cmd: 15 00 02 36 10
+<7>[    8.971739] send success, cmd: 05 14 01 29
+<4>[    9.308095] AICWFDBG(LOGINFO)	reord_init_sta:cc:82:7b:33:80:e8
+<4>[    9.495525] AICWFDBG(LOGINFO)	flush:tid=7
+<4>[    9.962925] AICWFDBG(LOGDEBUG)	rwnx_rxdataind_aicwf is amsdu pkt pull_len:42 cc 82 f8
+<4>[   10.073652] AICWFDBG(LOGDEBUG)	rwnx_rxdataind_aicwf is amsdu pkt pull_len:42 cc 82 f8
+<4>[   10.146723] AICWFDBG(LOGDEBUG)	rwnx_rxdataind_aicwf is amsdu pkt pull_len:42 cc 82 f8
+<4>[   10.900117] AICWFDBG(LOGINFO)	flush:tid=6
+<4>[   37.151656] AICWFDBG(LOGDEBUG)	rwnx_rxdataind_aicwf is amsdu pkt pull_len:42 cc 82 f8
+<4>[  180.629589] AICWFDBG(LOGDEBUG)	rwnx_rxdataind_aicwf is amsdu pkt pull_len:42 cc 82 1c
+<4>[  308.442832] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_scan()
+<4>[  308.442839] AICWFDBG(LOGTRACE)	>>> rwnx_send_scanu_req()
+<4>[  308.442849] AICWFDBG(LOGDEBUG)	scan channel:1(2412) 
+<4>[  308.442852] AICWFDBG(LOGDEBUG)	scan channel:2(2417) 
+<4>[  308.442854] AICWFDBG(LOGDEBUG)	scan channel:3(2422) 
+<4>[  308.442856] AICWFDBG(LOGDEBUG)	scan channel:4(2427) 
+<4>[  308.442858] AICWFDBG(LOGDEBUG)	scan channel:5(2432) 
+<4>[  308.442860] AICWFDBG(LOGDEBUG)	scan channel:6(2437) 
+<4>[  308.442863] AICWFDBG(LOGDEBUG)	scan channel:7(2442) 
+<4>[  308.442865] AICWFDBG(LOGDEBUG)	scan channel:8(2447) 
+<4>[  308.442867] AICWFDBG(LOGDEBUG)	scan channel:9(2452) 
+<4>[  308.442872] AICWFDBG(LOGTRACE)	rwnx_send_msg (4105)SCANU_START_CFM_ADDTIONAL reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[  308.442882] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[  308.443123] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1009 
+<4>[  308.443142] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[  308.473222] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  308.528240] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  308.528419] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  308.558287] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  308.593291] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  308.593471] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  308.601665] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  308.623385] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  308.658358] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  308.658556] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  308.688379] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  308.723392] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  308.723576] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  308.753441] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  308.774412] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  308.780446] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  308.788530] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  308.788625] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  308.805135] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  308.818503] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  308.835547] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  308.870657] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  308.873493] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  308.873680] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  308.913041] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  308.948041] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  308.948227] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  308.978081] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  309.013104] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  309.013274] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  309.043146] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  309.078144] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  309.078211] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1001 
+<4>[  309.078214] AICWFDBG(LOGTRACE)	>>> rwnx_rx_scanu_start_cfm()
+<4>[  309.078351] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  309.079722] AICWFDBG(LOGDEBUG)	mgmt xmit d0 0 
+<4>[  309.079739] AICWFDBG(LOGINFO)	need cfm mgmt:d0,user_idx=3, skb=00000000fb57c55a
+<4>[  309.083679] AICWFDBG(LOGINFO)	sdio_host_tx_cfm_handler:used_idx=2, 0x00000000605f79cf, status=9
+<4>[  309.083689] AICWFDBG(LOGDEBUG)	done=1 retry_required=0 sw_retry_required=0 acknowledged=1
+<4>[  608.456052] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_scan()
+<4>[  608.456059] AICWFDBG(LOGTRACE)	>>> rwnx_send_scanu_req()
+<4>[  608.456068] AICWFDBG(LOGDEBUG)	scan channel:1(2412) 
+<4>[  608.456070] AICWFDBG(LOGDEBUG)	scan channel:2(2417) 
+<4>[  608.456072] AICWFDBG(LOGDEBUG)	scan channel:3(2422) 
+<4>[  608.456075] AICWFDBG(LOGDEBUG)	scan channel:4(2427) 
+<4>[  608.456077] AICWFDBG(LOGDEBUG)	scan channel:5(2432) 
+<4>[  608.456079] AICWFDBG(LOGDEBUG)	scan channel:6(2437) 
+<4>[  608.456081] AICWFDBG(LOGDEBUG)	scan channel:7(2442) 
+<4>[  608.456083] AICWFDBG(LOGDEBUG)	scan channel:8(2447) 
+<4>[  608.456085] AICWFDBG(LOGDEBUG)	scan channel:9(2452) 
+<4>[  608.456091] AICWFDBG(LOGTRACE)	rwnx_send_msg (4105)SCANU_START_CFM_ADDTIONAL reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[  608.456100] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[  608.456364] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1009 
+<4>[  608.456377] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[  608.486474] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  608.541502] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  608.541670] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  608.571557] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  608.606552] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  608.606726] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  608.636620] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  608.671635] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  608.671779] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  608.701646] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  608.711443] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  608.714064] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  608.736646] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  608.736824] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  608.746779] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  608.766689] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  608.801695] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  608.801875] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  608.831757] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  608.845047] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  608.849065] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  608.886750] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  608.886932] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  608.916801] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  608.927538] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  608.951463] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  608.951836] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  608.951993] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  608.981859] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  609.001047] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  609.016877] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  609.017036] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  609.046896] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  609.055531] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  609.081920] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  609.081991] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1001 
+<4>[  609.081995] AICWFDBG(LOGTRACE)	>>> rwnx_rx_scanu_start_cfm()
+<4>[  609.082109] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  609.083100] AICWFDBG(LOGDEBUG)	mgmt xmit d0 0 
+<4>[  609.083116] AICWFDBG(LOGINFO)	need cfm mgmt:d0,user_idx=4, skb=00000000e0bbb09e
+<4>[  609.084205] AICWFDBG(LOGINFO)	sdio_host_tx_cfm_handler:used_idx=3, 0x00000000605f79cf, status=9
+<4>[  609.084213] AICWFDBG(LOGDEBUG)	done=1 retry_required=0 sw_retry_required=0 acknowledged=1
+<4>[  885.617425] AICWFDBG(LOGDEBUG)	rwnx_rxdataind_aicwf is amsdu pkt pull_len:42 cc 82 1c
+<4>[  887.682002] AICWFDBG(LOGDEBUG)	rwnx_rxdataind_aicwf is amsdu pkt pull_len:42 cc 82 1c
+<4>[  908.451928] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_scan()
+<4>[  908.451935] AICWFDBG(LOGTRACE)	>>> rwnx_send_scanu_req()
+<4>[  908.451944] AICWFDBG(LOGDEBUG)	scan channel:1(2412) 
+<4>[  908.451946] AICWFDBG(LOGDEBUG)	scan channel:2(2417) 
+<4>[  908.451949] AICWFDBG(LOGDEBUG)	scan channel:3(2422) 
+<4>[  908.451951] AICWFDBG(LOGDEBUG)	scan channel:4(2427) 
+<4>[  908.451953] AICWFDBG(LOGDEBUG)	scan channel:5(2432) 
+<4>[  908.451955] AICWFDBG(LOGDEBUG)	scan channel:6(2437) 
+<4>[  908.451958] AICWFDBG(LOGDEBUG)	scan channel:7(2442) 
+<4>[  908.451960] AICWFDBG(LOGDEBUG)	scan channel:8(2447) 
+<4>[  908.451962] AICWFDBG(LOGDEBUG)	scan channel:9(2452) 
+<4>[  908.451968] AICWFDBG(LOGTRACE)	rwnx_send_msg (4105)SCANU_START_CFM_ADDTIONAL reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[  908.451977] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[  908.452209] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1009 
+<4>[  908.452223] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[  908.482273] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  908.487854] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  908.543052] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  908.543116] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  908.572967] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  908.607973] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  908.608157] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  908.638019] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  908.673029] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  908.673208] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  908.687084] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  908.703159] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  908.738086] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  908.738261] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  908.768115] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  908.790010] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  908.803126] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  908.803310] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  908.833175] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  908.853798] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  908.860483] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  908.869884] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  908.891743] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  908.891897] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  908.892095] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[  908.921753] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  908.956773] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  908.956942] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  908.986841] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  909.021887] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  909.022001] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  909.051868] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[  909.086864] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[  909.086927] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1001 
+<4>[  909.086931] AICWFDBG(LOGTRACE)	>>> rwnx_rx_scanu_start_cfm()
+<4>[  909.087070] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[  909.087711] AICWFDBG(LOGDEBUG)	mgmt xmit d0 0 
+<4>[  909.087726] AICWFDBG(LOGINFO)	need cfm mgmt:d0,user_idx=5, skb=00000000bf89ccba
+<4>[  909.090219] AICWFDBG(LOGINFO)	sdio_host_tx_cfm_handler:used_idx=4, 0x00000000605f79cf, status=9
+<4>[  909.090228] AICWFDBG(LOGDEBUG)	done=1 retry_required=0 sw_retry_required=0 acknowledged=1
+<4>[  966.745467] AICWFDBG(LOGDEBUG)	rwnx_rxdataind_aicwf is amsdu pkt pull_len:42 cc 82 1c
+<4>[  980.166030] AICWFDBG(LOGDEBUG)	rwnx_rxdataind_aicwf is amsdu pkt pull_len:42 cc 82 1c
+<4>[  980.176106] AICWFDBG(LOGDEBUG)	rwnx_rxdataind_aicwf is amsdu pkt pull_len:42 cc 82 1c
+<4>[ 1208.461621] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_scan()
+<4>[ 1208.461628] AICWFDBG(LOGTRACE)	>>> rwnx_send_scanu_req()
+<4>[ 1208.461638] AICWFDBG(LOGDEBUG)	scan channel:1(2412) 
+<4>[ 1208.461640] AICWFDBG(LOGDEBUG)	scan channel:2(2417) 
+<4>[ 1208.461643] AICWFDBG(LOGDEBUG)	scan channel:3(2422) 
+<4>[ 1208.461645] AICWFDBG(LOGDEBUG)	scan channel:4(2427) 
+<4>[ 1208.461647] AICWFDBG(LOGDEBUG)	scan channel:5(2432) 
+<4>[ 1208.461649] AICWFDBG(LOGDEBUG)	scan channel:6(2437) 
+<4>[ 1208.461652] AICWFDBG(LOGDEBUG)	scan channel:7(2442) 
+<4>[ 1208.461654] AICWFDBG(LOGDEBUG)	scan channel:8(2447) 
+<4>[ 1208.461656] AICWFDBG(LOGDEBUG)	scan channel:9(2452) 
+<4>[ 1208.461662] AICWFDBG(LOGTRACE)	rwnx_send_msg (4105)SCANU_START_CFM_ADDTIONAL reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+<4>[ 1208.461672] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000594a500b 
+<4>[ 1208.461900] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1009 
+<4>[ 1208.461915] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000594a500b 
+<4>[ 1208.492010] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[ 1208.547025] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[ 1208.547210] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[ 1208.577077] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[ 1208.612094] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[ 1208.612258] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[ 1208.642168] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[ 1208.677158] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[ 1208.677317] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[ 1208.707176] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[ 1208.742176] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[ 1208.742359] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[ 1208.772240] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[ 1208.807300] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[ 1208.807423] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[ 1208.833001] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[ 1208.838645] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[ 1208.893598] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[ 1208.893787] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[ 1208.923653] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[ 1208.935350] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[ 1208.958681] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[ 1208.958870] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[ 1208.988697] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[ 1209.023702] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[ 1209.023881] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[ 1209.038226] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1004 
+<4>[ 1209.053756] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x45 
+<4>[ 1209.090743] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x4f 
+<4>[ 1209.090805] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x1001 
+<4>[ 1209.090808] AICWFDBG(LOGTRACE)	>>> rwnx_rx_scanu_start_cfm()
+<4>[ 1209.090946] AICWFDBG(LOGDEBUG)	rwnx_rx_handle_msg msg->id:0x44 
+<4>[ 1209.091923] AICWFDBG(LOGDEBUG)	mgmt xmit d0 0 
+<4>[ 1209.091941] AICWFDBG(LOGINFO)	need cfm mgmt:d0,user_idx=6, skb=00000000fb57c55a
+<4>[ 1209.094675] AICWFDBG(LOGINFO)	sdio_host_tx_cfm_handler:used_idx=5, 0x00000000605f79cf, status=9
+<4>[ 1209.094685] AICWFDBG(LOGDEBUG)	done=1 retry_required=0 sw_retry_required=0 acknowledged=1
+<1>[ 1317.483386] Unable to handle kernel paging request at virtual address 0004000000000010
+<1>[ 1317.483418] Mem abort info:
+<1>[ 1317.483426]   ESR = 0x96000004
+<1>[ 1317.483435]   Exception class = DABT (current EL), IL = 32 bits
+<1>[ 1317.483446]   SET = 0, FnV = 0
+<1>[ 1317.483454]   EA = 0, S1PTW = 0
+<1>[ 1317.483462] Data abort info:
+<1>[ 1317.483470]   ISV = 0, ISS = 0x00000004
+<1>[ 1317.483478]   CM = 0, WnR = 0
+<1>[ 1317.483487] [0004000000000010] address between user and kernel address ranges
+<0>[ 1317.483502] Internal error: Oops: 96000004 [#1] PREEMPT SMP
+<4>[ 1317.483514] Modules linked in: ax_avs(O) ax_ive(O) ax_ddr_dfs ax_audio(O) ax_mipi_switch(O) ax_proton(O) ax_mipi_rx(O) ax_vdec(O) ax_jenc(O) ax_venc(O) ax_fb(O) ax_vo(O) ax_tdp(O) ax_gdc(O) ax_vpp(O) ax_ivps(O) ax_npu(O) ax_base(O) ax_pool(O) ax_cmm(O) ax_sys(O) rtc_pcf8563 cw2015_battery hynitron_touch aic8800_fdrv aic8800_bsp
+<0>[ 1317.483590] Process systemctl (pid: 6867, stack limit = 0x00000000d7523cf5)
+<4>[ 1317.483606] CPU: 1 PID: 6867 Comm: systemctl Tainted: G           O      4.19.125 #1
+<4>[ 1317.483619] Hardware name: MaixCAM2 (DT)
+<4>[ 1317.483630] pstate: 20000005 (nzCv daif -PAN -UAO)
+<4>[ 1317.483652] pc : rb_next+0x1c/0x50
+<4>[ 1317.483668] lr : vma_interval_tree_remove+0x24c/0x2e8
+<4>[ 1317.483679] sp : ffff0000094dbc50
+<4>[ 1317.483688] x29: ffff0000094dbc50 x28: ffff80001e378c00 
+<4>[ 1317.483701] x27: 0000000000000000 x26: 0000000000000000 
+<4>[ 1317.483714] x25: 0000000000000000 x24: 0000000000000000 
+<4>[ 1317.483726] x23: ffff0000094dbd48 x22: 0004000000000000 
+<4>[ 1317.483739] x21: ffff80001cca3a68 x20: ffff80001cca3a10 
+<4>[ 1317.483752] x19: 0000000000000000 x18: 0000000000000000 
+<4>[ 1317.483765] x17: 0000000000000000 x16: 00000000fffffffe 
+<4>[ 1317.483778] x15: 0000000000000000 x14: 0000000000000000 
+<4>[ 1317.483790] x13: 0000000000000000 x12: 0000000000000000 
+<4>[ 1317.483803] x11: 0000000000000000 x10: 0000000000000000 
+<4>[ 1317.483816] x9 : dead000000000100 x8 : 0000800016e9c000 
+<4>[ 1317.483829] x7 : ffff0000094dbba0 x6 : 0000800016e9c000 
+<4>[ 1317.483842] x5 : 0000ffffd21b0000 x4 : ffff80001c603480 
+<4>[ 1317.483855] x3 : ffff80001cca3a10 x2 : ffff80001cca3a68 
+<4>[ 1317.483867] x1 : 0004000000000000 x0 : 0004000000000000 
+<4>[ 1317.483881] Call trace:
+<4>[ 1317.483891]  rb_next+0x1c/0x50
+<4>[ 1317.483904]  __remove_shared_vm_struct.isra.0+0x48/0x50
+<4>[ 1317.483917]  unlink_file_vma+0x3c/0x58
+<4>[ 1317.483928]  free_pgtables+0x44/0x130
+<4>[ 1317.483939]  exit_mmap+0xa0/0x128
+<4>[ 1317.483952]  mmput+0x50/0xf0
+<4>[ 1317.483964]  do_exit+0x27c/0x930
+<4>[ 1317.483975]  do_group_exit+0x34/0x98
+<4>[ 1317.483987]  __arm64_sys_exit_group+0x14/0x18
+<4>[ 1317.484000]  el0_svc_handler+0x6c/0xd8
+<4>[ 1317.484012]  el0_svc+0x8/0xc
+<0>[ 1317.484024] Code: 540001e0 f9400441 b4000141 aa0103e0 (f9400821) 
+<4>[ 1317.484043] ---[ end trace e962189f9eef05e6 ]---
+<0>[ 1317.507447] Kernel panic - not syncing: Fatal exception
+<2>[ 1317.507478] SMP: stopping secondary CPUs
+<6>[ 1317.507564] Starting crashdump kernel...
+<3>[ 1317.507581] kernel panic time : 2026-12-19 2:49:14
+<0>[ 1320.682055] Kernel Offset: disabled
+<0>[ 1320.682089] CPU features: 0x0,00002000
+<0>[ 1320.682099] Memory Limit: 512 MB
