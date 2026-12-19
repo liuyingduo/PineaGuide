@@ -276,6 +276,13 @@ class HarnessBridge:
         ]
         env = os.environ.copy()
         env["O5_HARNESS_CONFIG"] = str(cfg_path)
+        # 音频改道：O5 把播放设备硬编码成 plughw:0,1。用 LD_PRELOAD 拦截
+        # libasound 的 snd_pcm_open，在蓝牙耳机已连接时改投 /etc/asound.conf 里的
+        # pinea_bt（plug → bluealsa A2DP, 48k 立体声）；没有蓝牙时原样外放。
+        shim = Path("/usr/local/lib/libbtpcm.so")
+        if shim.exists():
+            prev = env.get("LD_PRELOAD", "")
+            env["LD_PRELOAD"] = (str(shim) + " " + prev).strip()
         self.proc = subprocess.Popen(
             cmd,
             cwd=str(O5_DIR),

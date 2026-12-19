@@ -120,3 +120,23 @@ install -m 755 tools/aplay-bt-route.sh /usr/local/bin/aplay
 ```
 
 额外好处：声音走耳机后，房间里不再有外放回声，麦克风也就不会把自己的播报当成"用户插话"，**从物理上消除自我打断**。
+
+### 为什么"连上耳机却没声音"，以及最终解法（LD_PRELOAD 拦截 snd_pcm_open）
+
+`aplay` 包装脚本只覆盖了 shell 调用路径；实测 O5 的语音播放**不是走 aplay**，而是直接调用 ALSA 库打开 `plughw:0,1`（日志 `hwref: playback plughw:0,1 buffer=2880 period=480`）。所以必须在 libasound 这一层拦截。
+
+方案三件套：
+
+1. **`tools/bt_pcm_route.c`** → 编译成 `/usr/local/lib/libbtpcm.so`
+   拦截 `snd_pcm_open`：当设备名是 `plughw:0,1`/`hw:0,1` 且 `/dev/shm/pinea_guide_bt_sink` 存在时，换成 `pinea_bt`；蓝牙打开失败会自动回退板载，不会把声音弄丢。
+2. **`BluetoothManager._apply_audio_route()`**
+   蓝牙 A2DP 真连上时自动生成 `/etc/asound.conf` 里的 `pcm.pinea_bt`（`type plug` → `bluealsa` A2DP，`rate 48000`/`channels 2`，解决 O5 的 24k 单声道与 A2DP 48k 立体声不匹配），并写 `/dev/shm/pinea_guide_bt_sink`；断开时删除。
+3. **`HarnessBridge.start()`** 给 O5 进程加 `LD_PRELOAD`；**`main.py`** 检测 `bt_connected_mac` 变化后自动重启 O5——因为 O5 只在启动时打开一次播放设备。
+
+编译与部署：
+
+```bash
+gcc -O2 -shared -fPIC -o /usr/local/lib/libbtpcm.so tools/bt_pcm_route.c -ldl
+```
+
+实测（用 O5 完全相同的参数）：`LD_PRELOAD=... aplay -D plughw:0,1 -r 24000 -f S16_LE -c 1 x.wav` 返回 0，且 O5 进程不再持有板载扬声器 `pcmC0D1p` 的 fd。

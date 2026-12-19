@@ -163,6 +163,9 @@ def main() -> int:
     applied_volume = store.snapshot()["output_volume"]
     pending_volume = None
     pending_volume_at = 0.0
+    applied_bt_mac = store.snapshot().get("bt_connected_mac", "")
+    pending_bt_mac = None
+    pending_bt_at = 0.0
 
     try:
         while running and not app.need_exit():
@@ -241,6 +244,26 @@ def main() -> int:
                     print(f"[pinea] volume apply failed: {exc}", file=sys.stderr, flush=True)
                 pending_volume = None
                 snap = store.snapshot()
+
+            # 蓝牙耳机连接/断开时重启 O5：O5 只在启动时打开一次播放设备，
+            # 不重启的话声音不会在耳机和扬声器之间切换。
+            bt_now = snap.get("bt_connected_mac", "")
+            if bt_now != applied_bt_mac:
+                if bt_now != pending_bt_mac:
+                    pending_bt_mac = bt_now
+                    pending_bt_at = loop_t0
+                elif (loop_t0 - pending_bt_at) >= 1.5:
+                    try:
+                        store.set_connection("connecting", "正在切换音频输出...")
+                        ui.publish(store.snapshot())
+                        bridge.restart()
+                        applied_bt_mac = pending_bt_mac
+                    except Exception as exc:
+                        print(f"[pinea] audio route apply failed: {exc}", file=sys.stderr, flush=True)
+                    pending_bt_mac = None
+                    snap = store.snapshot()
+            else:
+                pending_bt_mac = None
 
             ui.publish(snap)
             raw_frame = ui.poll_frame()

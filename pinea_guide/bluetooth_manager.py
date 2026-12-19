@@ -14,12 +14,15 @@ import shutil
 import subprocess
 import threading
 import time
+from pathlib import Path
 
 from config import APP_DIR
 
 BT_LOG_PATH = APP_DIR / "bluetooth.log"
 # 空闲时核对一次真实连接状态的间隔（耳机自己断开后界面要及时跟着变）
 POLL_INTERVAL = 5.0
+ASOUND_CONF = Path("/etc/asound.conf")
+BT_SINK_PATH = Path("/dev/shm/pinea_guide_bt_sink")
 ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")
 DEVICE_RE = re.compile(r"^Device\s+([0-9A-Fa-f:]{17})\s*(.*)$")
 
@@ -146,10 +149,37 @@ class BluetoothManager(threading.Thread):
     def _publish(self, devices: list[dict], message: str, busy: str = "") -> None:
         self._devices = [dict(d) for d in devices]
         self._connected_mac = next((d["mac"] for d in devices if d["connected"]), "")
+        self._apply_audio_route(self._connected_mac)
         self.store.update_bluetooth(
             busy=busy, message=message, devices=self._devices,
             connected_mac=self._connected_mac, target_mac="",
         )
+
+    def _apply_audio_route(self, mac: str) -> None:
+        """按真实连接状态生成 ALSA 蓝牙路由，供 O5 通过 LD_PRELOAD 改道使用。"""
+        try:
+            if mac:
+                body = (
+                    "# 松果汪自动生成：把 O5 的 24k 单声道等格式转换到 A2DP 48k 立体声\n"
+                    "pcm.pinea_bt {\n"
+                    "    type plug\n"
+                    "    slave {\n"
+                    '        pcm "bluealsa:SRV=org.bluealsa,DEV=%s,PROFILE=a2dp"\n'
+                    "        rate 48000\n"
+                    "        channels 2\n"
+                    "    }\n"
+                    "}\n" % mac
+                )
+                if not ASOUND_CONF.exists() or ASOUND_CONF.read_text(errors="ignore") != body:
+                    ASOUND_CONF.write_text(body)
+                    _log("audio_route_written mac=" + mac)
+                BT_SINK_PATH.write_text("pinea_bt\n")
+            else:
+                if BT_SINK_PATH.exists():
+                    BT_SINK_PATH.unlink()
+                    _log("audio_route_cleared")
+        except OSError as exc:
+            _log("audio_route_failed %s: %s" % (type(exc).__name__, exc))
 
     # ---- 具体动作（都在蓝牙线程中执行）----
     def _initialize(self) -> None:
