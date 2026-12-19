@@ -186,8 +186,6 @@ def main() -> int:
                     elif _in_box(tx, ty, BTN_SETTINGS_BLUETOOTH):
                         if snap_now["settings_tab"] != "bluetooth":
                             store.set_settings_tab("bluetooth")
-                            if snap_now["bt_ready"] and not snap_now["bt_busy"]:
-                                bluetooth.request_scan()
                     elif snap_now["settings_tab"] == "sound":
                         if _in_box(tx, ty, BTN_VOL_DOWN):
                             store.adjust_volume(-VOLUME_STEP, source="touch")

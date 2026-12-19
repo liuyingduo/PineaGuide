@@ -5,8 +5,11 @@
 """
 from __future__ import annotations
 
+import glob
+import os
 import queue
 import re
+import select
 import shutil
 import subprocess
 import threading
@@ -170,7 +173,11 @@ class BluetoothManager(threading.Thread):
     def _scan(self) -> None:
         self.store.update_bluetooth(busy="scanning", message="正在搜索蓝牙耳机…", target_mac="")
         _log("scan_start")
-        out = _clean(self._run(["--timeout", "8", "scan", "on"], timeout=13).stdout)
+        # 板载 AICWF 组合芯片的内核蓝牙驱动在 LE 后台扫描(status background scan)
+        # 更新时存在 use-after-free（__hci_update_background_scan -> kfree），一旦命中
+        # 就 kernel panic 整机重启。这里尽量缩短发现窗口，并在结束后显式关闭扫描。
+        out = _clean(self._run(["--timeout", "4", "scan", "on"], timeout=8).stdout)
+        self._run(["scan", "off"], timeout=4)
         seen = len(re.findall(r"Device\s+[0-9A-Fa-f:]{17}", out))
         devices = self._collect_devices()
         conn = next((d for d in devices if d["connected"]), None)
@@ -191,31 +198,128 @@ class BluetoothManager(threading.Thread):
         self.store.update_bluetooth(busy="connecting", target_mac=mac, message=f"正在连接 {name[:14]}…")
         self._run(["power", "on"], timeout=5)
         info = self._info(mac)
+        pair_proc = None
         if not info["paired"]:
             self.store.update_bluetooth(message=f"正在配对 {name[:14]}…")
-            pair = self._run(["--agent", "NoInputNoOutput", "--timeout", "30", "pair", mac], timeout=36)
-            _log("pair_result " + _clean(pair.stdout)[-500:].replace("\n", " | "))
-            info = self._info(mac)
-            if not info["paired"]:
-                self._publish(self._collect_devices(), "配对失败，请确认耳机处于配对模式")
+            pair_proc, pair_log, paired = self._pair_and_watch(mac)
+            _log("pair_watch paired=%s output=%s" % (
+                paired, _clean(pair_log.decode("utf-8", "replace"))[-1800:].replace("\n", " | ")))
+            if not paired:
+                if pair_proc is not None and pair_proc.poll() is None:
+                    pair_proc.terminate()
+                self._publish(self._collect_devices(), "配对失败，请让耳机重新进入配对模式后重试")
                 _log("connect_abort_not_paired")
                 return
-        self._run(["trust", mac], timeout=5)
-        self.store.update_bluetooth(message=f"正在连接 {name[:14]}…")
-        conn = self._run(["connect", mac], timeout=20)
-        _log("connect_result " + _clean(conn.stdout)[-500:].replace("\n", " | "))
-        for _ in range(20):
+            # 关键：小蓝牙耳机配对成功后数秒就会掉线；必须趁它还连着立刻 trust。
+            # 之前等 bluetoothctl --timeout 30 整个退出才去 trust，早已错过窗口。
+            self._log_pair_snapshot("just_paired", mac)
+            tr = self._run(["trust", mac], timeout=5)
+            _log("trust_immediate " + _clean(tr.stdout)[-240:].replace("\n", " | "))
+        else:
+            tr = self._run(["trust", mac], timeout=5)
+            _log("trust_existing " + _clean(tr.stdout)[-240:].replace("\n", " | "))
+
+        info = self._info(mac)
+        if not info["connected"]:
+            conn = self._run(["connect", mac], timeout=10)
+            _log("connect_result " + _clean(conn.stdout)[-500:].replace("\n", " | "))
+
+        # 保持配对进程的 agent 存活，同时观察 8 秒，确认绑定真的保存而不是一闪而过。
+        self.store.update_bluetooth(message=f"已配对，正在确认连接…")
+        stable_ticks = 0
+        last = None
+        for _ in range(24):
+            time.sleep(0.35)
+            if pair_proc is not None and pair_proc.poll() is not None:
+                pair_proc = None
             info = self._info(mac)
-            if info["connected"]:
+            snap = (info["paired"], info["connected"])
+            if snap != last:
+                _log("postpair_state paired=%s connected=%s" % snap)
+                last = snap
+            if not info["paired"]:
                 break
-            time.sleep(0.25)
+            if info["connected"]:
+                stable_ticks += 1
+        _log("postpair_monitor stable_ticks=%d final=%s" % (stable_ticks, last))
+
+        if pair_proc is not None and pair_proc.poll() is None:
+            pair_proc.terminate()
+            try:
+                pair_proc.wait(timeout=2)
+            except Exception:
+                pair_proc.kill()
+        time.sleep(0.3)
+        info = self._info(mac)
+        _log("postpair_after_agent_exit paired=%s connected=%s" % (info["paired"], info["connected"]))
+        _log("bond_files " + " | ".join(glob.glob("/var/lib/bluetooth/*/%s/*" % mac)))
         devices = self._collect_devices()
-        if info["connected"]:
+        if info["paired"] and info["connected"] and stable_ticks >= 4:
             self._publish(devices, "已连接：" + name[:18])
             _log("connected " + mac)
+        elif info["paired"]:
+            self._publish(devices, "已配对，但连接不稳，请点设备重试")
+            _log("connect_unstable " + mac)
         else:
-            self._publish(devices, "已配对，但连接失败，请点设备重试")
-            _log("connect_failed_not_connected " + mac)
+            self._publish(devices, "配对后被耳机断开，请重试")
+            _log("connect_failed_not_paired_after_monitor " + mac)
+
+    def _log_pair_snapshot(self, tag: str, mac: str) -> None:
+        info = self._info(mac)
+        _log("%s paired=%s connected=%s" % (tag, info["paired"], info["connected"]))
+
+    @staticmethod
+    def _drain_proc_output(proc, raw: bytes) -> bytes:
+        try:
+            r, _, _ = select.select([proc.stdout], [], [], 0)
+            if r:
+                chunk = os.read(proc.stdout.fileno(), 8192)
+                if chunk:
+                    raw += chunk
+        except (OSError, ValueError, TypeError):
+            pass
+        return raw
+
+    def _pair_and_watch(self, mac: str):
+        """边配对边读 bluetoothctl 输出；一出现成功就立刻返回，不再等 30 秒超时。
+
+        返回 (Popen|None, 原始输出 bytes, 是否配对成功)。成功时 Popen 仍存活，
+        它的 NoInputNoOutput agent 需要保留到 trust/connect 完成。
+        """
+        args = ["bluetoothctl", "--agent", "NoInputNoOutput", "--timeout", "24", "pair", mac]
+        try:
+            proc = subprocess.Popen(
+                args, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+            )
+        except OSError as exc:
+            return None, (str(exc).encode()), False
+        raw = b""
+        paired = False
+        started = time.monotonic()
+        try:
+            while time.monotonic() - started < 30.0:
+                # select 不消费 Python 缓冲层，直接 os.read pipe 的原始字节。
+                r, _, _ = select.select([proc.stdout], [], [], 0.2)
+                if r:
+                    chunk = os.read(proc.stdout.fileno(), 8192)
+                    if chunk:
+                        raw += chunk
+                text = _clean(raw.decode("utf-8", "replace"))
+                if "Pairing successful" in text or re.search(r"Paired:\s*yes", text):
+                    paired = True
+                    break
+                if proc.poll() is not None:
+                    try:
+                        raw += proc.stdout.read() or b""
+                    except Exception:
+                        pass
+                    text = _clean(raw.decode("utf-8", "replace"))
+                    paired = "Pairing successful" in text or bool(re.search(r"Paired:\s*yes", text))
+                    break
+        finally:
+            pass
+        return proc, raw, paired
 
     def _disconnect(self) -> None:
         mac = self._connected_mac

@@ -40,12 +40,14 @@
 
 ![蓝牙耳机设备列表](screenshots/settings_bluetooth_devices.png)
 
-- 点顶部「**蓝牙耳机**」后自动扫描 8 秒；静止/已配对/音频类候选优先，最多显示 4 个。也可随时点「**扫描设备**」重扫。
+- 进入「蓝牙耳机」页不自动扫描，需点「**扫描设备**」主动搜索（扫描约 4 秒自动停止）；静止/已配对/音频类候选优先，最多显示 4 个。
 - 让耳机进入配对模式后，点列表里的设备名称即可自动配对、信任并连接（后台用 BlueZ `bluetoothctl --agent NoInputNoOutput`，适用于常见的无密码 Just Works 耳机，不阻塞界面）。
 - 连接成功的设备整行变绿，状态栏显示「已连接：设备名」；点「**断开连接**」可断开。运行日志在 `bluetooth.log`（已 gitignore）。
 - 扫描中/连接中状态胶囊会脉冲，页面其余操作会暂时忽略，完成后自动恢复。
 
 > ⚠️ 当前板端只有基础 BlueZ 5.64，没有 PulseAudio / PipeWire / BlueALSA，也没有 A2DP 音频传输路由。这个界面能完成**蓝牙搜索、配对、连接、断开**；但配对成功不等于系统播放会自动切到耳机。要让 O5/松果汪的语音从蓝牙耳机出声，还需安装并配置蓝牙音频栈，并让 O5 的输出走该音频设备；不要在没做这一步前期待耳机有声音。
+
+> 🐞 **板载蓝牙会整机重启的已知问题**：松果CAM 的 WiFi+蓝牙组合芯片（AICWF，驱动 `aic_btsdio`）在内核 4.19 下存在 BLE 后台扫描的 use-after-free（`bg_scan_update → __hci_update_background_scan → kfree`，内核 `Kernel panic - not syncing: Fatal exception`）；`bluetoothd` 启动即报 `reset Adv Monitors: Unknown Command (0x01)`。反复 `bluetoothctl scan on`（尤其纯电池 `Discharging` 供电时）会高频触发它，导致几分钟内整机掉电重启。**规避办法**：把 `/etc/bluetooth/main.conf` 里 `ControllerMode` 设为 `bredr`（关闭 BLE，重启 `bluetooth.service`）。经典蓝牙耳机（A2DP/HFP）走 BR/EDR 不需要 BLE，配对/连接不受影响；若以后需要 BLE（如手机 App 直连），改回 `dual` 即可（原始配置已备份为 `main.conf.bak.*`）。
 
 ## 主动巡检（场景变化 → 云端确认 → 自动提示）
 
