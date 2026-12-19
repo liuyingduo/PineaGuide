@@ -245,6 +245,8 @@ class CartoonRenderer:
         # 文本位图缓存：每个不同的 (文字, 字体, 颜色, 锚点, 描边) 只光栅化一次，
         # 后续帧只做 alpha 贴图，避免长期高频调用 Pillow/FreeType 的原生文字渲染路径。
         self._text_sprite_cache: Dict[tuple, tuple] = {}
+        # 静态装饰层缓存：(主题, 是否显示实景窗, 是否红绿灯模式) -> 已画好底框的整幅图
+        self._static_cache: Dict[tuple, Image.Image] = {}
 
     @staticmethod
     def _load_font(path: Optional[str], size: int) -> ImageFont.FreeTypeFont:
@@ -610,6 +612,58 @@ class CartoonRenderer:
         self._draw_text_bold(d, (SCREEN_W // 2, 435), "点击此处返回导盲画面", self.font_24, fill=TEXT_DARK, anchor="mm")
         return img
 
+    def _static_layer(self, theme_key: str, show_pip: bool, has_tl: bool) -> Image.Image:
+        """静态装饰层：主题背景 + 所有不会逐帧变化的底框/外壳，只画一次并缓存。
+
+        这些圆角描边盒子原本每帧都要重画（一次 _draw_cartoon_box 要画阴影+描边+填充），
+        缓存后每帧只需 copy（~1ms），渲染耗时约减半，把 CPU 让给 O5 的实时音频。
+        """
+        key = (theme_key, bool(show_pip), bool(has_tl))
+        cached = self._static_cache.get(key)
+        if cached is not None:
+            return cached
+
+        th = THEMES[theme_key]
+        img = self.bg_cache[theme_key].copy()
+        d = ImageDraw.Draw(img)
+
+        # 顶部：模式胶囊 / 主状态胶囊 / 设置 / 退出
+        _draw_cartoon_box(d, (14, 12, 182, 52), radius=18, fill=CREAM, shadow=th["shadow"], width=3, shadow_offset=3)
+        _draw_cartoon_box(d, (192, 12, 488, 52), radius=18, fill=th["pill_bg"], shadow=th["shadow"], width=3, shadow_offset=3)
+        _draw_cartoon_box(d, BTN_SETTINGS, radius=16, fill=(226, 241, 255), shadow=th["shadow"], width=3, shadow_offset=3)
+        _draw_cartoon_box(d, BTN_EXIT, radius=16, fill=(255, 236, 230), shadow=th["shadow"], width=3, shadow_offset=3)
+
+        # 左侧方向卡
+        _draw_cartoon_box(d, (16, 74, 182, 182), radius=20, fill=CREAM, shadow=th["shadow"], width=3, shadow_offset=4)
+
+        # 左下：实景画中画卡 或 避障统计卡
+        _draw_cartoon_box(
+            d, BTN_PIP_BOX, radius=18,
+            fill=WHITE if show_pip else CREAM,
+            shadow=th["shadow"], width=3, shadow_offset=4,
+        )
+
+        # 右侧守护面板（红绿灯模式时还会多一个灯壳）
+        _draw_cartoon_box(d, (466, 74, 622, 318), radius=22, fill=CREAM, shadow=th["shadow"], width=3, shadow_offset=4)
+        if has_tl:
+            d.rounded_rectangle((508, 112, 580, 272), radius=24, fill=OUTLINE)
+
+        # 字幕气泡 + 指向小狗的小三角
+        _draw_cartoon_box(d, (16, 334, 624, 402), radius=22, fill=WHITE, shadow=th["shadow"], width=3, shadow_offset=4)
+        d.polygon([(308, 336), (320, 322), (332, 336)], fill=WHITE)
+        d.line([(308, 334), (320, 321), (332, 334)], fill=OUTLINE, width=3)
+
+        # 底部三大盲操按钮
+        _draw_cartoon_box(d, BTN_MODE, radius=20, fill=(208, 238, 255), shadow=th["shadow"], width=3, shadow_offset=3)
+        _draw_cartoon_box(d, BTN_PIP, radius=20, fill=(255, 240, 184), shadow=th["shadow"], width=3, shadow_offset=3)
+        _draw_cartoon_box(d, BTN_SOS, radius=20, fill=(255, 198, 192), shadow=th["shadow"], width=3, shadow_offset=3)
+
+        # 主题切换/窗口开关会换 key，缓存上限很小，避免吃内存
+        if len(self._static_cache) >= 8:
+            self._static_cache.clear()
+        self._static_cache[key] = img
+        return img
+
     def render(self, snap: Dict) -> Image.Image:
         t = time.monotonic()
         if snap.get("sos_active"):
@@ -619,7 +673,11 @@ class CartoonRenderer:
 
         sprite_name, theme_key = self._pick_sprite(snap, t)
         th = THEMES[theme_key]
-        img = self.bg_cache[theme_key].copy()
+        # 静态装饰（胶囊/卡片/气泡/底部按钮的底框）只画一次并缓存，
+        # 每帧只在其副本上叠加会变的内容，渲染耗时约减半。
+        has_tl = (snap.get("traffic_light", "none") != "none"
+                  or snap["nav_mode"] == "crossing")
+        img = self._static_layer(theme_key, bool(snap.get("show_pip", True)), has_tl).copy()
         d = ImageDraw.Draw(img)
 
         # 危险状态脉冲外框
@@ -627,13 +685,11 @@ class CartoonRenderer:
             d.rounded_rectangle((4, 4, SCREEN_W - 5, SCREEN_H - 5), radius=18, outline=(232, 62, 54), width=6)
 
         # ===== 1. 顶部卡通状态栏 =====
-        # 左：模式胶囊
-        _draw_cartoon_box(d, (14, 12, 182, 52), radius=18, fill=CREAM, shadow=th["shadow"], width=3, shadow_offset=3)
+        # 左：模式胶囊（底框已在静态层）
         _draw_paw(d, 36, 33, s=1.0, color=th["accent"])
         self._draw_text_bold(d, (54, 32), snap["nav_mode_label"], self.font_20, fill=TEXT_DARK, anchor="lm")
 
         # 中：主状态胶囊
-        _draw_cartoon_box(d, (192, 12, 488, 52), radius=18, fill=th["pill_bg"], shadow=th["shadow"], width=3, shadow_offset=3)
         dot_color = (42, 186, 98) if snap["connection"] == "ready" else ((235, 62, 54) if snap["connection"] == "error" else (240, 165, 30))
         pulse = 8 if (snap["connection"] == "ready" and int(t * 2) % 2 == 0) else 6
         d.ellipse((212 - pulse, 32 - pulse, 212 + pulse, 32 + pulse), fill=dot_color, outline=OUTLINE, width=2)
@@ -652,12 +708,10 @@ class CartoonRenderer:
             header_txt = "前方畅通 · 安心走"
         self._draw_text_bold(d, (228, 32), header_txt, self.font_20, fill=TEXT_DARK, anchor="lm")
 
-        # 右中：声音设置入口（替代原声波胶囊）
-        _draw_cartoon_box(d, BTN_SETTINGS, radius=16, fill=(226, 241, 255), shadow=th["shadow"], width=3, shadow_offset=3)
+        # 右中：声音设置入口（底框已在静态层）
         self._draw_text_bold(d, (525, 32), "设置", self.font_18, fill=TEXT_DARK, anchor="mm")
 
-        # 右：退出按钮
-        _draw_cartoon_box(d, BTN_EXIT, radius=16, fill=(255, 236, 230), shadow=th["shadow"], width=3, shadow_offset=3)
+        # 右：退出按钮（底框已在静态层）
         self._draw_text_bold(d, (595, 32), "退出", self.font_18, fill=TEXT_DARK, anchor="mm")
 
         # ===== 2. 中间主角：松果汪卡通精灵 =====
@@ -691,13 +745,13 @@ class CartoonRenderer:
             "stop": ("立刻停步", (232, 62, 54)),
         }
         dir_label, dir_col = dir_map.get(snap["direction"], ("直行", (56, 182, 108)))
-        _draw_cartoon_box(d, (16, 74, 182, 182), radius=20, fill=CREAM, shadow=th["shadow"], width=3, shadow_offset=4)
+        # 方向卡底框已在静态层
         _draw_direction_arrow(d, 99, 114, snap["direction"], dir_col)
         self._draw_text_bold(d, (99, 160), dir_label, self.font_20, fill=TEXT_DARK, anchor="mm")
 
         # 左下：实时摄像头画中画（或预警统计卡）
         if snap.get("show_pip", True):
-            _draw_cartoon_box(d, BTN_PIP_BOX, radius=18, fill=WHITE, shadow=th["shadow"], width=3, shadow_offset=4)
+            # 画中画卡片底框已在静态层
             pip_im = self._read_pip_frame()
             if pip_im is not None:
                 img.paste(pip_im, (22, 200), self.pip_mask)
@@ -709,7 +763,7 @@ class CartoonRenderer:
             d.ellipse((32, 211, 40, 219), fill=(255, 86, 78))
             self._draw_text_bold(d, (46, 215), "实景", self.font_16, fill=WHITE, anchor="lm")
         else:
-            _draw_cartoon_box(d, BTN_PIP_BOX, radius=18, fill=CREAM, shadow=th["shadow"], width=3, shadow_offset=4)
+            # 统计卡底框已在静态层
             _draw_paw(d, 99, 238, s=1.8, color=th["accent"])
             self._draw_text_bold(d, (99, 278), f"已避障 {snap['hazard_count']} 次", self.font_18, fill=TEXT_DARK, anchor="mm")
             self._draw_text_bold(d, (99, 302), "点此开实景窗", self.font_16, fill=TEXT_MUTED, anchor="mm")
@@ -717,10 +771,8 @@ class CartoonRenderer:
         # ===== 4. 右侧：卡通红绿灯挂件 / 守护信息卡 =====
         tl = snap.get("traffic_light", "none")
         if tl != "none" or snap["nav_mode"] == "crossing":
-            _draw_cartoon_box(d, (466, 74, 622, 318), radius=22, fill=CREAM, shadow=th["shadow"], width=3, shadow_offset=4)
+            # 右侧面板底框与红绿灯外壳已在静态层
             self._draw_text_bold(d, (544, 94), "红绿灯监测", self.font_18, fill=TEXT_DARK, anchor="mm")
-            # 卡通红绿灯外壳
-            d.rounded_rectangle((508, 112, 580, 272), radius=24, fill=OUTLINE)
             lamps = [
                 ("red", 142, (255, 76, 70), (112, 68, 62)),
                 ("yellow", 192, (255, 206, 56), (112, 98, 62)),
@@ -738,7 +790,7 @@ class CartoonRenderer:
             tl_col = {"red": (222, 52, 46), "yellow": (214, 134, 16), "green": (36, 162, 86)}.get(tl, TEXT_MUTED)
             self._draw_text_bold(d, (544, 294), tl_txt, self.font_20, fill=tl_col, anchor="mm")
         else:
-            _draw_cartoon_box(d, (466, 74, 622, 318), radius=22, fill=CREAM, shadow=th["shadow"], width=3, shadow_offset=4)
+            # 右侧守护面板底框已在静态层
             # 守护盾牌小徽章
             cx, cy = 544, 132
             d.polygon([(cx, cy - 34), (cx + 30, cy - 20), (cx + 24, cy + 16), (cx, cy + 34), (cx - 24, cy + 16), (cx - 30, cy - 20)], fill=th["pill_bg"], outline=OUTLINE)
@@ -750,24 +802,18 @@ class CartoonRenderer:
             self._draw_text_bold(d, (544, 292), "直接开口提问", self.font_16, fill=th["accent"], anchor="mm")
 
         # ===== 5. 卡通播报字幕气泡 =====
-        _draw_cartoon_box(d, (16, 334, 624, 402), radius=22, fill=WHITE, shadow=th["shadow"], width=3, shadow_offset=4)
-        # 指向小狗的小气泡三角
-        d.polygon([(308, 336), (320, 322), (332, 336)], fill=WHITE)
-        d.line([(308, 334), (320, 321), (332, 334)], fill=OUTLINE, width=3)
-
+        # 气泡底框与指向小狗的小三角已在静态层
         tip = snap.get("short_tip", "") or "松果汪正在守护你的每一步"
         tip_font = self.font_26 if len(tip) <= 18 else self.font_20
         self._draw_text_bold(d, (SCREEN_W // 2, 368), tip, tip_font, fill=TEXT_DARK, anchor="mm")
 
         # ===== 6. 底部三大盲操圆角按钮 =====
-        _draw_cartoon_box(d, BTN_MODE, radius=20, fill=(208, 238, 255), shadow=th["shadow"], width=3, shadow_offset=3)
+        # 底部按钮底框已在静态层
         self._draw_text_bold(d, (112, 441), "切换场景模式", self.font_20, fill=TEXT_DARK, anchor="mm")
 
         pip_txt = "实景小窗: 开" if snap.get("show_pip", True) else "实景小窗: 关"
-        _draw_cartoon_box(d, BTN_PIP, radius=20, fill=(255, 240, 184), shadow=th["shadow"], width=3, shadow_offset=3)
         self._draw_text_bold(d, (316, 441), pip_txt, self.font_20, fill=TEXT_DARK, anchor="mm")
 
-        _draw_cartoon_box(d, BTN_SOS, radius=20, fill=(255, 198, 192), shadow=th["shadow"], width=3, shadow_offset=3)
         self._draw_text_bold(d, (524, 441), "SOS 联系卡", self.font_20, fill=(186, 36, 32), anchor="mm")
 
         return img
