@@ -68,6 +68,8 @@ RENDER_LOG_PATH = APP_DIR / "ui_worker.log"
 # 渲染节拍：10 FPS -> 约 7 FPS。Cartoon UI 变化慢，降帧可显著减少 CPU，
 # 给 O5 的音频实时线程（AEC 参考采集）让出算力。
 RENDER_INTERVAL = 0.14
+# 静止（1.5 秒内无状态变化）时的渲染节拍：仅维持卡通动画，CPU 占用可再降一半以上。
+IDLE_RENDER_INTERVAL = 0.45
 
 # 默认用户设置（会被 user_settings.json 覆盖）
 DEFAULT_SETTINGS = {

@@ -21,7 +21,12 @@ APP_DIR = Path(__file__).resolve().parent
 if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
-from config import RENDER_FRAME_PATH, RENDER_INTERVAL, RENDER_STATE_PATH  # noqa: E402
+from config import (  # noqa: E402
+    IDLE_RENDER_INTERVAL,
+    RENDER_FRAME_PATH,
+    RENDER_INTERVAL,
+    RENDER_STATE_PATH,
+)
 
 
 def _atomic_write(path: Path, data: bytes) -> None:
@@ -58,6 +63,7 @@ def main() -> int:
     renderer = CartoonRenderer()
     snapshot = None
     state_sig = None
+    last_change_ts = 0.0
     next_gc_ts = time.monotonic() + 30.0
 
     try:
@@ -66,6 +72,7 @@ def main() -> int:
             if os.getppid() == 1:
                 break
             t0 = time.monotonic()
+            state_changed = False
             try:
                 st = RENDER_STATE_PATH.stat()
                 new_sig = (st.st_ino, st.st_mtime_ns, st.st_size)
@@ -74,6 +81,7 @@ def main() -> int:
                     if isinstance(data, dict):
                         snapshot = data
                         state_sig = new_sig
+                        state_changed = True
             except (OSError, ValueError, UnicodeDecodeError):
                 pass
 
@@ -82,12 +90,18 @@ def main() -> int:
                 _atomic_write(RENDER_FRAME_PATH, pil_img.tobytes())
 
             now = time.monotonic()
+            if state_changed:
+                last_change_ts = now
             if now >= next_gc_ts:
                 gc.collect()
                 next_gc_ts = now + 30.0
             dt = time.monotonic() - t0
-            if dt < RENDER_INTERVAL:
-                time.sleep(RENDER_INTERVAL - dt)
+            # 有状态变化时快速刷新（响应灵敏）；静止时只按慢节拍维持动画，
+            # 这样待机时几乎不占 CPU，把算力留给 O5 的实时音频线程。
+            idle = (now - last_change_ts) > 1.5
+            interval = IDLE_RENDER_INTERVAL if idle else RENDER_INTERVAL
+            if dt < interval:
+                time.sleep(interval - dt)
     finally:
         try:
             if RENDER_FRAME_PATH.exists():

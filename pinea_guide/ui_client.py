@@ -24,6 +24,7 @@ class RendererClient:
         self._log_fp = None
         self._last_frame_sig = None
         self._retry_after = 0.0
+        self._last_publish = b""
 
     def start(self) -> None:
         env = os.environ.copy()
@@ -50,6 +51,14 @@ class RendererClient:
             self._log_fp = None
 
     def publish(self, snapshot: dict) -> None:
+        # state_age 是"距上次状态更新的秒数"，每帧都在变。它不参与绘制，
+        # 若把它算进比较，渲染进程会一直以为状态在变、无法进入低功耗静止节拍。
+        stable = {k: v for k, v in snapshot.items() if k != "state_age"}
+        sig = json.dumps(stable, ensure_ascii=False, sort_keys=True,
+                         separators=(",", ":")).encode("utf-8")
+        if sig == self._last_publish:
+            return
+        self._last_publish = sig
         data = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         tmp = RENDER_STATE_PATH.with_name(RENDER_STATE_PATH.name + ".tmp")
         with open(tmp, "wb") as f:
