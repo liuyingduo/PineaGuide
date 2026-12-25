@@ -63,8 +63,18 @@ class GuideState:
 
     # 屏幕设置页与音量（0 = 静音，100 = 最大）
     settings_open: bool = False
-    settings_tab: str = "sound"  # sound | bluetooth
+    settings_tab: str = "sound"  # sound | bluetooth | record
     output_volume: int = 30
+
+    # 板端录屏状态（支持屏幕 + 独立摄像头大画面 + 双轨声音）
+    auto_record: bool = False
+    rec_active: bool = False
+    rec_id: str = ""
+    rec_elapsed: int = 0
+    rec_muxing: bool = False
+    rec_count: int = 0
+    disk_free_gb: float = 0.0
+    rec_message: str = "本机存储录屏准备就绪"
 
     # 蓝牙耳机设置（后台 BluetoothManager 更新）
     bt_ready: bool = False
@@ -72,6 +82,7 @@ class GuideState:
     bt_message: str = "正在检查蓝牙适配器…"
     bt_devices: List[Dict] = field(default_factory=list)
     bt_connected_mac: str = ""
+    bt_audio_mac: str = ""
     bt_target_mac: str = ""
 
     # 时间戳与统计
@@ -88,6 +99,7 @@ class StateStore:
         self._state = GuideState(
             show_pip=bool(settings.get("show_pip", True)),
             output_volume=int(settings.get("output_volume", 30)),
+            auto_record=bool(settings.get("auto_record", False)),
         )
         self._recent_events: Deque[Dict] = deque(maxlen=50)
         self._load_recent_logs()
@@ -163,11 +175,20 @@ class StateStore:
                 "settings_open": s.settings_open,
                 "settings_tab": s.settings_tab,
                 "output_volume": s.output_volume,
+                "auto_record": s.auto_record,
+                "rec_active": s.rec_active,
+                "rec_id": s.rec_id,
+                "rec_elapsed": s.rec_elapsed,
+                "rec_muxing": s.rec_muxing,
+                "rec_count": s.rec_count,
+                "disk_free_gb": s.disk_free_gb,
+                "rec_message": s.rec_message,
                 "bt_ready": s.bt_ready,
                 "bt_busy": s.bt_busy,
                 "bt_message": s.bt_message,
                 "bt_devices": [dict(d) for d in s.bt_devices],
                 "bt_connected_mac": s.bt_connected_mac,
+                "bt_audio_mac": s.bt_audio_mac,
                 "bt_target_mac": s.bt_target_mac,
                 "hazard_count": s.hazard_count,
                 "tool_call_count": s.tool_call_count,
@@ -330,11 +351,41 @@ class StateStore:
             return self._state.settings_open
 
     def set_settings_tab(self, tab: str) -> str:
-        if tab not in ("sound", "bluetooth"):
+        if tab not in ("sound", "bluetooth", "record"):
             tab = "sound"
         with self._lock:
             self._state.settings_tab = tab
         return tab
+
+    def set_auto_record(self, enabled: bool, source: str = "touch") -> bool:
+        target = bool(enabled)
+        with self._lock:
+            changed = self._state.auto_record != target
+            self._state.auto_record = target
+            if changed:
+                self._append_log("auto_record", {"source": source, "enabled": target})
+        if changed:
+            try:
+                save_settings({"auto_record": target})
+            except OSError:
+                pass
+        return target
+
+    def update_recording(self, **changes) -> None:
+        allowed = {
+            "active": "rec_active",
+            "rec_id": "rec_id",
+            "elapsed": "rec_elapsed",
+            "muxing": "rec_muxing",
+            "count": "rec_count",
+            "disk_free_gb": "disk_free_gb",
+            "message": "rec_message",
+        }
+        with self._lock:
+            for key, val in changes.items():
+                attr = allowed.get(key)
+                if attr is not None:
+                    setattr(self._state, attr, val)
 
     def update_bluetooth(self, **changes) -> None:
         """后台蓝牙线程更新展示状态；只接受白名单字段。"""
@@ -344,6 +395,7 @@ class StateStore:
             "message": "bt_message",
             "devices": "bt_devices",
             "connected_mac": "bt_connected_mac",
+            "audio_mac": "bt_audio_mac",
             "target_mac": "bt_target_mac",
         }
         with self._lock:
@@ -354,12 +406,6 @@ class StateStore:
                 if key == "devices":
                     val = [dict(d) for d in val]
                 setattr(self._state, attr, val)
-
-    def record_proactive_event(self, event_type: str, payload: Dict) -> Dict:
-        """记录主动巡检事件（场景变化分数、模型结论等），可在网页日志区回看。"""
-        with self._lock:
-            rec = self._append_log(event_type, payload)
-            return rec
 
     def adjust_volume(self, delta: int, source: str = "touch") -> int:
         with self._lock:

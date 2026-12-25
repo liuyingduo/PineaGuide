@@ -1,0 +1,19 @@
+[Unit]
+Description=PineaGuide 导盲运行时
+After=network-online.target bluez-alsa.service axdrv-retry.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/maixapp/apps/pinea_guide
+ExecStartPre=/bin/sleep 5
+ExecStart=/usr/bin/python3 /maixapp/apps/pinea_guide/main.py
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=30
+KillMode=control-group
+Environment=PYTHONUNBUFFERED=1
+Environment=LD_LIBRARY_PATH=/usr/local/lib:/usr/lib:/opt/lib:/opt/usr/lib:/soc/lib
+
+[Install]
+WantedBy=multi-user.target

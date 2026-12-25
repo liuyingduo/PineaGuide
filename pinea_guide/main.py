@@ -4,7 +4,7 @@
 符合松果CAM 板端约定：
 1. 运行期间将 PID 写入 /maixapp/modelbest/run/busy，退出时删除（避免演示中途触发 OTA）。
 2. 不修改 /maixapp/modelbest/ 下的任何文件，只读调用 o5-harness-rs --headless。
-3. 退出时彻底释放 Display、o5-harness-rs 与摄像头喂流进程，并拉回桌面 launcher。
+3. 由系统 launcher 从应用图标启动时先脱离 launcher.service cgroup，避免 o5-harness-rs 清理 launcher_daemon 时误杀主进程；退出时释放全部句柄并拉回桌面 launcher。
 """
 import os
 import signal
@@ -27,7 +27,10 @@ from config import (  # noqa: E402
     BTN_SETTINGS,
     BTN_SETTINGS_BACK,
     BTN_SETTINGS_BLUETOOTH,
+    BTN_SETTINGS_RECORD,
     BTN_SETTINGS_SOUND,
+    BTN_REC_AUTO_TOGGLE,
+    BTN_REC_MANUAL_TOGGLE,
     BTN_BT_DEVICE_ROWS,
     BTN_BT_DISCONNECT,
     BTN_BT_SCAN,
@@ -40,7 +43,7 @@ from config import (  # noqa: E402
 )
 from o5_bridge import HarnessBridge  # noqa: E402
 from bluetooth_manager import BluetoothManager  # noqa: E402
-from proactive import SceneWatcher  # noqa: E402
+from recorder import RecordingManager  # noqa: E402
 from state import StateStore  # noqa: E402
 from tool_server import start_tool_server  # noqa: E402
 from ui_client import RendererClient  # noqa: E402
@@ -69,12 +72,27 @@ def _release_busy() -> None:
 
 
 def _escape_launcher_if_needed() -> bool:
-    """若由桌面 launcher.service 启动，脱离其 cgroup 避免 o5-harness-rs 冲突；退出时再拉起桌面。"""
+    """若由桌面 launcher_daemon / launcher.service 启动，先脱离其 cgroup 并结束 launcher_daemon，
+    避免后续 o5-harness-rs 清理 launcher_daemon 时被连带终止；退出时再拉回桌面。"""
     try:
-        cg = Path("/proc/self/cgroup").read_text(encoding="utf-8")
-        if "launcher.service" not in cg:
+        in_launcher_cg = False
+        try:
+            cg = Path("/proc/self/cgroup").read_text(encoding="utf-8")
+            in_launcher_cg = "launcher.service" in cg
+        except OSError:
+            pass
+        ppid_comm = ""
+        try:
+            ppid_comm = Path(f"/proc/{os.getppid()}/comm").read_text(encoding="utf-8").strip()
+        except OSError:
+            pass
+        if not in_launcher_cg and "launcher" not in ppid_comm:
             return False
-        Path("/sys/fs/cgroup/cgroup.procs").write_text(str(os.getpid()), encoding="utf-8")
+        if in_launcher_cg:
+            try:
+                Path("/sys/fs/cgroup/cgroup.procs").write_text(str(os.getpid()), encoding="utf-8")
+            except OSError:
+                pass
         try:
             os.setsid()
         except OSError:
@@ -94,11 +112,28 @@ def _escape_launcher_if_needed() -> bool:
 
 def _restore_launcher() -> None:
     try:
-        subprocess.Popen(
+        res = subprocess.run(
             ["systemctl", "start", "launcher.service"],
             stdin=subprocess.DEVNULL,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
+            timeout=4,
+        )
+        if res.returncode == 0:
+            return
+    except Exception:
+        pass
+    # dbus/systemd 繁忙或超时时直接兜底拉起 launcher_daemon，保证退出绝不黑屏
+    try:
+        env = os.environ.copy()
+        env["LD_LIBRARY_PATH"] = "/usr/local/lib:/usr/lib:/opt/lib:/opt/usr/lib:/soc/lib"
+        subprocess.Popen(
+            ["/maixapp/apps/launcher/launcher_daemon"],
+            env=env,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
         )
     except OSError:
         pass
@@ -134,6 +169,7 @@ def main() -> int:
     ts = touchscreen.TouchScreen()
 
     store = StateStore()
+    recorder = RecordingManager(store)
     bluetooth = BluetoothManager(store)
     bluetooth.start()
     # Pillow 渲染放在独立单线程子进程，避免与日志/HTTP 线程及 Maix 原生线程并发。
@@ -149,23 +185,28 @@ def main() -> int:
             break
         time.sleep(0.02)
 
-    http_server, _ = start_tool_server(store)
+    http_server, _ = start_tool_server(store, recorder)
+    # 蓝牙管理器是异步初始化的。必须等它完成首次 A2DP 检查和路由文件写入后
+    # 再启动 O5，否则 O5 会按外放路径生成音频配置，随后把蓝牙播报误判成插话。
+    bluetooth.initialized.wait(timeout=3.0)
     bridge = HarnessBridge(store)
     bridge.start()
-    watcher = SceneWatcher(store)
-    watcher.start()
+    auto_rec_pending = bool(store.snapshot().get("auto_record", False))
 
     last_touch_down = False
     last_tap_ts = 0.0
-    # 主进程轮询输入/状态的节拍。触摸仍够灵敏（约 12 次/秒），
-    # 但比原来省 CPU，避免和 O5 的音频实时线程抢核。
-    loop_interval = 0.08
+    # 主进程轮询输入/帧的节拍：20 Hz 轻轮询（仅在有新帧时才调用 disp.show），
+    # 配合实景 12.5 FPS 渲染消除帧间隔抖动，同时 CPU 占用仍极低。
+    loop_interval = 0.05
     applied_volume = store.snapshot()["output_volume"]
     pending_volume = None
     pending_volume_at = 0.0
-    applied_bt_mac = store.snapshot().get("bt_connected_mac", "")
+    applied_bt_mac = store.snapshot().get("bt_audio_mac", "")
     pending_bt_mac = None
     pending_bt_at = 0.0
+    # 只保留一个 O5 进程看门狗。外层 launcher 或手动 systemd 单元负责主进程生命周期，
+    # 这里仅处理 O5 会话进程意外退出且主进程仍存活的情况。
+    o5_last_restart = 0.0
 
     try:
         while running and not app.need_exit():
@@ -191,11 +232,23 @@ def main() -> int:
                     elif _in_box(tx, ty, BTN_SETTINGS_BLUETOOTH):
                         if snap_now["settings_tab"] != "bluetooth":
                             store.set_settings_tab("bluetooth")
+                    elif _in_box(tx, ty, BTN_SETTINGS_RECORD):
+                        if snap_now["settings_tab"] != "record":
+                            store.set_settings_tab("record")
+                            recorder.refresh_status(force=True)
                     elif snap_now["settings_tab"] == "sound":
                         if _in_box(tx, ty, BTN_VOL_DOWN):
                             store.adjust_volume(-VOLUME_STEP, source="touch")
                         elif _in_box(tx, ty, BTN_VOL_UP):
                             store.adjust_volume(VOLUME_STEP, source="touch")
+                    elif snap_now["settings_tab"] == "record":
+                        if _in_box(tx, ty, BTN_REC_AUTO_TOGGLE):
+                            store.set_auto_record(not snap_now.get("auto_record", False), source="touch")
+                        elif _in_box(tx, ty, BTN_REC_MANUAL_TOGGLE):
+                            if recorder.is_recording:
+                                recorder.stop_recording(detach_mux=False)
+                            else:
+                                recorder.start_recording(source="touch")
                     else:
                         if _in_box(tx, ty, BTN_BT_SCAN):
                             if snap_now["bt_ready"] and not snap_now["bt_busy"]:
@@ -223,7 +276,14 @@ def main() -> int:
                         store.trigger_sos("用户手动点开紧急联系卡", "屏幕已展示紧急联系信息", source="touch")
             last_touch_down = bool(pressed)
 
-            # 2. 发布最新状态给 UI 子进程，有新帧就显示（子进程异常退出会自动拉起）
+            # 2. 若启用了“启动自动录屏”，等 O5 会话连上就绪后立即自动开录：
+            #    避免在冷启动阶段与摄像头首帧/O5 建连抢 CPU 和磁盘 I/O，同时跳过开头的等待画面。
+            snap = store.snapshot()
+            if auto_rec_pending and snap.get("connection") == "ready":
+                auto_rec_pending = False
+                if snap.get("auto_record") and not recorder.is_recording:
+                    recorder.start_recording(source="auto")
+            recorder.refresh_status()
             snap = store.snapshot()
             desired_volume = snap["output_volume"]
             if desired_volume != applied_volume:
@@ -245,9 +305,9 @@ def main() -> int:
                 pending_volume = None
                 snap = store.snapshot()
 
-            # 蓝牙耳机连接/断开时重启 O5：O5 只在启动时打开一次播放设备，
-            # 不重启的话声音不会在耳机和扬声器之间切换。
-            bt_now = snap.get("bt_connected_mac", "")
+            # 蓝牙耳机 A2DP 路由就绪/断开时重启 O5：O5 只在启动时打开一次播放设备，
+            # 且需要按蓝牙/外放切换 echoCancel；监控 bt_audio_mac 可避免 A2DP 尚未就绪就提前重启。
+            bt_now = snap.get("bt_audio_mac", "")
             if bt_now != applied_bt_mac:
                 if bt_now != pending_bt_mac:
                     pending_bt_mac = bt_now
@@ -265,6 +325,19 @@ def main() -> int:
             else:
                 pending_bt_mac = None
 
+            # O5 进程意外退出（TLS BadRecordMac、驱动异常、OOM 等）或音频 helper
+            # 死亡时自动拉起。冷却 10 秒，避免崩溃循环。
+            if (loop_t0 - o5_last_restart) > 10.0:
+                if bridge.needs_restart():
+                    o5_last_restart = loop_t0
+                    try:
+                        store.set_connection("connecting", "语音引擎异常退出，正在重启...")
+                        ui.publish(store.snapshot())
+                        bridge.restart()
+                    except Exception as exc:
+                        print(f"[pinea] o5 auto-restart failed: {exc}", file=sys.stderr, flush=True)
+                    snap = store.snapshot()
+
             ui.publish(snap)
             raw_frame = ui.poll_frame()
             if raw_frame is not None:
@@ -275,9 +348,11 @@ def main() -> int:
             if dt < loop_interval:
                 time.sleep(loop_interval - dt)
     finally:
+        # 退出前若正在录屏，先通知各子进程排空最后缓冲并拉起脱离主进程的后台 MP4 合成，
+        # 这样按退出后秒回桌面，后台仍自动把刚才的屏幕+摄像头+双轨声音保存成 MP4。
         try:
-            watcher.stop()
-            watcher.join(timeout=2.0)
+            if recorder.is_recording:
+                recorder.stop_recording(detach_mux=True)
         except Exception:
             pass
         try:
@@ -305,7 +380,7 @@ def main() -> int:
                 pass
         _release_busy()
         if escaped:
-            time.sleep(0.3)
+            time.sleep(0.5)
             _restore_launcher()
 
     return 0

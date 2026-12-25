@@ -11,7 +11,7 @@
 # 或者直接 SIGSEGV。此时相机完全不可用。
 #
 # 本脚本在开机后按依赖顺序补加载（已加载的跳过，失败自动重试），
-# 由 axdrv-retry.service 在 rc-local 之后、launcher 之前执行。
+# 由 axdrv-retry.service 在 rc-local 之后、pinea-guide 之前执行，独立于桌面 launcher。
 #
 # 安装：
 #   install -m 755 tools/fix_ax_drivers.sh /usr/local/sbin/axdrv_retry.sh
@@ -24,8 +24,9 @@ log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
 loaded() { grep -q "^$1 " /proc/modules; }
 
 log "=== axdrv_retry start ==="
-# 等 rc.local 的 auto_load_all_drv.sh 跑完，避免和它抢同一批模块
-sleep 6
+# axdrv-retry.service 已通过 After=rc-local.service 排在 rc.local 后面。
+# 再留出短暂时间，避免 rc.local 刚退出但模块引用尚未完成注册时抢占。
+sleep 2
 
 for mod in $MODS; do
     if loaded "$mod"; then

@@ -15,6 +15,11 @@ TRIP_LOG_PATH = APP_DIR / "trip_logs.jsonl"
 O5_CONFIG_PATH = APP_DIR / "o5_guide_config.json"
 O5_LOG_PATH = APP_DIR / "o5_guide.log"
 
+# 板端本地录屏存储目录（位于系统主分区 58GB 存储空间）与进程间录制标记
+RECORDINGS_DIR = Path("/root/pinea_recordings")
+REC_ACTIVE_SHM = Path("/dev/shm/pinea_guide_rec_active")
+REC_MUX_LOG_PATH = APP_DIR / "recorder_mux.log"
+
 # O5 Harness 官方目录（只读引用，不修改 /maixapp/modelbest/ 下的任何文件）
 O5_DIR = Path("/maixapp/modelbest/current/apps/map_omni_cam2")
 O5_BIN = O5_DIR / "o5-harness-rs"
@@ -45,8 +50,11 @@ BTN_SETTINGS = (496, 12, 554, 52)
 BTN_VOL_DOWN = (24, 306, 308, 400)
 BTN_VOL_UP = (332, 306, 616, 400)
 BTN_SETTINGS_BACK = (24, 414, 616, 468)
-BTN_SETTINGS_SOUND = (24, 12, 308, 60)
-BTN_SETTINGS_BLUETOOTH = (332, 12, 616, 60)
+BTN_SETTINGS_SOUND = (20, 12, 206, 60)
+BTN_SETTINGS_BLUETOOTH = (220, 12, 420, 60)
+BTN_SETTINGS_RECORD = (434, 12, 620, 60)
+BTN_REC_AUTO_TOGGLE = (24, 166, 616, 260)
+BTN_REC_MANUAL_TOGGLE = (24, 282, 616, 376)
 BTN_BT_SCAN = (24, 352, 304, 406)
 BTN_BT_DISCONNECT = (316, 352, 616, 406)
 BTN_BT_DEVICE_ROWS = (
@@ -65,10 +73,12 @@ VOLUME_STEP = 10
 RENDER_STATE_PATH = Path("/dev/shm/pinea_guide_state.json")
 RENDER_FRAME_PATH = Path("/dev/shm/pinea_guide_frame.rgb")
 RENDER_LOG_PATH = APP_DIR / "ui_worker.log"
-# 渲染节拍：10 FPS -> 约 7 FPS。Cartoon UI 变化慢，降帧可显著减少 CPU，
-# 给 O5 的音频实时线程（AEC 参考采集）让出算力。
-RENDER_INTERVAL = 0.14
-# 静止（1.5 秒内无状态变化）时的渲染节拍：仅维持卡通动画，CPU 占用可再降一半以上。
+# 渲染节拍：
+# - 实景画中画开启且有新帧时用约 7 FPS，给 O5 音频线程留出余量
+# - 常规状态变化时用 ~10 FPS
+# - 关闭实景或处于设置页静止时降到 ~2.2 FPS 省电
+PIP_RENDER_INTERVAL = 0.14
+RENDER_INTERVAL = 0.10
 IDLE_RENDER_INTERVAL = 0.45
 
 # 默认用户设置（会被 user_settings.json 覆盖）
@@ -76,9 +86,11 @@ DEFAULT_SETTINGS = {
     "contact_name": "家人（演示）",
     "contact_phone": "138-0000-8888",
     "wearer_note": "视障人士独自出行，如需帮助请致电上方联系人",
-    "voice": "builtin:zh-female-calm.wav",
+    "voice": "builtin:ref_minicpm_signature_fix.wav",
     "output_volume": 30,
     "show_pip": True,
+    "auto_record": False,
+    "record_camera": True,
     "sos_webhook_url": "",  # 可填飞书/钉钉/企业微信机器人 Webhook，留空则仅板端展示+记录
 }
 

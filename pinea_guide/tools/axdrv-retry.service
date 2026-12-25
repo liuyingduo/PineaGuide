@@ -1,0 +1,13 @@
+[Unit]
+Description=Retry loading AX multimedia modules (ISP/camera fix)
+After=rc-local.service
+Before=pinea-guide.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/axdrv_retry.sh
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target

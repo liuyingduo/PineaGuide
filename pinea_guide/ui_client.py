@@ -19,14 +19,20 @@ from config import (
 class RendererClient:
     """管理单线程 Pillow 渲染子进程，并通过 /dev/shm 原子文件交换状态与帧。"""
 
+    MAX_CRASH_RESTARTS = 3
+
     def __init__(self) -> None:
         self.proc: Optional[subprocess.Popen] = None
         self._log_fp = None
         self._last_frame_sig = None
         self._retry_after = 0.0
         self._last_publish = b""
+        self._crash_restarts = 0
+        self._disabled = False
 
     def start(self) -> None:
+        if self._disabled:
+            return
         env = os.environ.copy()
         env["PYTHONUNBUFFERED"] = "1"
         env["PYTHONFAULTHANDLER"] = "1"
@@ -78,14 +84,24 @@ class RendererClient:
 
         rc = self.proc.poll()
         if rc is not None:
-            print(f"[ui-client] UI renderer exited (code={rc}); restarting", file=sys.stderr, flush=True)
+            self._crash_restarts += 1
             self.proc = None
             self._close_log()
-            try:
-                RENDER_FRAME_PATH.unlink()
-            except OSError:
-                pass
-            self._retry_after = time.monotonic() + 0.5
+            if self._crash_restarts >= self.MAX_CRASH_RESTARTS:
+                self._disabled = True
+                print(
+                    f"[ui-client] UI renderer exited {self._crash_restarts} times (last={rc}); disabled",
+                    file=sys.stderr,
+                    flush=True,
+                )
+            else:
+                print(
+                    f"[ui-client] UI renderer exited (code={rc}); retry {self._crash_restarts}/"
+                    f"{self.MAX_CRASH_RESTARTS}",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                self._retry_after = time.monotonic() + 2.0
             return None
 
         try:

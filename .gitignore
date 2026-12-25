@@ -10,7 +10,14 @@ pinea_guide/o5_guide.log
 pinea_guide/ui_worker.log
 pinea_guide/proactive.log
 pinea_guide/bluetooth.log
+pinea_guide/recorder_mux.log
 pinea_guide/*.tmp
+recordings/
+
+# Generated demo videos / audio renders and ad-hoc debug logs
+artifacts/
+logs/o5-debug-*.log
+logs/panic-*/
 
 # Local editor / OS files
 .idea/

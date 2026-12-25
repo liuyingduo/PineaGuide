@@ -1,0 +1,12 @@
+[Unit]
+Description=Silence AIC8800 WiFi/BT debug logging (it starves realtime audio)
+After=systemd-modules-load.service
+Before=bluez-alsa.service bluetooth.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'for i in $(seq 1 30); do [ -e /sys/module/aic8800_fdrv/parameters/aicwf_dbg_level ] && echo 0 > /sys/module/aic8800_fdrv/parameters/aicwf_dbg_level && exit 0; sleep 1; done'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

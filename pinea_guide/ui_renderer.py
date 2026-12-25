@@ -22,7 +22,10 @@ from config import (
     BTN_SETTINGS,
     BTN_SETTINGS_BACK,
     BTN_SETTINGS_BLUETOOTH,
+    BTN_SETTINGS_RECORD,
     BTN_SETTINGS_SOUND,
+    BTN_REC_AUTO_TOGGLE,
+    BTN_REC_MANUAL_TOGGLE,
     BTN_BT_SCAN,
     BTN_BT_DISCONNECT,
     BTN_BT_DEVICE_ROWS,
@@ -331,24 +334,28 @@ class CartoonRenderer:
             d.arc((cx + 2 - r, cy - r, cx + 2 + r, cy + r), start=-48, end=48, fill=color, width=4)
 
     def _draw_settings_tabs(self, d: ImageDraw.ImageDraw, active: str) -> None:
-        """设置页顶部两个大标签：声音 / 蓝牙耳机。"""
+        """设置页顶部三个大标签：声音 / 蓝牙耳机 / 录屏。"""
         for box, label, tab, accent, shadow in (
             (BTN_SETTINGS_SOUND, "声音", "sound", (255, 231, 151), (222, 187, 101)),
             (BTN_SETTINGS_BLUETOOTH, "蓝牙耳机", "bluetooth", (157, 225, 248), (104, 182, 216)),
+            (BTN_SETTINGS_RECORD, "录屏", "record", (255, 206, 200), (224, 154, 148)),
         ):
             on = active == tab
             _draw_cartoon_box(
-                d, box, radius=22, fill=accent if on else (243, 249, 252),
+                d, box, radius=20, fill=accent if on else (243, 249, 252),
                 shadow=shadow if on else (183, 211, 229), width=3, shadow_offset=3,
             )
             cx, cy = (box[0] + box[2]) // 2, (box[1] + box[3]) // 2
-            self._draw_text_bold(d, (cx, cy - 1), label, self.font_26,
+            self._draw_text_bold(d, (cx, cy - 1), label, self.font_24,
                                  fill=TEXT_DARK if on else TEXT_MUTED, anchor="mm")
 
     def _render_settings(self, snap: Dict, t: float) -> Image.Image:
-        """设置页：顶部切换「声音」和「蓝牙耳机」，底部统一返回导盲。"""
-        if snap.get("settings_tab", "sound") == "bluetooth":
+        """设置页：顶部切换「声音」「蓝牙耳机」「录屏」，底部统一返回导盲。"""
+        tab = snap.get("settings_tab", "sound")
+        if tab == "bluetooth":
             return self._render_bluetooth_settings(snap, t)
+        if tab == "record":
+            return self._render_record_settings(snap, t)
         vol = max(0, min(100, int(snap.get("output_volume", 30))))
         img = self.settings_bg.copy()
         d = ImageDraw.Draw(img)
@@ -388,6 +395,76 @@ class CartoonRenderer:
         self._draw_text_bold(d, (474, 353), "＋ 大声", self.font_34, fill=TEXT_DARK, anchor="mm")
 
         # 底部返回按钮
+        _draw_cartoon_box(d, BTN_SETTINGS_BACK, radius=24, fill=(194, 245, 212), shadow=(146, 204, 166), width=3, shadow_offset=4)
+        self._draw_text_bold(d, (320, 439), "完成，返回导盲", self.font_26, fill=TEXT_DARK, anchor="mm")
+        return img
+
+    def _render_record_settings(self, snap: Dict, t: float) -> Image.Image:
+        """板端录屏设置页：状态与剩余空间、启动自动录屏开关、手动开始/停止录屏。"""
+        img = self.settings_bg.copy()
+        d = ImageDraw.Draw(img)
+        self._draw_settings_tabs(d, "record")
+
+        rec_active = bool(snap.get("rec_active", False))
+        auto_rec = bool(snap.get("auto_record", False))
+        rec_muxing = bool(snap.get("rec_muxing", False))
+        msg = str(snap.get("rec_message") or "本机存储录屏准备就绪")
+
+        # 顶部状态与本机存储空间卡片
+        _draw_cartoon_box(d, (24, 72, 616, 150), radius=22, fill=WHITE, shadow=(160, 207, 233), width=3, shadow_offset=4)
+        if rec_active:
+            blink = int(t * 2.5) % 2 == 0
+            dot_col = (232, 54, 48) if blink else (255, 138, 130)
+        elif rec_muxing:
+            dot_col = (235, 162, 34)
+        else:
+            dot_col = (68, 178, 112)
+        d.ellipse((42, 98, 66, 122), fill=dot_col, outline=OUTLINE, width=2)
+        msg_font = self.font_20 if len(msg) <= 24 else self.font_18
+        self._draw_text_bold(d, (80, 99), msg, msg_font, fill=TEXT_DARK, anchor="lm")
+        self._draw_text_bold(
+            d, (80, 128),
+            "内容：640×480屏幕 + 独立摄像头大画面 + 你和AI的声音",
+            self.font_16, fill=TEXT_MUTED, anchor="lm",
+        )
+
+        # 开关卡 1：启动松果汪时自动录屏
+        auto_fill = (206, 246, 222) if auto_rec else WHITE
+        auto_shadow = (146, 204, 166) if auto_rec else (183, 211, 229)
+        _draw_cartoon_box(d, BTN_REC_AUTO_TOGGLE, radius=24, fill=auto_fill, shadow=auto_shadow, width=3, shadow_offset=4)
+        self._draw_text_bold(d, (46, 198), "启动松果汪时自动录屏", self.font_26, fill=TEXT_DARK, anchor="lm")
+        self._draw_text_bold(
+            d, (46, 234),
+            "进入导盲自动开录，退出自动保存至本机",
+            self.font_18, fill=TEXT_MUTED, anchor="lm",
+        )
+        # 右侧拨动开关胶囊
+        sw_box = (488, 190, 594, 236)
+        sw_bg = (52, 186, 108) if auto_rec else (196, 208, 218)
+        d.rounded_rectangle(sw_box, radius=23, fill=sw_bg, outline=OUTLINE, width=3)
+        knob_x = 570 if auto_rec else 512
+        d.ellipse((knob_x - 18, 195, knob_x + 18, 231), fill=WHITE, outline=OUTLINE, width=2)
+        self._draw_text_bold(
+            d, (526 if auto_rec else 556, 213),
+            "开" if auto_rec else "关",
+            self.font_18, fill=WHITE if auto_rec else TEXT_DARK, anchor="mm",
+        )
+
+        # 操作按钮 2：立即开始 / 停止并保存
+        if rec_active:
+            btn_fill, btn_shadow = (255, 206, 200), (225, 152, 146)
+            btn_title = "● 停止录屏并保存 MP4"
+            btn_sub = "停止后自动在后台合成，不耽误导盲"
+            title_col = (182, 38, 32)
+        else:
+            btn_fill, btn_shadow = (255, 236, 180), (226, 194, 118)
+            btn_title = "立即开始录屏"
+            btn_sub = "录屏存于板端，可在网页控制台一键下载"
+            title_col = TEXT_DARK
+        _draw_cartoon_box(d, BTN_REC_MANUAL_TOGGLE, radius=24, fill=btn_fill, shadow=btn_shadow, width=3, shadow_offset=4)
+        self._draw_text_bold(d, (320, 315), btn_title, self.font_26, fill=title_col, anchor="mm")
+        self._draw_text_bold(d, (320, 350), btn_sub, self.font_16, fill=TEXT_MUTED, anchor="mm")
+
         _draw_cartoon_box(d, BTN_SETTINGS_BACK, radius=24, fill=(194, 245, 212), shadow=(146, 204, 166), width=3, shadow_offset=4)
         self._draw_text_bold(d, (320, 439), "完成，返回导盲", self.font_26, fill=TEXT_DARK, anchor="mm")
         return img
@@ -482,6 +559,76 @@ class CartoonRenderer:
         self._draw_text_bold(d, (320, 439), "完成，返回导盲", self.font_26, fill=TEXT_DARK, anchor="mm")
         return img
 
+    def _render_record_settings(self, snap: Dict, t: float) -> Image.Image:
+        """板端录屏设置页：状态与剩余空间、启动自动录屏开关、手动开始/停止录屏。"""
+        img = self.settings_bg.copy()
+        d = ImageDraw.Draw(img)
+        self._draw_settings_tabs(d, "record")
+
+        rec_active = bool(snap.get("rec_active", False))
+        auto_rec = bool(snap.get("auto_record", False))
+        rec_muxing = bool(snap.get("rec_muxing", False))
+        msg = str(snap.get("rec_message") or "本机存储录屏准备就绪")
+
+        # 顶部状态与本机存储空间卡片
+        _draw_cartoon_box(d, (24, 72, 616, 150), radius=22, fill=WHITE, shadow=(160, 207, 233), width=3, shadow_offset=4)
+        if rec_active:
+            blink = int(t * 2.5) % 2 == 0
+            dot_col = (232, 54, 48) if blink else (255, 138, 130)
+        elif rec_muxing:
+            dot_col = (235, 162, 34)
+        else:
+            dot_col = (68, 178, 112)
+        d.ellipse((42, 98, 66, 122), fill=dot_col, outline=OUTLINE, width=2)
+        msg_font = self.font_20 if len(msg) <= 24 else self.font_18
+        self._draw_text_bold(d, (80, 99), msg, msg_font, fill=TEXT_DARK, anchor="lm")
+        self._draw_text_bold(
+            d, (80, 128),
+            "内容：640×480屏幕 + 独立摄像头大画面 + 你和AI的声音",
+            self.font_16, fill=TEXT_MUTED, anchor="lm",
+        )
+
+        # 开关卡 1：启动松果汪时自动录屏
+        auto_fill = (206, 246, 222) if auto_rec else WHITE
+        auto_shadow = (146, 204, 166) if auto_rec else (183, 211, 229)
+        _draw_cartoon_box(d, BTN_REC_AUTO_TOGGLE, radius=24, fill=auto_fill, shadow=auto_shadow, width=3, shadow_offset=4)
+        self._draw_text_bold(d, (46, 198), "启动松果汪时自动录屏", self.font_26, fill=TEXT_DARK, anchor="lm")
+        self._draw_text_bold(
+            d, (46, 234),
+            "进入导盲自动开录，退出自动保存至本机",
+            self.font_18, fill=TEXT_MUTED, anchor="lm",
+        )
+        # 右侧拨动开关胶囊
+        sw_box = (488, 190, 594, 236)
+        sw_bg = (52, 186, 108) if auto_rec else (196, 208, 218)
+        d.rounded_rectangle(sw_box, radius=23, fill=sw_bg, outline=OUTLINE, width=3)
+        knob_x = 570 if auto_rec else 512
+        d.ellipse((knob_x - 18, 195, knob_x + 18, 231), fill=WHITE, outline=OUTLINE, width=2)
+        self._draw_text_bold(
+            d, (526 if auto_rec else 556, 213),
+            "开" if auto_rec else "关",
+            self.font_18, fill=WHITE if auto_rec else TEXT_DARK, anchor="mm",
+        )
+
+        # 操作按钮 2：立即开始 / 停止并保存
+        if rec_active:
+            btn_fill, btn_shadow = (255, 206, 200), (225, 152, 146)
+            btn_title = "● 停止录屏并保存 MP4"
+            btn_sub = "停止后自动在后台合成，不耽误导盲"
+            title_col = (182, 38, 32)
+        else:
+            btn_fill, btn_shadow = (255, 236, 180), (226, 194, 118)
+            btn_title = "立即开始录屏"
+            btn_sub = "录屏存于板端，可在网页控制台一键下载"
+            title_col = TEXT_DARK
+        _draw_cartoon_box(d, BTN_REC_MANUAL_TOGGLE, radius=24, fill=btn_fill, shadow=btn_shadow, width=3, shadow_offset=4)
+        self._draw_text_bold(d, (320, 315), btn_title, self.font_26, fill=title_col, anchor="mm")
+        self._draw_text_bold(d, (320, 350), btn_sub, self.font_16, fill=TEXT_MUTED, anchor="mm")
+
+        _draw_cartoon_box(d, BTN_SETTINGS_BACK, radius=24, fill=(194, 245, 212), shadow=(146, 204, 166), width=3, shadow_offset=4)
+        self._draw_text_bold(d, (320, 439), "完成，返回导盲", self.font_26, fill=TEXT_DARK, anchor="mm")
+        return img
+
     def _draw_text_bold(
         self,
         d: ImageDraw.ImageDraw,
@@ -531,13 +678,20 @@ class CartoonRenderer:
     def _read_pip_frame(self) -> Optional[Image.Image]:
         try:
             st = PIP_SHM_PATH.stat()
+            # 超过 3 秒没更新说明摄像头已重启或异常退出，不再继续展示僵死的旧画面
+            if (time.time() - st.st_mtime) > 3.0:
+                self._last_pip_img = None
+                self._last_pip_mtime = 0.0
+                return None
             if st.st_mtime != self._last_pip_mtime and st.st_size == PIP_WIDTH * PIP_HEIGHT * 3:
                 raw = PIP_SHM_PATH.read_bytes()
                 if len(raw) == PIP_WIDTH * PIP_HEIGHT * 3:
                     self._last_pip_img = Image.frombytes("RGB", (PIP_WIDTH, PIP_HEIGHT), raw)
                     self._last_pip_mtime = st.st_mtime
         except OSError:
-            pass
+            self._last_pip_img = None
+            self._last_pip_mtime = 0.0
+            return None
         return self._last_pip_img
 
     def _pick_sprite(self, snap: Dict, t: float) -> Tuple[str, str]:
@@ -706,10 +860,20 @@ class CartoonRenderer:
             header_txt = "在听你说话哦~"
         else:
             header_txt = "前方畅通 · 安心走"
-        self._draw_text_bold(d, (228, 32), header_txt, self.font_20, fill=TEXT_DARK, anchor="lm")
+        if snap.get("rec_active"):
+            self._draw_text_bold(d, (228, 32), header_txt[:10], self.font_18, fill=TEXT_DARK, anchor="lm")
+        else:
+            self._draw_text_bold(d, (228, 32), header_txt, self.font_20, fill=TEXT_DARK, anchor="lm")
 
         # 右中：声音设置入口（底框已在静态层）
         self._draw_text_bold(d, (525, 32), "设置", self.font_18, fill=TEXT_DARK, anchor="mm")
+
+        # 正在录屏时在主状态胶囊右侧显示小巧闪烁 REC 徽章，一眼确认已开录
+        if snap.get("rec_active"):
+            rec_on = int(t * 2) % 2 == 0
+            d.rounded_rectangle((426, 20, 480, 44), radius=10, fill=(228, 52, 46))
+            d.ellipse((432, 27, 442, 37), fill=WHITE if rec_on else (255, 160, 152))
+            self._draw_text_bold(d, (446, 32), "REC", self.font_16, fill=WHITE, anchor="lm")
 
         # 右：退出按钮（底框已在静态层）
         self._draw_text_bold(d, (595, 32), "退出", self.font_18, fill=TEXT_DARK, anchor="mm")

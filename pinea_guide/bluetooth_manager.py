@@ -25,6 +25,8 @@ ASOUND_CONF = Path("/etc/asound.conf")
 BT_SINK_PATH = Path("/dev/shm/pinea_guide_bt_sink")
 ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")
 DEVICE_RE = re.compile(r"^Device\s+([0-9A-Fa-f:]{17})\s*(.*)$")
+# A2DP PCM 是真正可播放的连接标志。BlueZ Connected 只代表 ACL 链路存在。
+A2DP_PCM_RE = re.compile(r"DEV=([0-9A-Fa-f:]{17}),PROFILE=a2dp(?:[,\s]|$)", re.I)
 
 
 def _clean(text: str) -> str:
@@ -48,6 +50,7 @@ class BluetoothManager(threading.Thread):
         self._queue: "queue.Queue[tuple]" = queue.Queue()
         self._devices: list[dict] = []
         self._connected_mac = ""
+        self.initialized = threading.Event()
 
     # ---- 被主线程调用 ----
     def request_scan(self) -> None:
@@ -149,23 +152,31 @@ class BluetoothManager(threading.Thread):
     def _publish(self, devices: list[dict], message: str, busy: str = "") -> None:
         self._devices = [dict(d) for d in devices]
         self._connected_mac = next((d["mac"] for d in devices if d["connected"]), "")
-        self._apply_audio_route(self._connected_mac)
+        # BlueZ 的 Connected 只代表 ACL 链路存在。只有 BlueALSA 已经列出
+        # A2DP PCM 时才允许 O5 打开蓝牙播放设备，避免失败后静默回退外放。
+        a2dp_info = self._connected_audio_info()
+        route_mac = self._connected_mac if self._connected_mac in a2dp_info else ""
+        if self._connected_mac and not route_mac:
+            _log("audio_route_wait_a2dp " + self._connected_mac)
+        self._apply_audio_route(route_mac)
         self.store.update_bluetooth(
             busy=busy, message=message, devices=self._devices,
-            connected_mac=self._connected_mac, target_mac="",
+            connected_mac=self._connected_mac, audio_mac=route_mac, target_mac="",
         )
 
     def _apply_audio_route(self, mac: str) -> None:
         """按真实连接状态生成 ALSA 蓝牙路由，供 O5 通过 LD_PRELOAD 改道使用。"""
         try:
             if mac:
+                # 必须显式指定 slave.channels 2 让 plug 把 O5 的单声道上混为立体声再送给 BlueALSA：
+                # 否则 BlueALSA 4.3.1 收到 1 声道打开请求后会动态把 A2DP 降级为 SBC Mono，
+                # 导致 TWS 耳机左右耳交替断音且引发高频采集断裂。采样率保持自动协商（兼容 44.1k/48k）。
                 body = (
-                    "# 松果汪自动生成：把 O5 的 24k 单声道等格式转换到 A2DP 48k 立体声\n"
+                    "# 松果汪自动生成：把 O5 单声道上混到立体声并自动适配蓝牙 A2DP 采样率\n"
                     "pcm.pinea_bt {\n"
                     "    type plug\n"
                     "    slave {\n"
                     '        pcm "bluealsa:SRV=org.bluealsa,DEV=%s,PROFILE=a2dp"\n'
-                    "        rate 48000\n"
                     "        channels 2\n"
                     "    }\n"
                     "}\n" % mac
@@ -359,9 +370,17 @@ class BluetoothManager(threading.Thread):
         BlueZ 的 Connected 可能因为 SCO/A2DP 半死而残留，BlueALSA 只有设备真的
         协商出音频通路时才会列出对应 DEV，更接近用户听到的"连没连上"。
         """
-        conn_now = self._connected_audio_macs()
+        a2dp_info = self._connected_audio_info()
+        conn_now = set(a2dp_info.keys())
         conn_prev = {d["mac"] for d in self._devices if d.get("connected")}
         if conn_now == conn_prev:
+            # 连接状态没有变化时也要修复一次丢失的路由标记，避免 O5 重启后
+            # 蓝牙仍在工作但没有重新写入 pinea_bt。
+            if self._connected_mac and self._connected_mac in conn_now:
+                if not BT_SINK_PATH.exists():
+                    self._apply_audio_route(self._connected_mac)
+                if self.store.snapshot().get("bt_audio_mac", "") != self._connected_mac:
+                    self.store.update_bluetooth(audio_mac=self._connected_mac)
             return
         devices = self._collect_devices()
         for d in devices:
@@ -376,7 +395,8 @@ class BluetoothManager(threading.Thread):
         _log("poll_conn prev=%s now=%s" % (sorted(conn_prev), sorted(conn_now)))
 
     @staticmethod
-    def _connected_audio_macs() -> set:
+    def _connected_audio_info() -> dict:
+        """返回 {MAC: channels}，channels 为 1 或 2（解析不到时为 0）。"""
         try:
             out = subprocess.run(
                 ["bluealsa-aplay", "-L"],
@@ -384,8 +404,21 @@ class BluetoothManager(threading.Thread):
                 stderr=subprocess.DEVNULL, text=True, timeout=4,
             ).stdout or ""
         except (OSError, subprocess.SubprocessError):
-            return set()
-        return {m.upper() for m in re.findall(r"DEV=([0-9A-Fa-f:]{17})", out)}
+            return {}
+        info: dict[str, int] = {}
+        cur_mac = ""
+        for line in out.splitlines():
+            m = A2DP_PCM_RE.search(line)
+            if m:
+                cur_mac = m.group(1).upper()
+                info.setdefault(cur_mac, 0)
+                continue
+            if cur_mac:
+                cm = re.search(r"(\d+)\s+channel", line, re.I)
+                if cm:
+                    info[cur_mac] = int(cm.group(1))
+                    cur_mac = ""
+        return info
 
     def _disconnect(self) -> None:
         mac = self._connected_mac
@@ -408,6 +441,8 @@ class BluetoothManager(threading.Thread):
         except Exception as exc:
             _log(f"init_failed {type(exc).__name__}: {exc}")
             self.store.update_bluetooth(ready=False, busy="", message="蓝牙初始化失败")
+        finally:
+            self.initialized.set()
         next_poll = time.monotonic() + POLL_INTERVAL
         while not self._stop_evt.is_set():
             try:
